@@ -4,12 +4,13 @@
   "richiedente": "01",
   "data_invio": "2026-10-31",
   "scadenza": "2026-11-30",
-  "protocollo": null,
-  "data_risposta": null,
-  "esito": null,
+  "protocollo": "MDG.AD31DEB.DIT.30/11/2026.0041934.U",
+  "data_risposta": "2026-11-30",
+  "esito": "parziale",
   "escalation": "none",
-  "note": "Caso 'modalità di definizione procedimenti penali'. Tracking: giustizia-statistiche#17. Inviata 31/10 (statistica@giustizia.it + dgstatistica.dit@giustiziacert.it), consegnata 02/11. T+7=07/11, T+30=30/11.\nNota legale: la PEC del 2026-10-31 14:10 (ricevuta di consegna) cita «art. 7, comma 3» D.Lgs. 33/2013, comma inesistente: l'art. 7 ha un solo comma e il successivo è l'art. 7-bis. Base corretta: art. 7 co. 1, da usare in replica/riesame. Originale firmato: postacert SHA-256 b14a845a3ad4e4c00846e01d54b7a0735581f9900005c662ef64e0e9ede12e18.",
+  "note": "Caso 'modalità di definizione procedimenti penali'. Tracking: giustizia-statistiche#17. Inviata 31/10 (statistica@giustizia.it + dgstatistica.dit@giustiziacert.it), consegnata 02/11. T+7=07/11, T+30=30/11.\nNota legale: la PEC del 2026-10-31 14:10 (ricevuta di consegna) cita «art. 7, comma 3» D.Lgs. 33/2013, comma inesistente: l'art. 7 ha un solo comma e il successivo è l'art. 7-bis. Base corretta: art. 7 co. 1, da usare in replica/riesame. Originale firmato: postacert SHA-256 b14a845a3ad4e4c00846e01d54b7a0735581f9900005c662ef64e0e9ede12e18.\nRiscontro ricevuto il 30/11/2026 alle 08:35, il giorno stesso della scadenza, firmato dal Vice Capo Dipartimento Paola Romana Lodolini (DIT). ALLEGATI: 'Riscontro DIT FOIA_Dataciviclab-signed.pdf' (1 pagina) e 'tribunali e corti 2019-2025 (1).xlsx' (4 fogli: tribunale collegiale+assise, monocratico, GIP/GUP, corte di appello). CONCESSO: dati 2019-2025 per distretto, circondario e sezione. NON CONCESSO: le prescrizioni, che erano il primo dei due ambiti chiesti - nei quattro fogli non esiste alcuna colonna 'prescrizioni' (verificato sulle etichette). FORMATO: XLSX a struttura larga (anni come gruppi di colonne, 37-44 colonne), non il CSV long richiesto. IMPEGNO DICHIARATO: riorganizzazione della reportistica penale con rilascio in formato aperto e pubblicazione annuale delle serie storiche 'a partire dal prossimo anno' - da verificare nel 2027. Protocollo della richiesta: MDG.AD31DEB.DIT.02-11-2026.0038025.U. Tracker: giustizia-statistiche#17.",
   "norma": [
     "art7_formato_aperto"
-  ]
+  ],
+  "tipo_risposta": "documentazione"
 }
