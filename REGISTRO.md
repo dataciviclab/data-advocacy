@@ -1,8 +1,8 @@
 # Registro FOIA — richieste inviate
 
-_Ultimo atto registrato: 2026-11-30 · 22 richieste_
+_Ultimo atto registrato: 2026-12-01 · 23 richieste_
 
-- **Inviate**: 22
+- **Inviate**: 23
 - **Risposte**: 5
 - **Consegne** (`ok`): 1
 - **Rigetti**: 2
@@ -12,6 +12,7 @@ _Ultimo atto registrato: 2026-11-30 · 22 richieste_
 
 | Target | Issue | Data invio | Richiedente | Scadenza | Esito | Escalation | Protocollo |
 |---|---|---|---|---|---|---|---|
+| anac_semantica_importi | — | 2026-12-01 | 01 | 2026-12-31 | in attesa | — | — |
 | mit_erp_monitoraggio | #43 | 2026-11-23 | 01 | 2026-12-23 | in attesa | — | — |
 | mit_catalogo_segnalazione_rpct | #44 | 2026-11-23 | 01 | 2026-12-23 | in attesa | — | 0000918/2026 |
 | cdc_bdu_metadati | #42 | 2026-11-20 | 01 | 2026-12-20 | in attesa | — | — |
