@@ -4,12 +4,13 @@
   "richiedente": "01",
   "data_invio": "2026-11-06",
   "scadenza": "2026-12-06",
-  "protocollo": null,
-  "data_risposta": null,
-  "esito": null,
+  "protocollo": "2026/0014379",
+  "data_risposta": "2026-12-02",
+  "esito": "rifiutata",
   "escalation": "none",
-  "note": "Nota legale: la PEC del 2026-11-06 11:03 (msg-id jpec13219.20261106110309.38389.4005.1.1@pec.aruba.it, consegnata) cita «art. 7, comma 3» D.Lgs. 33/2013, comma inesistente: l'art. 7 ha un solo comma e il successivo è l'art. 7-bis. Base corretta: art. 7 co. 1, da usare in replica/riesame. Originale firmato: postacert SHA-256 76a3e0799ec935e4d22e0c79ec6d005265b9e24e7ead79e3c40f27001a5c4d7d.",
+  "note": "Nota legale: la PEC del 2026-11-06 11:03 (msg-id jpec13219.20261106110309.38389.4005.1.1@pec.aruba.it, consegnata) cita «art. 7, comma 3» D.Lgs. 33/2013, comma inesistente: l'art. 7 ha un solo comma e il successivo è l'art. 7-bis. Base corretta: art. 7 co. 1, da usare in replica/riesame. Originale firmato: postacert SHA-256 76a3e0799ec935e4d22e0c79ec6d005265b9e24e7ead79e3c40f27001a5c4d7d.\nRiscontro 02/12/2026 (prot. AGENAS 2026/0014379 uscita; istanza acquisita al prot. 12846 del 06/11). Firmato Maria Pia Randazzo, Dirigente UOSD Statistica Sanitaria. CONTENUTO: la dashboard Power BI embedded non prevede nella configurazione corrente una funzione nativa di esportazione; i dati del cruscotto non sono quindi scaricabili in formato aperto ne' corredati di licenza aperta; la limitazione e' 'di natura tecnica', non riconducibile a volonta' di restringere; AGENAS ha gia' chiesto a Microsoft una soluzione tecnica per integrare il download. NESSUN DATO CONSEGNATO. Il riscontro parla del cruscotto, non del dataset sottostante che l'istanza chiedeva: e' una NON-risposta sull'oggetto. Utile comunque: ammissione scritta di assenza di formato aperto, di assenza di licenza e di detenzione del dato. PDF e' una scansione (single image, niente testo) + per errore un PDF con la mail interna di Michele Zanella che chiede l'invio.",
   "norma": [
     "art7_formato_aperto"
-  ]
+  ],
+  "tipo_risposta": "negativa_motivata"
 }

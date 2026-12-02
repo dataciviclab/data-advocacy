@@ -1,11 +1,11 @@
 # Registro FOIA — richieste inviate
 
-_Ultimo atto registrato: 2026-12-01 · 23 richieste_
+_Ultimo atto registrato: 2026-12-02 · 23 richieste_
 
 - **Inviate**: 23
-- **Risposte**: 5
+- **Risposte**: 6
 - **Consegne** (`ok`): 1
-- **Rigetti**: 2
+- **Rigetti**: 3
 - **Escalation**: 1
 - **Correzioni verificate** (`ok` + data): 1
 - **Interlocutorie**: 2
@@ -29,7 +29,7 @@ _Ultimo atto registrato: 2026-12-01 · 23 richieste_
 | aspi_traffico | #33 | 2026-11-10 | 01 | 2026-12-10 | in attesa | — | — |
 | anas_tgma | #31 | 2026-11-10 | 01 | 2026-12-10 | in attesa | — | — |
 | opencivitas_rdf2022_tot | #27 | 2026-11-06 | 01 | 2026-12-06 | parziale | — | 216064/2026 |
-| agenas_pnla | #29 | 2026-11-06 | 01 | 2026-12-06 | in attesa | — | — |
+| agenas_pnla | #29 | 2026-11-06 | 01 | 2026-12-06 | rifiutata | — | 2026/0014379 |
 | salute_catalogo_link | #20 | 2026-11-05 | 01 | 2026-12-05 | in attesa | — | — |
 | mit_gtfs_nap | #24 | 2026-11-05 | 01 | 2026-12-05 | in attesa | — | — |
 | art_d15 | #19 | 2026-11-03 | 01 | 2026-12-03 | rifiutata | RPCT | 0105170/2026 |
