@@ -3,7 +3,7 @@
 _Ultimo atto registrato: 2026-12-02 · 23 richieste_
 
 - **Inviate**: 23
-- **Risposte**: 6
+- **Risposte**: 7
 - **Consegne** (`ok`): 1
 - **Rigetti**: 3
 - **Escalation**: 1
@@ -21,7 +21,7 @@ _Ultimo atto registrato: 2026-12-02 · 23 richieste_
 | mit_incidentalita | #25 | 2026-11-13 | 01 | 2026-12-13 | in attesa | — | — |
 | interno_cruscotto | #40 | 2026-11-12 | 01 | 2026-12-12 | in attesa | — | — |
 | inps_osservatori_api | #39 | 2026-11-12 | 01 | 2026-12-12 | in attesa | — | — |
-| dap_detenuti_istituto | #37 | 2026-11-12 | 01 | 2026-12-12 | in attesa | — | — |
+| dap_detenuti_istituto | #37 | 2026-11-12 | 01 | 2026-12-12 | parziale | — | m_dg.GDAP.02/12/2026.0556968.E |
 | silos_2025 | #35 | 2026-11-11 | 01 | 2026-12-11 | in attesa | — | — |
 | agea_beneficiari_pac | #36 | 2026-11-11 | 01 | 2026-12-11 | in attesa | — | — |
 | rfi_stazioni | #32 | 2026-11-10 | 01 | 2026-12-10 | in attesa | — | — |

@@ -4,15 +4,15 @@
   "richiedente": "01",
   "data_invio": "2026-11-12",
   "scadenza": "2026-12-12",
-  "protocollo": null,
-  "data_risposta": null,
-  "esito": null,
+  "protocollo": "m_dg.GDAP.02/12/2026.0556968.E",
+  "data_risposta": "2026-12-02",
+  "esito": "parziale",
   "escalation": "none",
-  "note": "PEC consegnata a prot.dap@giustiziacert.it (accettazione 10:41:25, consegna 10:41:29). Target: detenuti e capienze per istituto in CSV, ultimi 12 mesi. Bozza: bozze/dap_detenuti_istituto.eml. #38 (costo medio) in coda.",
+  "note": "PEC consegnata a prot.dap@giustiziacert.it (accettazione 10:41:25, consegna 10:41:29). Target: detenuti e capienze per istituto in CSV, ultimi 12 mesi. Bozza: bozze/dap_detenuti_istituto.eml. #38 (costo medio) in coda.\nCONSEGNATO il file 'presenti_istituto.xlsx' (249 KB): 13 fogli mensili da 11_25 a 11_26, 188-189 istituti per mese (192 distinti), 20 regioni, colonne regione/istituto/tipo/capienza regolamentare/detenuti presenti/donne/stranieri. Nessuna nota formale di riscontro: il PDF allegato e' la stampa di una mail interna dell'Ufficio I Statistiche alla Segreteria Generale che chiede l'inoltro a dataciviclab@pec.it, e afferma che 'i dati si riferiscono a contenuti gia' pubblicati sul sito istituzionale, come richiesto con nota prot. 47137 del 1/12/2026'. FORMATO: XLSX multi-foglio, non il CSV long richiesto. DIFETTO NEL FILE: il foglio 06_26 e' IDENTICO al foglio 01_26 (190 righe, tutti i valori) - un mese su tredici e' un duplicato. Numeri: 11_26 = 66.063 detenuti su 51.289 posti (128,8%), 3.007 donne, 20.881 stranieri; occupazione dal 123,8% (12_25) al 129,2% (10_26).",
   "norma": [
     "art5_riutilizzo_dlgs36",
     "art6_formati_dlgs36"
   ],
-  "tipo_risposta": null,
+  "tipo_risposta": "documentazione",
   "verificato_il": null
 }
