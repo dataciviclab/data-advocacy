@@ -181,6 +181,36 @@ def _html(md: str) -> str:
     return "\n".join(parts)
 
 
+def _verifica_citazioni(body: str, bid: str) -> None:
+    """Blocca la generazione se il testo cita articoli o commi che non esistono.
+
+    Nasce da un errore reale: una bozza citava «art. 7, comma 3» del D.Lgs. 33/2013,
+    comma inesistente. Il controllo in CI lo intercetta dopo, ma qui lo ferma prima
+    che diventi un atto.
+    """
+    try:
+        import importlib.util
+        import sys
+
+        spec = importlib.util.spec_from_file_location(
+            "check_citazioni", REPO / "obblighi" / "check_citazioni.py"
+        )
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        riferimenti = mod.carica_riferimenti()
+        if not riferimenti:
+            return
+        errori, _ignote, _ok = mod.verifica_testo(riferimenti, body, f"blocco {bid}")
+    except Exception as e:  # pragma: no cover - il check non deve impedire la generazione per un errore suo
+        print(f"⚠️  controllo citazioni non eseguito: {e}", file=sys.stderr)
+        return
+    if errori:
+        print("❌ citazioni normative inesistenti nel testo:", file=sys.stderr)
+        for x in errori:
+            print(f"   ✗ {x}", file=sys.stderr)
+        raise SystemExit(1)
+
+
 def build(nota_path: Path, only: str | None = None) -> list[Path]:
     blocks = _blocks(nota_path.read_text())
     ric = _richiedente()
@@ -198,6 +228,8 @@ def build(nota_path: Path, only: str | None = None) -> list[Path]:
 
         body, miss = _fill(body, ric)
         missing += miss
+
+        _verifica_citazioni(body, bid)
 
         msg = EmailMessage()
         msg["From"] = f"{nome} <{pec}>"

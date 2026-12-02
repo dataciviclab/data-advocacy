@@ -1,0 +1,117 @@
+# Struttura dei commi degli articoli citati nei testi del repo.
+# Generato da `python obblighi/check_citazioni.py --refresh` (legal-graph).
+# `commi: null` = articolo noto ma testo non verificabile: il check segnala, non fallisce.
+verificato_il: '2026-12-02'
+fonte: legal-graph
+norme:
+  33/2013:
+    urn: urn:nir:stato:decreto.legislativo:2013-03-14;33
+    articoli:
+      '1':
+        commi:
+        - 1
+        - 2
+        - 3
+      2-bis:
+        commi:
+        - 1
+        - 2
+        - 3
+      '3':
+        commi:
+        - 1
+      '5':
+        commi:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+      '6':
+        commi:
+        - 1
+        - 2
+      '7':
+        commi:
+        - 1
+      '8':
+        commi:
+        - 1
+        - 2
+        - 3
+      '9':
+        commi:
+        - 1
+        - 2
+      '37':
+        commi:
+        - 1
+      '43':
+        commi:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+      '45':
+        commi:
+        - 1
+        - 2
+        - 3
+        - 4
+  36/2006:
+    urn: urn:nir:stato:decreto.legislativo:2006-01-24;36
+    articoli:
+      '5':
+        commi:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+      '6':
+        commi:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+      '9':
+        commi:
+        - 1
+        - 2
+        - 3
+  82/2005:
+    urn: urn:nir:stato:decreto.legislativo:2005-03-07;82
+    articoli:
+      '1':
+        commi:
+        - 1
+      '17':
+        commi:
+        - 1
+      '52':
+        commi:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+  104/2010:
+    urn: urn:nir:stato:decreto.legislativo:2010-07-02;104
+    articoli: {}
