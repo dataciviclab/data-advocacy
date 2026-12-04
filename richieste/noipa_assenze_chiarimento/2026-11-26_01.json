@@ -1,0 +1,15 @@
+{
+  "target": "noipa_assenze_chiarimento",
+  "issue": null,
+  "richiedente": "01",
+  "data_invio": "2026-11-26",
+  "scadenza": "2026-12-26",
+  "protocollo": null,
+  "data_risposta": "2026-12-04",
+  "esito": "ok",
+  "escalation": "none",
+  "note": "RISPOSTA ricevuta il 04/12/2026 16:04 da ufficio9dsii.dag@mef.gov.it (Ufficio 9 DSI I DAG), MA in ANOMALIA: 'la firma digitale del messaggio non risulta attendibile' - arrivata da posta ordinaria, quindi senza valore legale, come gia' successo con Bologna. CONTENUTO (4 risposte): a) granularita' G/GG: howManyAssenze e' in GIORNI INTERI; b) granularita' H/HH: in ORE; c) il valore e' CUMULATIVO dall'inizio del rapporto di lavoro, non riferito al mese di osservazione - 'i valori possono risultare particolarmente elevati e non sono immediatamente confrontabili su base mensile'; e' in corso una valutazione per rendere il dataset piu' interpretabile; d) da giugno 2025, per reingegnerizzazione della base dati, sono cambiate alcune descrizioni delle causali e alcune regole di inclusione delle Amministrazioni. CONSEGUENZA: la nostra ipotesi pubblicata in open-noipa#13 (centesimi di giornata, valore mensile) e' SBAGLIATA - il campo e' in giorni interi e cumulativo. Il dataset non e' utilizzabile come misura mensile senza ricalcolare le differenze per contratto.",
+  "norma": [],
+  "tipo_risposta": "documentazione",
+  "verificato_il": null
+}

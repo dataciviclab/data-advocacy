@@ -1,19 +1,20 @@
 # Registro FOIA — richieste inviate
 
-_Ultimo atto registrato: 2026-12-04 · 24 richieste_
+_Ultimo atto registrato: 2026-12-04 · 25 richieste_
 
-- **Inviate**: 24
-- **Risposte**: 7
-- **Consegne** (`ok`): 2
+- **Inviate**: 25
+- **Risposte**: 8
+- **Consegne** (`ok`): 4
 - **Rigetti**: 3
 - **Escalation**: 1
-- **Correzioni verificate** (`ok` + data): 2
-- **Interlocutorie**: 2
+- **Correzioni verificate** (`ok` + data): 3
+- **Interlocutorie**: 1
 
 | Target | Issue | Data invio | Richiedente | Scadenza | Esito | Escalation | Protocollo |
 |---|---|---|---|---|---|---|---|
 | aci_lod_riutilizzo | — | 2026-12-04 | 01 | 2027-01-03 | in attesa | — | — |
 | anac_semantica_importi | — | 2026-12-01 | 01 | 2026-12-31 | in attesa | — | — |
+| noipa_assenze_chiarimento | — | 2026-11-26 | 01 | 2026-12-26 | ok | — | — |
 | mit_erp_monitoraggio | #43 | 2026-11-23 | 01 | 2026-12-23 | in attesa | — | — |
 | mit_catalogo_segnalazione_rpct | #44 | 2026-11-23 | 01 | 2026-12-23 | in attesa | — | 0000918/2026 |
 | cdc_bdu_metadati | #42 | 2026-11-20 | 01 | 2026-12-20 | in attesa | — | — |
@@ -29,7 +30,7 @@ _Ultimo atto registrato: 2026-12-04 · 24 richieste_
 | enac_traffico | #34 | 2026-11-10 | 01 | 2026-12-10 | in attesa | — | — |
 | aspi_traffico | #33 | 2026-11-10 | 01 | 2026-12-10 | in attesa | — | — |
 | anas_tgma | #31 | 2026-11-10 | 01 | 2026-12-10 | in attesa | — | — |
-| opencivitas_rdf2022_tot | #27 | 2026-11-06 | 01 | 2026-12-06 | parziale | — | 216064/2026 |
+| opencivitas_rdf2022_tot | #27 | 2026-11-06 | 01 | 2026-12-06 | ok | — | SOGEI_PROT_74305_2026 |
 | agenas_pnla | #29 | 2026-11-06 | 01 | 2026-12-06 | rifiutata | — | 2026/0014379 |
 | salute_catalogo_link | #20 | 2026-11-05 | 01 | 2026-12-05 | in attesa | — | — |
 | mit_gtfs_nap | #24 | 2026-11-05 | 01 | 2026-12-05 | in attesa | — | — |

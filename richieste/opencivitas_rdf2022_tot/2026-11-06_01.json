@@ -4,13 +4,14 @@
   "richiedente": "01",
   "data_invio": "2026-11-06",
   "scadenza": "2026-12-06",
-  "protocollo": "216064/2026",
-  "data_risposta": "2026-11-19",
-  "esito": "parziale",
+  "protocollo": "SOGEI_PROT_74305_2026",
+  "data_risposta": "2026-12-04",
+  "esito": "ok",
   "escalation": "none",
-  "note": "RPCT MEF (ID 416482, allaccio 203897/2026): la richiesta non e' riconducibile a un obbligo di pubblicazione (art. 5 co. 1); per l'accesso generalizzato (co. 2) il RPCT e' competente solo al riesame (art. 5 co. 7). Istanza INOLTRATA ALL'URP del MEF. NIENTE CONCESSO: non e' un diniego, e' un instradamento. Scadenza invariata 06/12: il termine decorre dalla presentazione, non dall'inoltro.",
+  "note": "RPCT MEF (ID 416482, allaccio 203897/2026): la richiesta non e' riconducibile a un obbligo di pubblicazione (art. 5 co. 1); per l'accesso generalizzato (co. 2) il RPCT e' competente solo al riesame (art. 5 co. 7). Istanza INOLTRATA ALL'URP del MEF. NIENTE CONCESSO: non e' un diniego, e' un instradamento. Scadenza invariata 06/12: il termine decorre dalla presentazione, non dall'inoltro.\nRISOLTO (04/12/2026 17:31). Sogei risponde per conto del MEF/RGS: 'l'errore di sintassi sul file 2022_FC80TOT_2.rdf e' stato risolto. La versione corretta ed elaborabile e' ora disponibile nella sezione Open Data'. VERIFICATO: il portale pubblica un file NUOVO con nome diverso, 2022_FC80_TOT_2022_02_1_IT.rdf (21.708.648 byte, md5 155ede2fd9781b229fba5ff1f2f30d0d), e l'XML e' VALIDO (parse ok). Ma: il VECCHIO file 2022_FC80TOT_2.rdf resta online allo stesso indirizzo (18.853.242 byte, md5 2744645f36a21d3209821d06e758f0db) e resta NON valido, stesso errore 'mismatched tag: line 6790, column 2'. Quindi la correzione c'e' ma il documento rotto non e' stato rimosso ne' rediretto: chi aveva quel link continua a scaricare un file invalido. Indirizzo di assistenza indicato da Sogei: assisteassistenzaentilocali@sogei.it (refuso probabile in 'assiste').",
   "norma": [
     "art7_formato_aperto"
   ],
-  "tipo_risposta": "interlocutoria"
+  "tipo_risposta": "documentazione",
+  "verificato_il": "2026-12-04"
 }
