@@ -1,8 +1,8 @@
 # Registro FOIA — richieste inviate
 
-_Ultimo atto registrato: 2026-12-04 · 25 richieste_
+_Ultimo atto registrato: 2026-12-04 · 26 richieste_
 
-- **Inviate**: 25
+- **Inviate**: 26
 - **Risposte**: 8
 - **Consegne** (`ok`): 4
 - **Rigetti**: 3
@@ -12,6 +12,7 @@ _Ultimo atto registrato: 2026-12-04 · 25 richieste_
 
 | Target | Issue | Data invio | Richiedente | Scadenza | Esito | Escalation | Protocollo |
 |---|---|---|---|---|---|---|---|
+| opencivitas_documentazione | — | 2026-12-04 | 01 | 2027-01-03 | in attesa | — | — |
 | aci_lod_riutilizzo | — | 2026-12-04 | 01 | 2027-01-03 | in attesa | — | — |
 | anac_semantica_importi | — | 2026-12-01 | 01 | 2026-12-31 | in attesa | — | — |
 | noipa_assenze_chiarimento | — | 2026-11-26 | 01 | 2026-12-26 | ok | — | — |
