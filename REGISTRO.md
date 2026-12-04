@@ -1,13 +1,13 @@
 # Registro FOIA — richieste inviate
 
-_Ultimo atto registrato: 2026-12-02 · 23 richieste_
+_Ultimo atto registrato: 2026-12-04 · 23 richieste_
 
 - **Inviate**: 23
 - **Risposte**: 7
-- **Consegne** (`ok`): 1
+- **Consegne** (`ok`): 2
 - **Rigetti**: 3
 - **Escalation**: 1
-- **Correzioni verificate** (`ok` + data): 1
+- **Correzioni verificate** (`ok` + data): 2
 - **Interlocutorie**: 2
 
 | Target | Issue | Data invio | Richiedente | Scadenza | Esito | Escalation | Protocollo |
@@ -33,5 +33,5 @@ _Ultimo atto registrato: 2026-12-02 · 23 richieste_
 | salute_catalogo_link | #20 | 2026-11-05 | 01 | 2026-12-05 | in attesa | — | — |
 | mit_gtfs_nap | #24 | 2026-11-05 | 01 | 2026-12-05 | in attesa | — | — |
 | art_d15 | #19 | 2026-11-03 | 01 | 2026-12-03 | rifiutata | RPCT | 0105170/2026 |
-| dgstat_modalita_definizione | — | 2026-10-31 | 01 | 2026-11-30 | parziale | — | MDG.AD31DEB.DIT.30/11/2026.0041934.U |
+| dgstat_modalita_definizione | — | 2026-10-31 | 01 | 2026-11-30 | ok | — | MDG.AD31DEB.DIT.30-11-2026.0042031.E |
 | anac_importo_sal | — | 2026-10-21 | 01 | 2026-11-20 | ok | — | 0099990-2026 |
