@@ -1,0 +1,15 @@
+{
+  "target": "aci_lod_riutilizzo",
+  "issue": null,
+  "richiedente": "01",
+  "data_invio": "2026-12-04",
+  "scadenza": "2027-01-03",
+  "protocollo": null,
+  "data_risposta": null,
+  "esito": null,
+  "escalation": "none",
+  "note": "INVIATA il 04/12/2026: accettazione 13:48:35, consegna 13:48:38 a automobileclubitalia@pec.aci.it (indirizzo IPA, non protocollo@pec.aci.it che era in enti.json e che ho corretto lo stesso giorno, commit c2ab24c), id jpec13219.20261204134835.04136.4007.1.1@pec.aruba.it. OGGETTO: serie open data 'prime iscrizioni' e 'radiazioni' per comune, indisponibili dal 02/12/2026 quando lod.aci.it ha smesso di risolvere (NXDOMAIN). Domanda PRINCIPALE di tipo informativo (dismissione o migrazione? quale canale?) e trasmissione subordinata, cosi' che anche un 'non lo produciamo piu'' sia un fatto e non un diniego. 4 domande: canale sostitutivo; disponibilita' della serie comune x alimentazione e classe euro 2017-2025; eventuale CSV; aggiornamento delle 75 risorse del catalogo nazionale (o segnalazione ad AgID). Evidenze: 39 pacchetti/75 risorse del catalogo tutte su lod.aci.it, campione 8 URL tutte 000; 43 file su aci.gov.it tutti 200 (28 zip, 14 ods, 1 rar, 0 csv); archivio 2024 con ZIP annidati e soli ODS; comuni presenti solo per categoria e formalita' 15/17 (7.968 e 7.199 righe). NON sosteniamo che ODS non sia aperto ne' che i comuni siano spariti. Bozza: bozze/archivio/aci_lod_riutilizzo.eml. Dossier: _local/notes/current/2026-12-04_ACI_DOSSIER.md.",
+  "norma": [],
+  "tipo_risposta": null,
+  "verificato_il": null
+}

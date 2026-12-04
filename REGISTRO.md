@@ -1,8 +1,8 @@
 # Registro FOIA — richieste inviate
 
-_Ultimo atto registrato: 2026-12-04 · 23 richieste_
+_Ultimo atto registrato: 2026-12-04 · 24 richieste_
 
-- **Inviate**: 23
+- **Inviate**: 24
 - **Risposte**: 7
 - **Consegne** (`ok`): 2
 - **Rigetti**: 3
@@ -12,6 +12,7 @@ _Ultimo atto registrato: 2026-12-04 · 23 richieste_
 
 | Target | Issue | Data invio | Richiedente | Scadenza | Esito | Escalation | Protocollo |
 |---|---|---|---|---|---|---|---|
+| aci_lod_riutilizzo | — | 2026-12-04 | 01 | 2027-01-03 | in attesa | — | — |
 | anac_semantica_importi | — | 2026-12-01 | 01 | 2026-12-31 | in attesa | — | — |
 | mit_erp_monitoraggio | #43 | 2026-11-23 | 01 | 2026-12-23 | in attesa | — | — |
 | mit_catalogo_segnalazione_rpct | #44 | 2026-11-23 | 01 | 2026-12-23 | in attesa | — | 0000918/2026 |
