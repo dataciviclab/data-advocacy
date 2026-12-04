@@ -64,9 +64,9 @@
   {
     "id": "aci",
     "nome": "Automobile Club d'Italia",
-    "pec": "protocollo@pec.aci.it",
+    "pec": "automobileclubitalia@pec.aci.it",
     "categoria": "ente-pubblico",
-    "note": "Ente pubblico. 35 dataset CSV su parco veicolare: prime iscrizioni, radiazioni per comune/alimentazione/euro. Dati già in uso nel Lab (aci_prime_iscrizioni_autovetture).",
+    "note": "Ente pubblico. PEC da IPA (cod_amm aci, mail1 = Pec); prima era protocollo@pec.aci.it, non IPA. Fino al 24/11/2026 pubblicava CSV comunali su lod.aci.it; dal 02/12 l'host non risolve piu' e il catalogo nazionale (39 pacchetti, 75 risorse) punta solo su quelle URL. Dati in uso nel Lab (aci_prime_iscrizioni_autovetture, aci_radiazioni_classe_euro).",
     "stato": "foia",
     "note_foia": {
       "tipo_ente": "ente pubblico di cui all'art. 2-bis D.Lgs. 33/2013"
