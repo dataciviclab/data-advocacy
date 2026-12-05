@@ -104,9 +104,8 @@ Pesi attuali: Formato (3), Aggiornamento (2), Licenza (1), dati.gov.it (2), FOIA
 # Prova: sito istituzionale / statistiche / open-data
 
 # 4. Verifica su Source Observatory
-# so_registry_query source_id <ministero>
-# so_list_source_items source_id <ministero>
-# so_source_overview source_id <ministero>
+# so-source report <ministero>
+# so-source search --source-id <ministero> --limit 500 --json
 ```
 
 ### Fase 2 — Verifica conformità (20 min per ministero)
@@ -127,13 +126,13 @@ Per ogni dataset del ministero:
 
 ```bash
 # Query SO per contare dataset per formato
-so_list_source_items --source-id <ministero> --limit 500
+so-source search --source-id <ministero> --limit 500 --json
 
 # Verifica presenza su dati.gov.it
 ckan_organization_search --server https://dati.gov.it/opendata --pattern "<ministero>"
 
 # Health score corrente
-so_source_overview --source-id <ministero>
+so-source report <ministero>
 
 # Ricerca normativa violata
 italia-corpus legal_search --query "formato aperto CAD" --collezione "D.Lgs 82-2005"

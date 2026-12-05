@@ -33,7 +33,7 @@ preciso che l'ente detiene e non pubblica, o pubblica male.
 |---|---|---|
 | Source Observatory | health, inventory, signals, formati | artifact in `infra/source-observatory/data/` |
 | dati.gov.it | `res_format`, `metadata_modified`, `package_search` | `dataciviclab` MCP / webfetch |
-| Reachability | status HTTP datato | `toolkit_source(action="probe", url=...)` |
+| Reachability | status HTTP datato | `toolkit scout "<url>" --json` |
 | Portale ente | pagina open data / Amministrazione Trasparente | webfetch |
 | Norme | riferimento violato | `legal-graph` |
 

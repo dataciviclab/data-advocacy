@@ -67,15 +67,15 @@ anche DCD in parallelo. Non serve per decidere SE mandare — si manda sempre
 
 | Fonte | Cosa cercare | Tool |
 |---|---|---|
-| Source Observatory | Health score, inventory items, formati, stato portale | `so_source_overview(source_id)` |
+| Source Observatory | Health score, inventory items, formati, stato portale | `so-source report <source_id>` |
 | dati.gov.it | Dataset, formati, metadata_modified, facet | `ckan_organization_show(server, id)` |
-| Probe URL | Raggiungibilità, SSL, tipo portale | `toolkit_source(action="probe", url=url, routed=True)` |
+| Probe URL | Raggiungibilità, SSL, tipo portale | `toolkit scout "<url>" --json` |
 
 ### Procedura
 
 ```
 Passo A — Source Observatory
-   so_source_overview(source_id="ente")
+   so-source report "ente"
    → health score, inventory items, formati, raggiungibilità
 
 Passo B — dati.gov.it
@@ -85,7 +85,7 @@ Passo B — dati.gov.it
    → formati disponibili (es. CSV 59, XLSX 45, PDF 7)
 
 Passo C — Probe URL (se portale noto)
-   toolkit_source(action="probe", url="https://dati.ente.gov.it", routed=True)
+   toolkit scout "https://dati.ente.gov.it" --json
    → raggiungibilità, tipo (CKAN/HTML/SDMX)
 ```
 
