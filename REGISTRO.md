@@ -6,7 +6,7 @@ _Ultimo atto registrato: 2026-12-04 · 26 richieste_
 - **Risposte**: 8
 - **Consegne** (`ok`): 4
 - **Rigetti**: 3
-- **Escalation**: 1
+- **Escalation**: 2
 - **Correzioni verificate** (`ok` + data): 3
 - **Interlocutorie**: 1
 
@@ -34,7 +34,7 @@ _Ultimo atto registrato: 2026-12-04 · 26 richieste_
 | opencivitas_rdf2022_tot | #27 | 2026-11-06 | 01 | 2026-12-06 | ok | — | SOGEI_PROT_74305_2026 |
 | agenas_pnla | #29 | 2026-11-06 | 01 | 2026-12-06 | rifiutata | — | 2026/0014379 |
 | salute_catalogo_link | #20 | 2026-11-05 | 01 | 2026-12-05 | in attesa | — | — |
-| mit_gtfs_nap | #24 | 2026-11-05 | 01 | 2026-12-05 | in attesa | — | — |
+| mit_gtfs_nap | #24 | 2026-11-05 | 01 | 2026-12-05 | in attesa | RPCT | — |
 | art_d15 | #19 | 2026-11-03 | 01 | 2026-12-03 | rifiutata | RPCT | 0105170/2026 |
 | dgstat_modalita_definizione | — | 2026-10-31 | 01 | 2026-11-30 | ok | — | MDG.AD31DEB.DIT.30-11-2026.0042031.E |
 | anac_importo_sal | — | 2026-10-21 | 01 | 2026-11-20 | ok | — | 0099990-2026 |
