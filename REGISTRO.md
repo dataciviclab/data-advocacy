@@ -1,14 +1,14 @@
 # Registro FOIA — richieste inviate
 
-_Ultimo atto registrato: 2026-12-04 · 26 richieste_
+_Ultimo atto registrato: 2026-12-09 · 26 richieste_
 
 - **Inviate**: 26
-- **Risposte**: 8
+- **Risposte**: 9
 - **Consegne** (`ok`): 4
 - **Rigetti**: 3
 - **Escalation**: 2
 - **Correzioni verificate** (`ok` + data): 3
-- **Interlocutorie**: 1
+- **Interlocutorie**: 2
 
 | Target | Issue | Data invio | Richiedente | Scadenza | Esito | Escalation | Protocollo |
 |---|---|---|---|---|---|---|---|
@@ -23,7 +23,7 @@ _Ultimo atto registrato: 2026-12-04 · 26 richieste_
 | salute_posti_letto | #21 | 2026-11-13 | 01 | 2026-12-13 | in attesa | — | — |
 | mit_incidentalita | #25 | 2026-11-13 | 01 | 2026-12-13 | in attesa | — | — |
 | interno_cruscotto | #40 | 2026-11-12 | 01 | 2026-12-12 | in attesa | — | — |
-| inps_osservatori_api | #39 | 2026-11-12 | 01 | 2026-12-12 | in attesa | — | — |
+| inps_osservatori_api | #39 | 2026-11-12 | 01 | 2026-12-12 | parziale | — | INPS.0008.09/12/2026.0001417 |
 | dap_detenuti_istituto | #37 | 2026-11-12 | 01 | 2026-12-12 | parziale | — | m_dg.GDAP.02/12/2026.0556968.E |
 | silos_2025 | #35 | 2026-11-11 | 01 | 2026-12-11 | in attesa | — | — |
 | agea_beneficiari_pac | #36 | 2026-11-11 | 01 | 2026-12-11 | in attesa | — | — |

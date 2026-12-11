@@ -4,16 +4,16 @@
   "richiedente": "01",
   "data_invio": "2026-11-12",
   "scadenza": "2026-12-12",
-  "protocollo": null,
-  "data_risposta": null,
-  "esito": null,
+  "protocollo": "INPS.0008.09/12/2026.0001417",
+  "data_risposta": "2026-12-09",
+  "esito": "parziale",
   "escalation": "none",
-  "note": "Protocollo INPS: INPS.0070.12/11/2026.0003173 (ricevuta automatica di protocollo del 12/11 ore 11:45, da inpscomunica@postacert.inps.gov.it). Indirizzo di sola trasmissione: non rispondere.",
+  "note": "Protocollo INPS: INPS.0070.12/11/2026.0003173 (ricevuta automatica di protocollo del 12/11 ore 11:45, da inpscomunica@postacert.inps.gov.it). Indirizzo di sola trasmissione: non rispondere.\nRiscontro 09/12/2026 15:00 dal Coordinamento generale statistico attuariale (coordinamentogenerale.statisticoattuariale@postacert.inps.gov.it), prot. INPS.0008.09/12/2026.0001417, in copia dc.studiricerche. CONTENUTO: 'per quanto di competenza del Coordinamento... si rimanda alla nota metodologica relativa all'Osservatorio delle pensioni vigenti' (servizi2.inps.it/servizi/osservatoristatistici/6) e alla scheda informativa PSN/SISTAN (sistan.it). NON risponde ai tre punti chiesti: (a) pubblicazione del CSV sul catalogo open data - nulla; (b) documentazione del canale API (endpoint, parametri, dizionario, versioning, preavviso) - rimanda a una nota metodologica, non documenta l'endpoint; (c) metadati DCAT-AP_IT con frequenza e licenza - nulla. Quindi: risposta che documenta l'esistenza di una metodologia, non il canale di riuso. Termine 12/12 invariato nella sostanza.",
   "norma": [
     "art5_riutilizzo_dlgs36",
     "art6_formati_dlgs36",
     "art52_cad_opendata"
   ],
-  "tipo_risposta": null,
+  "tipo_risposta": "interlocutoria",
   "verificato_il": null
 }
