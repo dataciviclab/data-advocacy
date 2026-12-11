@@ -4,17 +4,17 @@
   "richiedente": "01",
   "data_invio": "2026-11-11",
   "scadenza": "2026-12-11",
-  "protocollo": null,
-  "data_risposta": null,
-  "esito": null,
+  "protocollo": "AGEA.92515.2026",
+  "data_risposta": "2026-12-11",
+  "esito": "parziale",
   "escalation": "none",
-  "note": "PEC consegnata a protocollo@pec.agea.gov.it (accettazione 18:36:43, consegna 18:36:44). Target: beneficiari FEAGA/FEASR 2024-2025 nel catalogo open data in CSV, o endpoint stabile senza captcha. Bozza: bozze/agea_beneficiari_pac.eml.",
+  "note": "PEC consegnata a protocollo@pec.agea.gov.it (accettazione 18:36:43, consegna 18:36:44). Target: beneficiari FEAGA/FEASR 2024-2025 nel catalogo open data in CSV, o endpoint stabile senza captcha. Bozza: bozze/agea_beneficiari_pac.eml.\nRiscontro 11/12/2026 15:55, firmato dal RPCT Mariarosaria Di Giacomo. DUE COSE: (1) l'istanza e' stata RICLASSIFICATA come 'accesso civico semplice ex art. 5 co. 1' - non era quello che avevamo chiesto (chiedevamo i beneficiari in formato aperto nel catalogo o un endpoint stabile senza captcha); (2) rimanda alla pagina Amministrazione trasparente > Sovvenzioni, contributi, sussidi, vantaggi economici > atti di concessione. Non risponde sul formato ne' sul catalogo open data. Da verificare: cosa c'e' davvero in quella pagina (HTML? PDF? un dataset?).",
   "norma": [
     "art9_elenchi_riutilizzo",
     "art9_catalogo_unico",
     "art6_formati_dlgs36",
     "art7_formato_aperto"
   ],
-  "tipo_risposta": null,
+  "tipo_risposta": "interlocutoria",
   "verificato_il": null
 }

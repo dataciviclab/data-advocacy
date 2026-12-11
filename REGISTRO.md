@@ -3,12 +3,12 @@
 _Ultimo atto registrato: 2026-12-11 · 27 richieste_
 
 - **Inviate**: 27
-- **Risposte**: 9
+- **Risposte**: 11
 - **Consegne** (`ok`): 4
 - **Rigetti**: 3
 - **Escalation**: 3
 - **Correzioni verificate** (`ok` + data): 3
-- **Interlocutorie**: 2
+- **Interlocutorie**: 4
 
 | Target | Issue | Data invio | Richiedente | Scadenza | Esito | Escalation | Protocollo |
 |---|---|---|---|---|---|---|---|
@@ -17,7 +17,7 @@ _Ultimo atto registrato: 2026-12-11 · 27 richieste_
 | aci_lod_riutilizzo | — | 2026-12-04 | 01 | 2027-01-03 | in attesa | — | — |
 | anac_semantica_importi | — | 2026-12-01 | 01 | 2026-12-31 | in attesa | — | — |
 | noipa_assenze_chiarimento | — | 2026-11-26 | 01 | 2026-12-26 | ok | — | — |
-| mit_erp_monitoraggio | #43 | 2026-11-23 | 01 | 2026-12-23 | in attesa | — | — |
+| mit_erp_monitoraggio | #43 | 2026-11-23 | 01 | 2026-12-23 | parziale | — | 0018788/2026 |
 | mit_catalogo_segnalazione_rpct | #44 | 2026-11-23 | 01 | 2026-12-23 | in attesa | — | 0000918/2026 |
 | cdc_bdu_metadati | #42 | 2026-11-20 | 01 | 2026-12-20 | in attesa | — | — |
 | enea_superbonus | #41 | 2026-11-14 | 01 | 2026-12-14 | rifiutata | — | ENEA/2026/0087708/DUEE |
@@ -27,7 +27,7 @@ _Ultimo atto registrato: 2026-12-11 · 27 richieste_
 | inps_osservatori_api | #39 | 2026-11-12 | 01 | 2026-12-12 | parziale | — | INPS.0008.09/12/2026.0001417 |
 | dap_detenuti_istituto | #37 | 2026-11-12 | 01 | 2026-12-12 | parziale | — | m_dg.GDAP.02/12/2026.0556968.E |
 | silos_2025 | #35 | 2026-11-11 | 01 | 2026-12-11 | in attesa | — | — |
-| agea_beneficiari_pac | #36 | 2026-11-11 | 01 | 2026-12-11 | in attesa | — | — |
+| agea_beneficiari_pac | #36 | 2026-11-11 | 01 | 2026-12-11 | parziale | — | AGEA.92515.2026 |
 | rfi_stazioni | #32 | 2026-11-10 | 01 | 2026-12-10 | in attesa | — | — |
 | enac_traffico | #34 | 2026-11-10 | 01 | 2026-12-10 | in attesa | RPCT | — |
 | aspi_traffico | #33 | 2026-11-10 | 01 | 2026-12-10 | in attesa | — | — |
