@@ -1,8 +1,8 @@
 # Registro FOIA — richieste inviate
 
-_Ultimo atto registrato: 2026-12-09 · 26 richieste_
+_Ultimo atto registrato: 2026-12-11 · 27 richieste_
 
-- **Inviate**: 26
+- **Inviate**: 27
 - **Risposte**: 9
 - **Consegne** (`ok`): 4
 - **Rigetti**: 3
@@ -12,6 +12,7 @@ _Ultimo atto registrato: 2026-12-09 · 26 richieste_
 
 | Target | Issue | Data invio | Richiedente | Scadenza | Esito | Escalation | Protocollo |
 |---|---|---|---|---|---|---|---|
+| bologna_anagrafe_opendata | — | 2026-12-11 | 01 | 2027-01-10 | in attesa | — | — |
 | opencivitas_documentazione | — | 2026-12-04 | 01 | 2027-01-03 | in attesa | — | — |
 | aci_lod_riutilizzo | — | 2026-12-04 | 01 | 2027-01-03 | in attesa | — | — |
 | anac_semantica_importi | — | 2026-12-01 | 01 | 2026-12-31 | in attesa | — | — |

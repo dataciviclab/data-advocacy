@@ -1,0 +1,15 @@
+{
+  "target": "bologna_anagrafe_opendata",
+  "issue": null,
+  "richiedente": "01",
+  "data_invio": "2026-12-11",
+  "scadenza": "2027-01-10",
+  "protocollo": null,
+  "data_risposta": null,
+  "esito": null,
+  "escalation": "none",
+  "note": "INVIATA l'11/12/2026: accettazione 10:04:06, consegna 10:04:09 a ProtocolloGenerale@pec.comune.bologna.it (IPA c_a944, Mail1 tipo Pec), id jpec13219.20261211100406.24487.4004.1.1@pec.aruba.it. PRECEDENTE: segnalazione 27/11 in posta ordinaria a opendata@comune.bologna.it; risposta 30/11 di Fabio Viggiano ('riorganizzazione dell'anagrafe, dati nuovamente disponibili a breve') arrivata NON CERTIFICATA (anomalia firma non attendibile). VERIFICATO l'11/12: i 4 dataset e la serie 1986-2024 restituiscono 404 sia pagina sia export; il catalogo (676 dataset) non li contiene; e la descrizione del dataset nuovo 020_pop_quartiere_... rinvia alla serie 1986-2024 con un link 404. Quattro voci: esistenza e luogo; messa a disposizione; se dismissione, motivazione; correzione del collegamento (art. 6 co. 1). Tracker: dcl-bologna#77, che resta aperta per la fonte (la pipeline e' stata sbloccata con l'esclusione temporanea dei 4 dataset, PR #80).",
+  "norma": [],
+  "tipo_risposta": null,
+  "verificato_il": null
+}
