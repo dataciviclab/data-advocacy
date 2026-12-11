@@ -7,8 +7,8 @@
   "protocollo": null,
   "data_risposta": null,
   "esito": null,
-  "escalation": "none",
-  "note": "PEC consegnata a protocollo@pec.enac.gov.it (ricevuta 10/11/2026 11:28). Target: traffico aeroportuale per scalo e mese 2016-2025 in CSV. Bozza: bozze/enac_traffico.eml.",
+  "escalation": "rpct",
+  "note": "PEC consegnata a protocollo@pec.enac.gov.it (ricevuta 10/11/2026 11:28). Target: traffico aeroportuale per scalo e mese 2016-2025 in CSV. Bozza: bozze/enac_traffico.eml.\nRIESAME INVIATO l'11/12/2026: accettazione 09:51:49, consegna 09:51:49 a protocollo@pec.enac.gov.it, id jpec13219.20261211095149.50726.4003.1.1@pec.aruba.it, intestato al RPCT dott.ssa Giovanna Laschena (delibera CdA 13/2025 del 24/03/2025). ENAC non ha casella dedicata al RPCT: verificato su PIAO, delibere e pagina contatti. ATTENZIONE: trasparenza.enacservizi.it e' ENAC Servizi S.r.l. (societa' in house, RPCT Innocenzi), soggetto diverso - non confonderli. Elementi forti: ENAC ha CONFERMATO la ricezione il 10/11 alle 11:48:27 con rif. 161472959, quindi il silenzio e' l'unico fatto da provare; e il PIAO qualifica il RPCT come 'titolare del potere sostitutivo, attivabile nei casi di ritardo o mancata risposta'. Termine istanza 10/12/2026. Decisione RPCT entro 20 giorni (~31/12); TAR ~09/01/2027.",
   "norma": [
     "art7_formato_aperto",
     "art9_catalogo_unico"

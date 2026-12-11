@@ -6,7 +6,7 @@ _Ultimo atto registrato: 2026-12-09 · 26 richieste_
 - **Risposte**: 9
 - **Consegne** (`ok`): 4
 - **Rigetti**: 3
-- **Escalation**: 2
+- **Escalation**: 3
 - **Correzioni verificate** (`ok` + data): 3
 - **Interlocutorie**: 2
 
@@ -28,7 +28,7 @@ _Ultimo atto registrato: 2026-12-09 · 26 richieste_
 | silos_2025 | #35 | 2026-11-11 | 01 | 2026-12-11 | in attesa | — | — |
 | agea_beneficiari_pac | #36 | 2026-11-11 | 01 | 2026-12-11 | in attesa | — | — |
 | rfi_stazioni | #32 | 2026-11-10 | 01 | 2026-12-10 | in attesa | — | — |
-| enac_traffico | #34 | 2026-11-10 | 01 | 2026-12-10 | in attesa | — | — |
+| enac_traffico | #34 | 2026-11-10 | 01 | 2026-12-10 | in attesa | RPCT | — |
 | aspi_traffico | #33 | 2026-11-10 | 01 | 2026-12-10 | in attesa | — | — |
 | anas_tgma | #31 | 2026-11-10 | 01 | 2026-12-10 | in attesa | — | — |
 | opencivitas_rdf2022_tot | #27 | 2026-11-06 | 01 | 2026-12-06 | ok | — | SOGEI_PROT_74305_2026 |
