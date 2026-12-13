@@ -133,7 +133,9 @@ def nomi_noti(d: dict, ente_id: str) -> list[str]:
     nomi = [e.get("name") or ""] + list(e.get("aliases") or [])
     unita = d.get("units") or {}
     for uid in e.get("units") or []:
-        nomi.append((unita.get(uid) or {}).get("name") or "")
+        u = unita.get(uid) or {}
+        nomi.append(u.get("name") or "")
+        nomi.extend(u.get("alias") or [])
     return [n for n in nomi if n]
 
 

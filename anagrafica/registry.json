@@ -1030,12 +1030,19 @@
       "pec": "prot.dap@giustiziacert.it"
     },
     "dg_casa": {
+      "alias": [
+        "Direzione Generale per la Casa e la Riqualificazione Urbana",
+        "Divisione 3 — DG Casa e Riqualificazione Urbana"
+      ],
       "entity_id": "mit",
       "kind": "ufficio",
       "name": "DG Casa e Riqualificazione Urbana — Divisione 3",
       "pec": "dg.casa-div3@pec.mit.gov.it"
     },
     "dg_digitalizzazione": {
+      "alias": [
+        "Direzione Generale per la Digitalizzazione e l'Innovazione"
+      ],
       "entity_id": "mit",
       "kind": "ufficio",
       "name": "DG Digitalizzazione",

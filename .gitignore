@@ -16,8 +16,8 @@ htmlcov/
 *~
 .env
 bozze/
-data/risposte/*
-!data/risposte/.gitkeep
+legacy/layer1/data/risposte/*
+!legacy/layer1/data/risposte/.gitkeep
 
 # Dati personali del richiedente (nome, PEC): solo in locale, mai versionati.
 # Copia richiedente.example.json in richiedente.json e compila.

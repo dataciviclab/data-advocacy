@@ -92,3 +92,30 @@ def test_blocco_incompleto_fallisce(tmp_path, monkeypatch):
     monkeypatch.setattr(bozza, "RICHIEDENTE", tmp_path / "assente.json")
     with pytest.raises(ValueError, match="incompleto"):
         bozza.build(nota)
+
+
+def test_esempio_atto_resta_valido(capsys):
+    """L'esempio pubblico in docs/ deve passare i controlli come un atto vero.
+
+    Se qualcuno cambia l'anagrafica o la tabella delle citazioni e rompe l'esempio, se ne accorge
+    qui: un esempio rotto insegna l'errore a chi lo copia.
+    """
+    import importlib.util
+
+    from _pytest.outcomes import Failed  # noqa: F401  (solo per chiarezza dell'errore)
+
+    spec = importlib.util.spec_from_file_location("bozza", REPO / "bozza.py")
+    bozza = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bozza)
+
+    nota = (REPO / "docs" / "esempio-atto.md").read_text()
+    blocchi = bozza._blocks(nota)
+    assert blocchi, "l'esempio non contiene blocchi PEC"
+
+    for bid, meta in blocchi.items():
+        assert meta.get("ENTE"), f"blocco {bid}: manca ENTE=(l'esempio deve usare l'anagrafica)"
+        bozza._verifica_destinatario(meta, meta["body"], bid)
+        bozza._verifica_citazioni(meta["body"], bid)
+
+    uscita = capsys.readouterr()
+    assert "⚠️" not in uscita.err + uscita.out, f"l'esempio produce avvisi:\n{uscita.err}"
