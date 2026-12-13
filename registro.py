@@ -236,7 +236,9 @@ def scadenze(records: list[tuple[Path, dict]], oggi: date | None = None) -> list
     out = []
     for p, r in records:
         scad = r.get("scadenza")
-        if not scad or r.get("esito") or r.get("escalation") not in (None, "none"):
+        if not scad or r.get("esito") or r.get("closure_reason"):
+            continue
+        if r.get("escalation") not in (None, "none"):
             continue
         if scad < oggi.isoformat():
             out.append((p, r))
@@ -292,7 +294,7 @@ def avvisi(records: list[tuple[Path, dict]], termini: list[dict], oggi: date | N
     oggi = oggi or date.today()
     scadute, in_scadenza, legali = [], [], []
     for p, r in records:
-        if r.get("esito"):
+        if r.get("esito") or r.get("closure_reason"):
             continue
         scad = r.get("scadenza")
         if not scad:

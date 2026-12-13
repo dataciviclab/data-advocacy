@@ -50,6 +50,11 @@ proprio.
   `documentazione` · `impegno`. È un asse **ortogonale** all'esito: dice cosa è arrivato, non
   cosa ha risolto.
 - `verificato_il` — data in cui la correzione è stata verificata **sul dato**.
+- `closure_reason` — perché la richiesta si chiude senza esito, quando l'esito non c'è:
+  `fuori_perimetro` (l'ente non è destinatario della norma), `limite_rpct` (non esiste un RPCT
+  utilizzabile), `rinuncia` (scelta nostra, motivata nella nota). Una richiesta chiusa così **non
+  compare** in `scadenze` né negli avvisi: non è una scadenza, è una conclusione. L'esito resta
+  `null` perché non abbiamo ricevuto né un sì né un no.
 
 **Correzione verificata** = `esito: ok` **e** `verificato_il` valorizzato. Un "ok" senza verifica
 sul dato non conta.

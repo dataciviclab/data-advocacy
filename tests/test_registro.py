@@ -244,3 +244,19 @@ def test_avvisi_non_urgente_senza_scadenze(tmp_path):
     a = registro.avvisi(records, [], oggi=oggi)
     assert a["urgente"] is False
     assert a["scadute"] == [] and a["in_scadenza"] == []
+
+
+@pytest.mark.contract
+def test_chiusura_fuori_perimetro_non_e_scadenza(tmp_path):
+    """Una richiesta chiusa con un motivo dichiarato non deve restare 'scaduta' per sempre.
+
+    Caso reale (13/12/2026): la Camera dei Deputati non rientra tra i destinatari del D.Lgs.
+    33/2013 (FAQ ANAC sull'art. 2-bis). La richiesta va chiusa, non escalata.
+    """
+    oggi = date(2026, 12, 13)
+    records = [(tmp_path / "a.json", {"target": "camera", "data_invio": "2026-11-11",
+                                      "scadenza": "2026-12-11", "escalation": "none",
+                                      "closure_reason": "fuori_perimetro", "issue": 35})]
+    assert registro.scadenze(records, oggi=oggi) == []
+    a = registro.avvisi(records, [], oggi=oggi)
+    assert a["scadute"] == [] and a["in_scadenza"] == [] and a["urgente"] is False

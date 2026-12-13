@@ -8,7 +8,7 @@
   "data_risposta": null,
   "esito": null,
   "escalation": "none",
-  "note": "PEC consegnata a autostradeperlitalia@pec.autostrade.it (ricevuta 10/11/2026 10:43). Target: transiti/TGM per sezione in CSV. Bozza (copia locale, non versionata): bozze/aspi_traffico.eml. Issue GitHub da aprire.",
+  "note": "PEC consegnata a autostradeperlitalia@pec.autostrade.it (ricevuta 10/11/2026 10:43). Target: transiti/TGM per sezione in CSV. Bozza (copia locale, non versionata): bozze/aspi_traffico.eml. Issue GitHub da aprire.\nMessage-ID della PEC (intestazione, non la ricevuta): <TOA5NJ$88E5D90DF2363E7D0766F13492BEEFB9@pec.it>",
   "norma": [
     "art7_formato_aperto",
     "art9_catalogo_unico"

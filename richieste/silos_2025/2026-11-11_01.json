@@ -8,11 +8,12 @@
   "data_risposta": null,
   "esito": null,
   "escalation": "none",
-  "note": "PEC consegnata a camera_protcentrale@certcamera.it (accettazione 17:37:48, consegna 17:37:51). Target: dump SILOS 2025 in CSV, struttura del 2024, o riallineamento del dump. Bozza (copia locale, non versionata): bozze/silos_2025.eml.",
+  "note": "PEC consegnata a camera_protcentrale@certcamera.it (accettazione 17:37:48, consegna 17:37:51). Target: dump SILOS 2025 in CSV, struttura del 2024, o riallineamento del dump. Bozza (copia locale, non versionata): bozze/silos_2025.eml.\nMessage-ID della PEC (intestazione, non la ricevuta): <TOCJIZ$C5C7637490D355156CD5446177B9E28F@pec.it>\nCHIUSA il 13/12/2026 come FUORI PERIMETRO. La Camera dei Deputati e' un organo costituzionale: la FAQ di ANAC sull'art. 2-bis ('Ambito soggettivo di applicazione della trasparenza', consultata il 13/12/2026) dice che 'il legislatore non ha considerato direttamente gli Organi costituzionali e gli Organi a rilevanza costituzionale e i loro apparati' e che ne e' auspicato un adeguamento autonomo, non imposto. Non c'e' quindi un RPCT a cui fare riesame ne' un termine TAR: la richiesta era lo strumento sbagliato. Se il dato serve ancora, la via e' la richiesta alla Camera secondo le sue regole, non il D.Lgs. 33/2013.",
   "norma": [
     "art6_formati_dlgs36",
     "art7_formato_aperto"
   ],
   "tipo_risposta": null,
-  "verificato_il": null
+  "verificato_il": null,
+  "closure_reason": "fuori_perimetro"
 }

@@ -8,7 +8,7 @@
   "data_risposta": null,
   "esito": null,
   "escalation": "none",
-  "note": "PEC consegnata a reteferroviariaitaliana@pec.rfi.it (ricevuta 10/11/2026 10:39). Target: elenco stazioni (2.116) in CSV. Bozza (copia locale, non versionata): bozze/rfi_stazioni.eml.",
+  "note": "PEC consegnata a reteferroviariaitaliana@pec.rfi.it (ricevuta 10/11/2026 10:39). Target: elenco stazioni (2.116) in CSV. Bozza (copia locale, non versionata): bozze/rfi_stazioni.eml.\nMessage-ID della PEC (intestazione, non la ricevuta): <TOA5IB$C4B2330F542316166C90B66A590EE8FD@pec.it>",
   "norma": [
     "art7_formato_aperto",
     "art9_catalogo_unico"
