@@ -1,0 +1,1153 @@
+{
+  "case_to_entity": {
+    "aci_lod_riutilizzo": {
+      "current_entity_id": "aci",
+      "current_ref": "aci",
+      "entity_id": "aci",
+      "unit_id": null
+    },
+    "agea_beneficiari_pac": {
+      "current_entity_id": "agea",
+      "current_ref": "agea",
+      "entity_id": "agea",
+      "reason": "Riscontro firmato dal RPCT",
+      "recipient_pec": "protocollo@pec.agea.gov.it",
+      "signer_role": "RPCT",
+      "unit_id": null
+    },
+    "agenas_pnla": {
+      "current_entity_id": "agenas",
+      "current_ref": null,
+      "entity_id": "agenas",
+      "reason": "UOSD Statistica Sanitaria è l'ufficio che ha risposto",
+      "unit_id": "uosd_statistica_sanitaria"
+    },
+    "anac_importo_sal": {
+      "current_entity_id": "anac",
+      "current_ref": "anac",
+      "entity_id": "anac",
+      "reason": "Protocollo ANAC",
+      "unit_id": "protocollo"
+    },
+    "anac_semantica_importi": {
+      "current_entity_id": "anac",
+      "current_ref": "anac",
+      "entity_id": "anac",
+      "reason": "Protocollo ANAC",
+      "unit_id": "protocollo"
+    },
+    "anas_tgma": {
+      "current_entity_id": "anas",
+      "current_ref": "anas",
+      "entity_id": "anas",
+      "unit_id": null
+    },
+    "art_d15": {
+      "current_entity_id": "art",
+      "current_ref": "art",
+      "entity_id": "art",
+      "reason": "Riesame al RPCT",
+      "recipient_pec": "pec@pec.autorita-trasporti.it",
+      "recipient_role": "RPCT",
+      "unit_id": null
+    },
+    "aspi_traffico": {
+      "current_entity_id": "aspi",
+      "current_ref": "aspi",
+      "entity_id": "aspi",
+      "unit_id": null
+    },
+    "bologna_anagrafe_opendata": {
+      "current_entity_id": "comune_bologna",
+      "current_ref": null,
+      "entity_id": "comune_bologna",
+      "reason": "Protocollo Generale è il destinatario; Anagrafe è il servizio titolare del dato",
+      "service_unit_id": "anagrafe",
+      "unit_id": "protocollo_generale"
+    },
+    "cdc_bdu_metadati": {
+      "current_entity_id": "corte_conti",
+      "current_ref": null,
+      "entity_id": "corte_conti",
+      "reason": "URP è il destinatario; DGSIA è l'ufficio competente",
+      "subject_unit_id": "dgsia",
+      "unit_id": "urp"
+    },
+    "dap_costo_detenuto": {
+      "current_entity_id": "dap",
+      "current_ref": "dap",
+      "entity_id": "ministero_giustizia",
+      "reason": "DAP è dipartimento del Ministero della Giustizia, non ente IPA",
+      "unit_id": "dap"
+    },
+    "dap_detenuti_istituto": {
+      "current_entity_id": "dap",
+      "current_ref": "dap",
+      "entity_id": "ministero_giustizia",
+      "reason": "DAP è dipartimento del Ministero della Giustizia, non ente IPA",
+      "unit_id": "dap"
+    },
+    "dgstat_modalita_definizione": {
+      "current_entity_id": "ministero_giustizia",
+      "current_ref": "giustizia_statistiche",
+      "entity_id": "ministero_giustizia",
+      "reason": "DGStat è ufficio del Ministero della Giustizia",
+      "unit_id": "dgstat"
+    },
+    "enac_traffico": {
+      "current_entity_id": "enac",
+      "current_ref": "enac",
+      "entity_id": "enac",
+      "reason": "Riesame al RPCT",
+      "recipient_pec": "protocollo@pec.enac.gov.it",
+      "signer_role": "RPCT",
+      "unit_id": null
+    },
+    "enea_superbonus": {
+      "current_entity_id": "enea",
+      "current_ref": "enea",
+      "entity_id": "enea",
+      "reason": "DUEE è l'ufficio competente",
+      "unit_id": "duee"
+    },
+    "inps_osservatori_api": {
+      "current_entity_id": "inps",
+      "current_ref": "inps",
+      "entity_id": "inps",
+      "reason": "Ufficio che ha risposto",
+      "unit_id": "coordinamento_statistico_attuariale"
+    },
+    "interno_cruscotto": {
+      "current_entity_id": "ministero_interno",
+      "current_ref": "ministero_interno",
+      "entity_id": "ministero_interno",
+      "reason": "DLCI editore; DiPS titolare del dato",
+      "subject_unit_id": "dps",
+      "unit_id": "dlci"
+    },
+    "mimit_osservaprezzi_livelli": {
+      "current_entity_id": "mimit",
+      "current_ref": "mimit",
+      "entity_id": "mimit",
+      "reason": "Osservatorio Prezzi: il monitoraggio prezzi e' in DGCM Divisione VI",
+      "recipient_pec": "urp@pec.mise.gov.it",
+      "unit_id": "dgcm_div6"
+    },
+    "mit_catalogo_segnalazione_rpct": {
+      "current_entity_id": "mit",
+      "current_ref": "mit",
+      "entity_id": "mit",
+      "reason": "Il RPCT ha inoltrato alla DG Digitalizzazione",
+      "unit_id": "dg_digitalizzazione"
+    },
+    "mit_erp_monitoraggio": {
+      "current_entity_id": "mit",
+      "current_ref": "mit",
+      "entity_id": "mit",
+      "reason": "DG Casa e Riqualificazione Urbana — Divisione 3",
+      "unit_id": "dg_casa"
+    },
+    "mit_gtfs_nap": {
+      "current_entity_id": "mit",
+      "current_ref": "mit",
+      "entity_id": "mit",
+      "reason": "Riesame al RPCT",
+      "recipient_pec": "rpct@pec.mit.gov.it",
+      "recipient_role": "RPCT",
+      "unit_id": null
+    },
+    "mit_incidentalita": {
+      "current_entity_id": "mit",
+      "current_ref": "mit",
+      "entity_id": "mit",
+      "unit_id": null
+    },
+    "mit_tpl_formato": {
+      "current_entity_id": "mit",
+      "current_ref": "mit",
+      "entity_id": "mit",
+      "unit_id": null
+    },
+    "mit_tpl_passeggeri": {
+      "current_entity_id": "mit",
+      "current_ref": "mit",
+      "entity_id": "mit",
+      "unit_id": null
+    },
+    "noipa_assenze_chiarimento": {
+      "current_entity_id": "mef",
+      "current_ref": null,
+      "entity_id": "mef",
+      "reason": "NoiPA è servizio del MEF",
+      "unit_id": "noipa"
+    },
+    "opencivitas_documentazione": {
+      "current_entity_id": "mef",
+      "current_ref": "opencivitas",
+      "entity_id": "mef",
+      "reason": "RGS/IGEPA è l'ufficio competente; OpenCivitas è il portale",
+      "unit_id": "rgs_igepa"
+    },
+    "opencivitas_metadati_tot2018": {
+      "current_entity_id": "mef",
+      "current_ref": "opencivitas",
+      "entity_id": "mef",
+      "reason": "OpenCivitas è servizio del MEF",
+      "unit_id": "opencivitas"
+    },
+    "opencivitas_rdf2022_tot": {
+      "current_entity_id": "mef",
+      "current_ref": "sogei",
+      "entity_id": "mef",
+      "reason": "Sogei è partner tecnico, non ente destinatario",
+      "technical_partners": [
+        "sogei"
+      ],
+      "unit_id": "rgs_igepa"
+    },
+    "rfi_stazioni": {
+      "current_entity_id": "rfi",
+      "current_ref": "rfi",
+      "entity_id": "rfi",
+      "unit_id": null
+    },
+    "salute_catalogo_link": {
+      "current_entity_id": "ministero_salute",
+      "current_ref": "ministero_salute",
+      "entity_id": "ministero_salute",
+      "unit_id": null
+    },
+    "salute_posti_letto": {
+      "current_entity_id": "ministero_salute",
+      "current_ref": "ministero_salute",
+      "entity_id": "ministero_salute",
+      "unit_id": null
+    },
+    "silos_2025": {
+      "current_entity_id": "camera",
+      "current_ref": "dati_camera",
+      "entity_id": "camera",
+      "unit_id": "servizio_studi"
+    }
+  },
+  "cutover_at": "2026-12-12",
+  "entities": {
+    "aci": {
+      "aliases": [
+        "ACI"
+      ],
+      "ipa_category": "C13",
+      "ipa_checked_at": "2026-12-12",
+      "ipa_code": "aci",
+      "ipa_confidence": "media",
+      "ipa_name": "Automobile Club d'Italia",
+      "ipa_name_match": "exact",
+      "ipa_verified": true,
+      "kind": "ente_pubblico",
+      "name": "Automobile Club d'Italia",
+      "pec": "automobileclubitalia@pec.aci.it",
+      "source_refs": [
+        "aci"
+      ],
+      "status": "active",
+      "units": []
+    },
+    "agea": {
+      "aliases": [
+        "AGEA"
+      ],
+      "ipa_category": "C3",
+      "ipa_checked_at": "2026-12-12",
+      "ipa_code": "agea",
+      "ipa_confidence": "alta",
+      "ipa_name": "Agenzia per le Erogazioni in Agricoltura - AGEA",
+      "ipa_name_match": "exact",
+      "ipa_verified": true,
+      "kind": "agenzia",
+      "name": "AGEA — Agenzia per le Erogazioni in Agricoltura",
+      "pec": "protocollo@pec.agea.gov.it",
+      "source_refs": [
+        "agea"
+      ],
+      "status": "active",
+      "units": []
+    },
+    "agenas": {
+      "aliases": [
+        "AGENAS"
+      ],
+      "ipa_category": "C3",
+      "ipa_checked_at": "2026-12-12",
+      "ipa_code": "AGENAS",
+      "ipa_confidence": "alta",
+      "ipa_name": "Agenzia Nazionale per i Servizi Sanitari Regionali - AGENAS",
+      "ipa_name_match": "exact",
+      "ipa_verified": true,
+      "kind": "agenzia",
+      "name": "AGENAS — Agenzia Nazionale per i Servizi Sanitari Regionali",
+      "pec": "accesso@pec.agenas.it",
+      "source_refs": [],
+      "status": "active",
+      "units": [
+        "uosd_statistica_sanitaria"
+      ]
+    },
+    "anac": {
+      "aliases": [
+        "ANAC"
+      ],
+      "ipa_category": "C5",
+      "ipa_checked_at": "2026-12-12",
+      "ipa_code": "cvtiap",
+      "ipa_confidence": "alta",
+      "ipa_name": "Autorita' Nazionale Anticorruzione - A.N.AC.",
+      "ipa_name_match": "exact",
+      "ipa_verified": true,
+      "kind": "autorita",
+      "name": "Autorità Nazionale Anticorruzione",
+      "pec": "protocollo@pec.anticorruzione.it",
+      "source_refs": [
+        "anac"
+      ],
+      "status": "active",
+      "units": [
+        "protocollo"
+      ]
+    },
+    "anas": {
+      "aliases": [
+        "ANAS"
+      ],
+      "ipa_category": "S01",
+      "ipa_checked_at": "2026-12-12",
+      "ipa_code": "as",
+      "ipa_confidence": "alta",
+      "ipa_name": "Anas Spa",
+      "ipa_name_match": "exact",
+      "ipa_verified": true,
+      "kind": "societa_controllo_pubblico",
+      "name": "ANAS S.p.A.",
+      "pec": "anas@postacert.stradeanas.it",
+      "source_refs": [
+        "anas"
+      ],
+      "status": "active",
+      "units": []
+    },
+    "art": {
+      "aliases": [
+        "ART"
+      ],
+      "ipa_category": "C5",
+      "ipa_checked_at": "2026-12-12",
+      "ipa_code": "art",
+      "ipa_confidence": "alta",
+      "ipa_name": "Autorita' di Regolazione Dei Trasporti",
+      "ipa_name_match": "exact",
+      "ipa_verified": true,
+      "kind": "autorita",
+      "name": "Autorità di Regolazione dei Trasporti",
+      "pec": "pec@pec.autorita-trasporti.it",
+      "source_refs": [
+        "art"
+      ],
+      "status": "active",
+      "units": []
+    },
+    "aspi": {
+      "aliases": [
+        "ASPI"
+      ],
+      "ipa_checked_at": "2026-12-12",
+      "ipa_code": null,
+      "ipa_confidence": "assente",
+      "ipa_name": null,
+      "ipa_name_match": "not_in_ipa",
+      "ipa_note": "società non presente in IPA (atteso)",
+      "ipa_verified": false,
+      "kind": "societa_controllo_pubblico",
+      "name": "Autostrade per l'Italia S.p.A.",
+      "pec": "autostradeperlitalia@pec.autostrade.it",
+      "source_refs": [
+        "aspi"
+      ],
+      "status": "active",
+      "units": []
+    },
+    "camera": {
+      "aliases": [
+        "Camera"
+      ],
+      "ipa_category": "C2",
+      "ipa_checked_at": "2026-12-12",
+      "ipa_code": "camera",
+      "ipa_confidence": "alta",
+      "ipa_name": "Camera dei Deputati",
+      "ipa_name_match": "exact",
+      "ipa_verified": true,
+      "kind": "istituzione",
+      "name": "Camera dei Deputati",
+      "pec": "camera_protcentrale@certcamera.it",
+      "source_refs": [
+        "dati_camera"
+      ],
+      "status": "active",
+      "units": [
+        "servizio_studi"
+      ]
+    },
+    "comune_bologna": {
+      "aliases": [
+        "Bologna",
+        "Comune di Bologna"
+      ],
+      "ipa_category": "L6",
+      "ipa_checked_at": "2026-12-12",
+      "ipa_code": "c_a944",
+      "ipa_confidence": "alta",
+      "ipa_name": "Comune di Bologna",
+      "ipa_name_match": "exact",
+      "ipa_verified": true,
+      "kind": "comune",
+      "name": "Comune di Bologna",
+      "pec": "ProtocolloGenerale@pec.comune.bologna.it",
+      "source_refs": [],
+      "status": "active",
+      "units": [
+        "protocollo_generale",
+        "anagrafe"
+      ]
+    },
+    "corte_conti": {
+      "aliases": [
+        "Corte dei conti",
+        "CDC"
+      ],
+      "ipa_category": "C2",
+      "ipa_checked_at": "2026-12-12",
+      "ipa_code": "cdc",
+      "ipa_confidence": "alta",
+      "ipa_name": "Corte dei Conti",
+      "ipa_name_match": "exact",
+      "ipa_verified": true,
+      "kind": "istituzione",
+      "name": "Corte dei conti",
+      "pec": "urp@corteconticert.it",
+      "source_refs": [],
+      "status": "active",
+      "units": [
+        "urp",
+        "dgsia"
+      ]
+    },
+    "enac": {
+      "aliases": [
+        "ENAC"
+      ],
+      "ipa_category": "C3",
+      "ipa_checked_at": "2026-12-12",
+      "ipa_code": "enac",
+      "ipa_confidence": "alta",
+      "ipa_name": "Ente Nazionale per l'Aviazione Civile - ENAC",
+      "ipa_name_match": "exact",
+      "ipa_verified": true,
+      "kind": "ente_pubblico",
+      "name": "ENAC — Ente Nazionale per l'Aviazione Civile",
+      "pec": "protocollo@pec.enac.gov.it",
+      "source_refs": [
+        "enac"
+      ],
+      "status": "active",
+      "units": []
+    },
+    "enea": {
+      "aliases": [
+        "ENEA"
+      ],
+      "ipa_category": "C8",
+      "ipa_checked_at": "2026-12-12",
+      "ipa_code": "eanln_rm",
+      "ipa_confidence": "alta",
+      "ipa_name": "Enea Agenzia Nazionale per Le Nuove Tecnologie, L'Energia e Lo Sviluppo Economico Sostenibile",
+      "ipa_name_match": "exact",
+      "ipa_verified": true,
+      "kind": "agenzia",
+      "name": "ENEA — Agenzia nazionale per le nuove tecnologie, l'energia e lo sviluppo economico sostenibile",
+      "pec": "enea@cert.enea.it",
+      "source_refs": [
+        "enea"
+      ],
+      "status": "active",
+      "units": [
+        "duee"
+      ]
+    },
+    "inps": {
+      "aliases": [
+        "INPS"
+      ],
+      "ipa_category": "C16",
+      "ipa_checked_at": "2026-12-12",
+      "ipa_code": "inps",
+      "ipa_confidence": "alta",
+      "ipa_name": "Istituto Nazionale Previdenza Sociale - INPS",
+      "ipa_name_match": "variant",
+      "ipa_verified": true,
+      "kind": "ente_previdenziale",
+      "name": "Istituto Nazionale della Previdenza Sociale",
+      "pec": "accessocivicogeneralizzato@postacert.inps.gov.it",
+      "source_refs": [
+        "inps"
+      ],
+      "status": "active",
+      "units": [
+        "coordinamento_statistico_attuariale"
+      ]
+    },
+    "mef": {
+      "aliases": [
+        "MEF",
+        "NoiPA",
+        "OpenCivitas",
+        "RGS",
+        "Dipartimento delle Finanze"
+      ],
+      "ipa_category": "C1",
+      "ipa_checked_at": "2026-12-12",
+      "ipa_code": "m_ef",
+      "ipa_confidence": "alta",
+      "ipa_name": "Ministero dell'Economia e delle Finanze",
+      "ipa_name_match": "exact",
+      "ipa_verified": true,
+      "kind": "ministero",
+      "name": "Ministero dell'Economia e delle Finanze",
+      "pec": "mef@pec.mef.gov.it",
+      "source_refs": [
+        "mef_irpef",
+        "opencivitas",
+        "noipa_sparql"
+      ],
+      "status": "active",
+      "technical_partners": [
+        "sogei"
+      ],
+      "units": [
+        "rgs_igepa",
+        "noipa",
+        "opencivitas"
+      ]
+    },
+    "mimit": {
+      "aliases": [
+        "MIMIT",
+        "MISE",
+        "Ministero delle Imprese e del Made in Italy"
+      ],
+      "ipa_category": "C1",
+      "ipa_checked_at": "2026-12-13",
+      "ipa_code": "m_svec",
+      "ipa_confidence": "alta",
+      "ipa_name": "MIMIT - Ministero delle Imprese e del Made in Italy",
+      "ipa_name_match": "exact",
+      "ipa_verified": true,
+      "kind": "ministero",
+      "name": "Ministero delle Imprese e del Made in Italy",
+      "pec": "urp@pec.mise.gov.it",
+      "source_refs": [
+        "mimit_osservaprezzi_livelli"
+      ],
+      "status": "active",
+      "units": [
+        "dgcm",
+        "dgcm_div6"
+      ]
+    },
+    "ministero_giustizia": {
+      "aliases": [
+        "Ministero della Giustizia",
+        "DGStat",
+        "DAP"
+      ],
+      "ipa_category": "C1",
+      "ipa_checked_at": "2026-12-12",
+      "ipa_code": "m_dg",
+      "ipa_confidence": "alta",
+      "ipa_name": "Ministero della Giustizia",
+      "ipa_name_match": "exact",
+      "ipa_verified": true,
+      "kind": "ministero",
+      "name": "Ministero della Giustizia",
+      "pec": "prot.dit@giustiziacert.it",
+      "source_refs": [
+        "giustizia_statistiche"
+      ],
+      "status": "active",
+      "units": [
+        "dgstat",
+        "dap"
+      ]
+    },
+    "ministero_interno": {
+      "aliases": [
+        "Ministero dell'Interno"
+      ],
+      "ipa_category": "C1",
+      "ipa_checked_at": "2026-12-12",
+      "ipa_code": "m_it",
+      "ipa_confidence": "alta",
+      "ipa_name": "Ministero dell'Interno",
+      "ipa_name_match": "exact",
+      "ipa_verified": true,
+      "kind": "ministero",
+      "name": "Ministero dell'Interno",
+      "pec": "gabinetto.ministro@pec.interno.it",
+      "source_refs": [
+        "ministero_interno"
+      ],
+      "status": "active",
+      "units": [
+        "dlci",
+        "dps"
+      ]
+    },
+    "ministero_salute": {
+      "aliases": [
+        "Ministero della Salute"
+      ],
+      "ipa_category": "C1",
+      "ipa_checked_at": "2026-12-12",
+      "ipa_code": "m_sa",
+      "ipa_confidence": "alta",
+      "ipa_name": "Ministero della Salute",
+      "ipa_name_match": "exact",
+      "ipa_verified": true,
+      "kind": "ministero",
+      "name": "Ministero della Salute",
+      "pec": "gab@postacert.sanita.it",
+      "source_refs": [
+        "ministero_salute"
+      ],
+      "status": "active",
+      "units": []
+    },
+    "mit": {
+      "aliases": [
+        "MIT"
+      ],
+      "ipa_category": "C1",
+      "ipa_checked_at": "2026-12-12",
+      "ipa_code": "m_inf",
+      "ipa_confidence": "alta",
+      "ipa_name": "Ministero delle infrastrutture e dei trasporti",
+      "ipa_name_match": "exact",
+      "ipa_verified": true,
+      "kind": "ministero",
+      "name": "Ministero delle Infrastrutture e dei Trasporti",
+      "pec": "m_inf@pec.mit.gov.it",
+      "source_refs": [
+        "mit",
+        "mit_opendata"
+      ],
+      "status": "active",
+      "units": [
+        "dg_casa",
+        "dg_digitalizzazione"
+      ]
+    },
+    "rfi": {
+      "aliases": [
+        "RFI"
+      ],
+      "ipa_category": "L37",
+      "ipa_checked_at": "2026-12-12",
+      "ipa_code": "LGV5KFOA",
+      "ipa_confidence": "alta",
+      "ipa_name": "Rete Ferroviaria Italiana",
+      "ipa_name_match": "variant",
+      "ipa_verified": true,
+      "kind": "societa_controllo_pubblico",
+      "name": "RFI S.p.A. — Rete Ferroviaria Italiana",
+      "pec": "reteferroviariaitaliana@pec.rfi.it",
+      "source_refs": [
+        "rfi"
+      ],
+      "status": "active",
+      "units": []
+    }
+  },
+  "ipa": {
+    "checked_at": "2026-12-12",
+    "checks": [
+      {
+        "entity_id": "comune_bologna",
+        "ipa_code": "c_a944",
+        "ipa_name": "Comune di Bologna",
+        "jaccard": 1.0,
+        "mapping_name": "Comune di Bologna",
+        "name_match": "exact"
+      },
+      {
+        "entity_id": "mef",
+        "ipa_code": "m_ef",
+        "ipa_name": "Ministero dell'Economia e delle Finanze",
+        "jaccard": 1.0,
+        "mapping_name": "Ministero dell'Economia e delle Finanze",
+        "name_match": "exact"
+      },
+      {
+        "entity_id": "aci",
+        "ipa_code": "aci",
+        "ipa_name": "Automobile Club d'Italia",
+        "jaccard": 1.0,
+        "mapping_name": "Automobile Club d'Italia",
+        "name_match": "exact"
+      },
+      {
+        "entity_id": "anac",
+        "ipa_code": "cvtiap",
+        "ipa_name": "Autorita' Nazionale Anticorruzione - A.N.AC.",
+        "jaccard": 1.0,
+        "mapping_name": "Autorità Nazionale Anticorruzione",
+        "name_match": "exact"
+      },
+      {
+        "entity_id": "mit",
+        "ipa_code": "m_inf",
+        "ipa_name": "Ministero delle infrastrutture e dei trasporti",
+        "jaccard": 1.0,
+        "mapping_name": "Ministero delle Infrastrutture e dei Trasporti",
+        "name_match": "exact"
+      },
+      {
+        "entity_id": "corte_conti",
+        "ipa_code": "cdc",
+        "ipa_name": "Corte dei Conti",
+        "jaccard": 1.0,
+        "mapping_name": "Corte dei conti",
+        "name_match": "exact"
+      },
+      {
+        "entity_id": "enea",
+        "ipa_code": "eanln_rm",
+        "ipa_name": "Enea Agenzia Nazionale per Le Nuove Tecnologie, L'Energia e Lo Sviluppo Economico Sostenibile",
+        "jaccard": 1.0,
+        "mapping_name": "ENEA — Agenzia nazionale per le nuove tecnologie, l'energia e lo sviluppo economico sostenibile",
+        "name_match": "exact"
+      },
+      {
+        "entity_id": "ministero_salute",
+        "ipa_code": "m_sa",
+        "ipa_name": "Ministero della Salute",
+        "jaccard": 1.0,
+        "mapping_name": "Ministero della Salute",
+        "name_match": "exact"
+      },
+      {
+        "entity_id": "ministero_interno",
+        "ipa_code": "m_it",
+        "ipa_name": "Ministero dell'Interno",
+        "jaccard": 1.0,
+        "mapping_name": "Ministero dell'Interno",
+        "name_match": "exact"
+      },
+      {
+        "entity_id": "inps",
+        "ipa_code": "inps",
+        "ipa_name": "Istituto Nazionale Previdenza Sociale - INPS",
+        "jaccard": 0.667,
+        "mapping_name": "Istituto Nazionale della Previdenza Sociale",
+        "name_match": "variant"
+      },
+      {
+        "entity_id": "camera",
+        "ipa_code": "camera",
+        "ipa_name": "Camera dei Deputati",
+        "jaccard": 1.0,
+        "mapping_name": "Camera dei Deputati",
+        "name_match": "exact"
+      },
+      {
+        "entity_id": "agea",
+        "ipa_code": "agea",
+        "ipa_name": "Agenzia per le Erogazioni in Agricoltura - AGEA",
+        "jaccard": 1.0,
+        "mapping_name": "AGEA — Agenzia per le Erogazioni in Agricoltura",
+        "name_match": "exact"
+      },
+      {
+        "entity_id": "rfi",
+        "ipa_code": "LGV5KFOA",
+        "ipa_name": "Rete Ferroviaria Italiana",
+        "jaccard": 0.75,
+        "mapping_name": "RFI S.p.A. — Rete Ferroviaria Italiana",
+        "name_match": "variant"
+      },
+      {
+        "entity_id": "enac",
+        "ipa_code": "enac",
+        "ipa_name": "Ente Nazionale per l'Aviazione Civile - ENAC",
+        "jaccard": 1.0,
+        "mapping_name": "ENAC — Ente Nazionale per l'Aviazione Civile",
+        "name_match": "exact"
+      },
+      {
+        "entity_id": "anas",
+        "ipa_code": "as",
+        "ipa_name": "Anas Spa",
+        "jaccard": 1.0,
+        "mapping_name": "ANAS S.p.A.",
+        "name_match": "exact"
+      },
+      {
+        "entity_id": "agenas",
+        "ipa_code": "AGENAS",
+        "ipa_name": "Agenzia Nazionale per i Servizi Sanitari Regionali - AGENAS",
+        "jaccard": 1.0,
+        "mapping_name": "AGENAS — Agenzia Nazionale per i Servizi Sanitari Regionali",
+        "name_match": "exact"
+      },
+      {
+        "entity_id": "art",
+        "ipa_code": "art",
+        "ipa_name": "Autorita' di Regolazione Dei Trasporti",
+        "jaccard": 1.0,
+        "mapping_name": "Autorità di Regolazione dei Trasporti",
+        "name_match": "exact"
+      },
+      {
+        "entity_id": "ministero_giustizia",
+        "ipa_code": "m_dg",
+        "ipa_name": "Ministero della Giustizia",
+        "jaccard": 1.0,
+        "mapping_name": "Ministero della Giustizia",
+        "name_match": "exact"
+      },
+      {
+        "entity_id": "aspi",
+        "ipa_code": null,
+        "ipa_name": null,
+        "mapping_name": "Autostrade per l'Italia S.p.A.",
+        "name_match": "not_in_ipa",
+        "reason": "società non presente in IPA (atteso)"
+      }
+    ],
+    "ok": true,
+    "schema": "data-advocacy/ipa-check@1.0.0",
+    "source": "https://storage.googleapis.com/dataciviclab-clean/indice-pa/ipa_enti/2026/ipa_enti_2026_clean.parquet",
+    "summary": {
+      "checked": 19,
+      "exact": 16,
+      "mismatch": [],
+      "not_in_ipa": 1,
+      "variant": 2
+    }
+  },
+  "office_checks": {
+    "checked_at": "2026-12-12",
+    "checks": [
+      {
+        "entity_id": "comune_bologna",
+        "source": "PEC ProtocolloGenerale@pec.comune.bologna.it, consegna 2026-12-11",
+        "status": "verified",
+        "unit_id": "protocollo_generale"
+      },
+      {
+        "entity_id": "comune_bologna",
+        "note": "denominazione dell'ufficio non documentata ufficialmente; conservata come non verificata",
+        "source": "nota record 2026-12-11; email 30/11",
+        "status": "unverified",
+        "unit_id": "anagrafe"
+      },
+      {
+        "entity_id": "mef",
+        "note": "indirizzo email verificato; espansione 'Ufficio 9 DSI I DAG' dalla nota",
+        "source": "risposta 2026-12-04 da ufficio9dsii.dag@mef.gov.it",
+        "status": "partial",
+        "unit_id": "noipa"
+      },
+      {
+        "entity_id": "corte_conti",
+        "source": "PEC urp@corteconticert.it, consegna 2026-11-20",
+        "status": "verified",
+        "unit_id": "urp"
+      },
+      {
+        "entity_id": "corte_conti",
+        "note": "denominazione dalla nota, non da fonte ufficiale",
+        "source": "nota inoltro 2026-11-25 (dgsia.segreteria@corteconticert.it)",
+        "status": "partial",
+        "unit_id": "dgsia"
+      },
+      {
+        "entity_id": "mimit",
+        "note": "«Direzione Generale Prezzi» non esiste: il sito indica «Direzione generale per il mercato, la concorrenza, la tutela del consumatore e la normativa tecnica»; IPA elenca sei DG e nessuna si chiama Prezzi. Errore nell'oggetto della PEC del 13/12/2026.",
+        "source": "sito osservaprezzi /chi-siamo/la-direzione-generale + IPA ipa_unita_organizzative m_svec (13/12/2026)",
+        "status": "inesistente",
+        "unit_id": "direzione_generale_prezzi"
+      },
+      {
+        "entity_id": "mimit",
+        "note": "Ufficio che monitora i prezzi; PEC dedicata. Da usare per richieste sui livelli dei prezzi.",
+        "source": "IPA ipa_unita_organizzative m_svec, 2026-12-02 (denominazione + Mail1 tipo Pec)",
+        "status": "verified",
+        "unit_id": "dgcm_div6"
+      }
+    ],
+    "result": "proceed_with_labels",
+    "rule": "Nessuna denominazione inventata: le unità non verificate restano marcate come tali.",
+    "schema": "data-advocacy/office-check@1.0.0"
+  },
+  "schema": "data-advocacy/entity-registry@1.0.0",
+  "source_commit": "f1ab1272314a90795cab4841d391966130a56982",
+  "source_to_entity": {
+    "aci": {
+      "entity_id": "aci",
+      "role": "fonte",
+      "unit_id": null
+    },
+    "agea": {
+      "entity_id": "agea",
+      "recipient_role": "RPCT",
+      "role": "fonte",
+      "unit_id": null
+    },
+    "anac": {
+      "entity_id": "anac",
+      "role": "fonte",
+      "unit_id": "protocollo"
+    },
+    "anas": {
+      "entity_id": "anas",
+      "role": "fonte",
+      "unit_id": null
+    },
+    "art": {
+      "entity_id": "art",
+      "recipient_role": "RPCT",
+      "role": "fonte",
+      "unit_id": null
+    },
+    "aspi": {
+      "entity_id": "aspi",
+      "role": "fonte",
+      "unit_id": null
+    },
+    "dap": {
+      "entity_id": "ministero_giustizia",
+      "role": "alias_legacy",
+      "unit_id": "dap"
+    },
+    "dati_camera": {
+      "entity_id": "camera",
+      "role": "fonte",
+      "unit_id": "servizio_studi"
+    },
+    "enac": {
+      "entity_id": "enac",
+      "recipient_role": "RPCT",
+      "role": "fonte",
+      "unit_id": null
+    },
+    "enea": {
+      "entity_id": "enea",
+      "role": "fonte",
+      "unit_id": "duee"
+    },
+    "giustizia_statistiche": {
+      "entity_id": "ministero_giustizia",
+      "role": "fonte",
+      "unit_id": "dgstat"
+    },
+    "inps": {
+      "entity_id": "inps",
+      "role": "fonte",
+      "unit_id": "coordinamento_statistico_attuariale"
+    },
+    "mef_irpef": {
+      "entity_id": "mef",
+      "role": "fonte",
+      "unit_id": null
+    },
+    "ministero_interno": {
+      "entity_id": "ministero_interno",
+      "role": "fonte",
+      "unit_id": "dlci"
+    },
+    "ministero_salute": {
+      "entity_id": "ministero_salute",
+      "role": "fonte",
+      "unit_id": null
+    },
+    "mit_opendata": {
+      "entity_id": "mit",
+      "role": "fonte",
+      "unit_id": "dg_digitalizzazione"
+    },
+    "noipa_sparql": {
+      "entity_id": "mef",
+      "role": "fonte",
+      "unit_id": "noipa"
+    },
+    "opencivitas": {
+      "entity_id": "mef",
+      "role": "fonte",
+      "unit_id": "opencivitas"
+    },
+    "rfi": {
+      "entity_id": "rfi",
+      "role": "fonte",
+      "unit_id": null
+    },
+    "sogei": {
+      "entity_id": null,
+      "parent_entity_id": "mef",
+      "role": "technical_partner",
+      "unit_id": null
+    }
+  },
+  "units": {
+    "anagrafe": {
+      "entity_id": "comune_bologna",
+      "kind": "servizio",
+      "name": "Anagrafe",
+      "pec": null,
+      "verification": {
+        "note": "denominazione dell'ufficio non documentata ufficialmente",
+        "source": "nota record 2026-12-11; email 30/11",
+        "status": "unverified"
+      }
+    },
+    "coordinamento_statistico_attuariale": {
+      "entity_id": "inps",
+      "kind": "ufficio",
+      "name": "Coordinamento Generale Statistico Attuariale",
+      "pec": "coordinamentogenerale.statisticoattuariale@postacert.inps.gov.it"
+    },
+    "dap": {
+      "entity_id": "ministero_giustizia",
+      "kind": "dipartimento",
+      "name": "Dipartimento dell'Amministrazione Penitenziaria",
+      "pec": "prot.dap@giustiziacert.it"
+    },
+    "dg_casa": {
+      "entity_id": "mit",
+      "kind": "ufficio",
+      "name": "DG Casa e Riqualificazione Urbana — Divisione 3",
+      "pec": "dg.casa-div3@pec.mit.gov.it"
+    },
+    "dg_digitalizzazione": {
+      "entity_id": "mit",
+      "kind": "ufficio",
+      "name": "DG Digitalizzazione",
+      "pec": "dg.digit@pec.mit.gov.it"
+    },
+    "dgcm": {
+      "entity_id": "mimit",
+      "kind": "direzione_generale",
+      "name": "Direzione Generale Consumatori e Mercato",
+      "pec": "dgcm@pec.mimit.gov.it"
+    },
+    "dgcm_div6": {
+      "entity_id": "mimit",
+      "kind": "divisione",
+      "name": "DGCM - Divisione VI - Promozione della concorrenza e del mercato. Monitoraggio prezzi e analisi economiche",
+      "pec": "dgcm.div06@pec.mimit.gov.it"
+    },
+    "dgsia": {
+      "entity_id": "corte_conti",
+      "kind": "ufficio",
+      "name": "Direzione Generale Sistemi Informativi Automatizzati",
+      "pec": "dgsia.segreteria@corteconticert.it",
+      "verification": {
+        "note": "denominazione dalla nota, non da fonte ufficiale",
+        "source": "nota inoltro 2026-11-25 (dgsia.segreteria@corteconticert.it)",
+        "status": "partial"
+      }
+    },
+    "dgstat": {
+      "entity_id": "ministero_giustizia",
+      "kind": "ufficio",
+      "name": "DGStat — Dipartimento per l'innovazione tecnologica della giustizia",
+      "pec": "prot.dit@giustiziacert.it"
+    },
+    "dlci": {
+      "entity_id": "ministero_interno",
+      "kind": "dipartimento",
+      "name": "Dipartimento per le libertà civili e l'immigrazione",
+      "pec": "gabinetto.ministro@pec.interno.it"
+    },
+    "dps": {
+      "entity_id": "ministero_interno",
+      "kind": "dipartimento",
+      "name": "Dipartimento della Pubblica Sicurezza",
+      "pec": null
+    },
+    "duee": {
+      "entity_id": "enea",
+      "kind": "ufficio",
+      "name": "Dipartimento Unità per l'Efficienza Energetica",
+      "pec": "enea@cert.enea.it"
+    },
+    "noipa": {
+      "entity_id": "mef",
+      "kind": "servizio",
+      "name": "NoiPA — Ufficio 9 DSI I DAG",
+      "pec": null,
+      "verification": {
+        "note": "email verificata; espansione 'Ufficio 9 DSI I DAG' dalla nota",
+        "source": "risposta 2026-12-04 da ufficio9dsii.dag@mef.gov.it",
+        "status": "partial"
+      }
+    },
+    "opencivitas": {
+      "entity_id": "mef",
+      "kind": "servizio",
+      "name": "OpenCivitas — Dipartimento delle Finanze",
+      "pec": null
+    },
+    "protocollo": {
+      "entity_id": "anac",
+      "kind": "ufficio",
+      "name": "Protocollo",
+      "pec": "protocollo@pec.anticorruzione.it"
+    },
+    "protocollo_generale": {
+      "entity_id": "comune_bologna",
+      "kind": "ufficio",
+      "name": "Protocollo Generale",
+      "pec": "ProtocolloGenerale@pec.comune.bologna.it",
+      "verification": {
+        "source": "PEC ProtocolloGenerale@pec.comune.bologna.it 2026-12-11",
+        "status": "verified"
+      }
+    },
+    "rgs_igepa": {
+      "entity_id": "mef",
+      "kind": "ufficio",
+      "name": "RGS — Ispettorato Generale per la Finanza delle Pubbliche Amministrazioni",
+      "pec": "rgs.segreteria.igepa@pec.mef.gov.it"
+    },
+    "servizio_studi": {
+      "entity_id": "camera",
+      "kind": "ufficio",
+      "name": "Servizio Studi",
+      "pec": "camera_protcentrale@certcamera.it"
+    },
+    "uosd_statistica_sanitaria": {
+      "entity_id": "agenas",
+      "kind": "ufficio",
+      "name": "UOSD Statistica Sanitaria",
+      "pec": "accesso@pec.agenas.it"
+    },
+    "urp": {
+      "entity_id": "corte_conti",
+      "kind": "ufficio",
+      "name": "URP",
+      "pec": "urp@corteconticert.it",
+      "verification": {
+        "source": "PEC urp@corteconticert.it 2026-11-20",
+        "status": "verified"
+      }
+    }
+  }
+}

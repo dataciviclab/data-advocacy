@@ -66,6 +66,7 @@ Legge una nota markdown con un blocco di metadati e un corpo delimitato, e produ
 ```markdown
 <!-- PEC
 TO=protocollo@pec.ente.gov.it
+ENTE=mef/rgs_igepa
 SUBJECT=Richiesta di accesso civico generalizzato ...
 FILE=ente_target
 -->
@@ -77,6 +78,19 @@ Al Responsabile ...
 
 I placeholder (`[NOME COGNOME]`, `[DATA]`) sono compilati da `richiedente.json`; `[DATA]` è la
 data odierna.
+
+### `ENTE=` — il destinatario non si scrive a memoria
+
+Con `ENTE=<ente>` o `ENTE=<ente>/<unità>` il generatore risolve il destinatario da
+`entities/registry.json` (`python enti.py --ente mimit/dgcm_div6`) e:
+
+- **rifiuta** la bozza se `TO` non è un indirizzo noto di quell'ente;
+- **avvisa** se il corpo nomina una «Direzione Generale» / un «Dipartimento» che non corrisponde a
+  nessun nome in anagrafica.
+
+Nasce da un errore del 13/12/2026: una PEC al MIMIT nominava la «Direzione Generale Prezzi», che non
+esiste — e l'indirizzo era corretto, quindi nessun controllo se ne accorgeva. Se un ufficio nuovo
+serve, si aggiunge **prima** all'anagrafica, con la sua fonte.
 
 ```bash
 python bozza.py <nota.md>            # tutte le richieste della nota

@@ -54,6 +54,7 @@ Ogni difetto dichiarato deve avere tre cose: un **URL**, una **data di verifica*
 | **Target** — dataset + evidenza del difetto | Issue GitHub (`foia-request.yml`) | chiunque |
 | **Richiesta** — una PEC inviata | `richieste/<target>/<data>_<richiedente>.json` | `registro.py` |
 | **Registro** — tabella pubblica | `REGISTRO.md` | `registro.py` (generato) |
+| **Enti** — anagrafica: PEC, unità, competenza verificata | `entities/registry.json` | revisione manuale, con la fonte |
 
 Una sola fonte di verità: i file in `richieste/`. Il registro è **derivato**, mai editato a mano.
 L'identità e la PEC del richiedente restano **locali** (`richiedente.json`, non versionato): nel
@@ -70,6 +71,7 @@ Forma del record, stati e regole di escalation: [`docs/modello-dati.md`](docs/mo
 |---|---|
 | `registro.py` | registro delle richieste: record, scadenze, tabella pubblica |
 | `bozza.py` | genera la bozza `.eml` (testo + HTML + allegati) da una nota-richiesta |
+| `enti.py` | anagrafica enti: valida il registro, mostra la scheda di un ente |
 | `portal_scan.py` | confronta il portale diretto di un ente col catalogo nazionale |
 | `obblighi/` | obblighi informativi ancorati al testo di legge (norma → ente → evidenza) |
 | `foia.py` | campagna 2026 archiviata (Layer 1) |

@@ -217,6 +217,49 @@ def _verifica_citazioni(body: str, bid: str) -> None:
         raise SystemExit(1)
 
 
+def _verifica_destinatario(meta: dict, body: str, bid: str, anagrafica: dict | None = None) -> None:
+    """Se il blocco dichiara `ENTE=`, il destinatario deve esistere ed essere raggiungibile lì.
+
+    Nasce da un errore reale (13/12/2026): una PEC al MIMIT nominava la «Direzione Generale
+    Prezzi», che non esiste. L'indirizzo era corretto, quindi nessun controllo se ne accorgeva.
+    Ora il nome viene dall'anagrafica, e la denominazione scritta nell'atto deve corrispondere.
+    """
+    ente = (meta.get("ENTE") or "").strip()
+    if not ente:
+        return
+
+    import importlib.util
+    import sys
+
+    spec = importlib.util.spec_from_file_location("enti", REPO / "enti.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    if anagrafica is None:
+        anagrafica = mod.carica()
+
+    nome, pec_ufficio, ident = mod.descrivi(anagrafica, ente)
+    to = (meta.get("TO") or "").strip().lower()
+    noti = mod.indirizzi(anagrafica, ente.partition("/")[0])
+    if to not in noti:
+        print(f"❌ blocco {bid}: {to} non è un indirizzo dell'ente `{ente}`. "
+              f"Noti: {', '.join(sorted(noti))}", file=sys.stderr)
+        raise SystemExit(1)
+
+    print(f"   ente: {nome} · ufficio {ident} · PEC {pec_ufficio or to}")
+
+    for riga in body.splitlines():
+        for m in re.finditer(r"(Direzione Generale|Dipartimento|Divisione)[^\n]{0,90}", riga):
+            scritto = mod.normalizza(m.group(0))
+            noti = [mod.normalizza(n) for n in mod.nomi_noti(anagrafica, ente)]
+            noti = [n for n in noti if n]
+            if len(scritto) < 20:
+                print(f"⚠️  blocco {bid}: denominazione troppo generica per essere verificata → «{m.group(0)[:80]}»",
+                      file=sys.stderr)
+            elif not any(scritto in n or n in scritto for n in noti):
+                print(f"⚠️  blocco {bid}: denominazione non in anagrafica → «{m.group(0)[:80]}»",
+                      file=sys.stderr)
+
+
 def build(nota_path: Path, only: str | None = None) -> list[Path]:
     blocks = _blocks(nota_path.read_text())
     ric = _richiedente()
@@ -235,6 +278,7 @@ def build(nota_path: Path, only: str | None = None) -> list[Path]:
         body, miss = _fill(body, ric)
         missing += miss
 
+        _verifica_destinatario(meta, body, bid)
         _verifica_citazioni(body, bid)
 
         msg = EmailMessage()
