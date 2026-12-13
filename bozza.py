@@ -247,6 +247,22 @@ def _verifica_destinatario(meta: dict, body: str, bid: str, anagrafica: dict | N
 
     print(f"   ente: {nome} · ufficio {ident} · PEC {pec_ufficio or to}")
 
+    # Un riesame va al RPCT, non alla PEC generale: se l'indirizzo del RPCT è noto,
+    # mandarlo altrove è un modo sicuro per farsi rispondere «non competenza».
+    if (meta.get("RUOLO") or "").strip().lower() == "rpct":
+        ente_id = ente.partition("/")[0]
+        r = ((anagrafica.get("entities") or {}).get(ente_id) or {}).get("rpct") or {}
+        stato, pec_rpct = r.get("stato"), (r.get("pec") or "").lower()
+        if stato == "trovato":
+            if to != pec_rpct:
+                print(f"❌ blocco {bid}: un riesame va alla PEC del RPCT, non a {to}.\n"
+                      f"   RPCT: {pec_rpct} — fonte: {r.get('fonte')}", file=sys.stderr)
+                raise SystemExit(1)
+            print("   ruolo: riesame → PEC del RPCT (verificata in anagrafica)")
+        else:
+            print(f"⚠️  blocco {bid}: RPCT non individuato per `{ente_id}` ({stato or 'assente'}). "
+                  f"La PEC va all'indirizzo generale: l'ente deve instradarla.", file=sys.stderr)
+
     # il corpo è mandato a capo a 100 colonne: una denominazione può spezzarsi su due righe
     for riga in [" ".join(body.splitlines())]:
         for m in re.finditer(r"(Direzione Generale|Dipartimento|Divisione)[^\n]{0,90}", riga):

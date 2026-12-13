@@ -246,6 +246,14 @@
       "kind": "ente_pubblico",
       "name": "Automobile Club d'Italia",
       "pec": "automobileclubitalia@pec.aci.it",
+      "rpct": {
+        "fonte": "IPA 2026, ipa_unita_organizzative (unità 'Ufficio del RPCT')",
+        "nome": "Direzione Trasparenza Anticorruzione Attività Ispettive e Antiriciclaggio",
+        "nota": null,
+        "pec": "direzionetrasparenzanticorruzioneattivitaispettiveantiriciclaggio@pec.aci.it",
+        "stato": "trovato",
+        "verificato_il": "2026-12-13"
+      },
       "source_refs": [
         "aci"
       ],
@@ -328,6 +336,14 @@
       "kind": "societa_controllo_pubblico",
       "name": "ANAS S.p.A.",
       "pec": "anas@postacert.stradeanas.it",
+      "rpct": {
+        "fonte": "PTPCT Commissario Prisco 2024-2026 (stradeanas.it) + pagina 'Trasparenza Commissario Mucilli'",
+        "nome": null,
+        "nota": "Trovati solo gli RPCT delle strutture commissariali: Dott. Antonio Mercurio (PEC rpct.commissarioprisco@postacert.stradeanas.it) e Dott. Marco Tripaldi (Commissario Mucilli). Il RPCT della societa' non e' individuato: per una richiesta sui dati di esercizio (TGMA) la PEC commissariale sarebbe un indirizzo sbagliato.",
+        "pec": null,
+        "stato": "parziale",
+        "verificato_il": "2026-12-13"
+      },
       "source_refs": [
         "anas"
       ],
@@ -368,6 +384,14 @@
       "kind": "societa_controllo_pubblico",
       "name": "Autostrade per l'Italia S.p.A.",
       "pec": "autostradeperlitalia@pec.autostrade.it",
+      "rpct": {
+        "fonte": "ricerca del 13/12/2026 su autostrade.it (sezione Societa' trasparente) e motori di ricerca: nessuna PEC del RPCT",
+        "nome": null,
+        "nota": null,
+        "pec": null,
+        "stato": "non_trovato",
+        "verificato_il": "2026-12-13"
+      },
       "source_refs": [
         "aspi"
       ],
@@ -522,6 +546,14 @@
       "kind": "ministero",
       "name": "Ministero dell'Economia e delle Finanze",
       "pec": "mef@pec.mef.gov.it",
+      "rpct": {
+        "fonte": "IPA 2026, ipa_unita_organizzative (Ufficio per il supporto al RPCT)",
+        "nome": null,
+        "nota": null,
+        "pec": "responsabileanticorruzione.mef@pec.mef.gov.it",
+        "stato": "trovato",
+        "verificato_il": "2026-12-13"
+      },
       "source_refs": [
         "mef_irpef",
         "opencivitas",
@@ -601,6 +633,14 @@
       "kind": "ministero",
       "name": "Ministero dell'Interno",
       "pec": "gabinetto.ministro@pec.interno.it",
+      "rpct": {
+        "fonte": "interno.gov.it, pagina 'Responsabile della prevenzione della corruzione e della trasparenza' (13/12/2026)",
+        "nome": null,
+        "nota": "PEC dedicata del RPCT, distinta da gabinetto.ministro@pec.interno.it usata per l'istanza.",
+        "pec": "responsabiletrasparenzaecorruzione@pec.interno.it",
+        "stato": "trovato",
+        "verificato_il": "2026-12-13"
+      },
       "source_refs": [
         "ministero_interno"
       ],
@@ -624,6 +664,14 @@
       "kind": "ministero",
       "name": "Ministero della Salute",
       "pec": "gab@postacert.sanita.it",
+      "rpct": {
+        "fonte": "salute.gov.it bloccato da protezione anti-bot il 13/12/2026; nessuna PEC del RPCT reperita",
+        "nome": null,
+        "nota": null,
+        "pec": null,
+        "stato": "non_trovato",
+        "verificato_il": "2026-12-13"
+      },
       "source_refs": [
         "ministero_salute"
       ],
@@ -644,6 +692,14 @@
       "kind": "ministero",
       "name": "Ministero delle Infrastrutture e dei Trasporti",
       "pec": "m_inf@pec.mit.gov.it",
+      "rpct": {
+        "fonte": "mit.gov.it, pagina del RPCT (13/12/2026)",
+        "nome": null,
+        "nota": "Usata per il riesame GTFS del 06/12/2026.",
+        "pec": "rpct@pec.mit.gov.it",
+        "stato": "trovato",
+        "verificato_il": "2026-12-13"
+      },
       "source_refs": [
         "mit",
         "mit_opendata"
@@ -668,6 +724,14 @@
       "kind": "societa_controllo_pubblico",
       "name": "RFI S.p.A. — Rete Ferroviaria Italiana",
       "pec": "reteferroviariaitaliana@pec.rfi.it",
+      "rpct": {
+        "fonte": "ricerca del 13/12/2026 su rfi.it e motori di ricerca: nessuna pagina con la PEC del RPCT",
+        "nome": null,
+        "nota": null,
+        "pec": null,
+        "stato": "non_trovato",
+        "verificato_il": "2026-12-13"
+      },
       "source_refs": [
         "rfi"
       ],

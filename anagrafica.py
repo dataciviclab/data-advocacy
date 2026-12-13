@@ -74,6 +74,19 @@ def valida(d: dict) -> list[str]:
         if pec and not PEC_RE.match(pec):
             errori.append(f"unità `{uid}`: PEC non valida ({pec})")
 
+    for eid, e in enti.items():
+        r = e.get("rpct")
+        if not r:
+            continue
+        if r.get("stato") not in ("trovato", "parziale", "non_trovato"):
+            errori.append(f"{eid}: rpct.stato non valido ({r.get('stato')!r})")
+        if r.get("pec") and not PEC_RE.match(r["pec"]):
+            errori.append(f"{eid}: rpct.pec non valida ({r['pec']})")
+        if r.get("stato") == "trovato" and not r.get("pec"):
+            errori.append(f"{eid}: rpct segnato come trovato ma senza PEC")
+        if r.get("stato") in ("trovato", "parziale") and not r.get("fonte"):
+            errori.append(f"{eid}: rpct senza fonte")
+
     for case_id, info in (d.get("case_to_entity") or {}).items():
         eid = info.get("entity_id") if isinstance(info, dict) else info
         uid = info.get("unit_id") if isinstance(info, dict) else None
@@ -106,6 +119,9 @@ def indirizzi(d: dict, ente_id: str) -> dict[str, str]:
         pec = (unita.get(uid) or {}).get("pec")
         if pec:
             out[pec.lower()] = uid
+    rpct = (e.get("rpct") or {}).get("pec")
+    if rpct:
+        out[rpct.lower()] = "rpct"
     return out
 
 
@@ -155,6 +171,11 @@ def main() -> int:
         for uid in e.get("units") or []:
             u = (d.get("units") or {}).get(uid) or {}
             print(f"  unità {uid}: {u.get('name')} — {u.get('pec') or 'senza PEC'}")
+        r = e.get("rpct")
+        if r:
+            print(f"  RPCT [{r.get('stato')}]: {r.get('nome') or '—'} · {r.get('pec') or 'nessuna PEC'}")
+            if r.get("nota"):
+                print(f"    {r['nota']}")
         return 0
 
     if args.lista:
