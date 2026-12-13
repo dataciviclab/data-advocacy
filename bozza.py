@@ -247,7 +247,8 @@ def _verifica_destinatario(meta: dict, body: str, bid: str, anagrafica: dict | N
 
     print(f"   ente: {nome} · ufficio {ident} · PEC {pec_ufficio or to}")
 
-    for riga in body.splitlines():
+    # il corpo è mandato a capo a 100 colonne: una denominazione può spezzarsi su due righe
+    for riga in [" ".join(body.splitlines())]:
         for m in re.finditer(r"(Direzione Generale|Dipartimento|Divisione)[^\n]{0,90}", riga):
             scritto = mod.normalizza(m.group(0))
             noti = [mod.normalizza(n) for n in mod.nomi_noti(anagrafica, ente)]

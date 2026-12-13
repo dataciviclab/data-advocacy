@@ -97,7 +97,7 @@ def test_record_shape_contratto():
         "target", "issue", "richiedente", "data_invio", "scadenza",
         "protocollo", "data_risposta", "esito", "escalation", "note",
     }
-    optional = {"norma", "tipo_risposta", "verificato_il"}  # retro-compatibile
+    optional = {"norma", "tipo_risposta", "verificato_il", "closure_reason"}  # retro-compatibile
     files = list((REPO / "richieste").glob("*/*.json"))
     assert files, "nessun record da validare"
     for p in files:
@@ -110,6 +110,9 @@ def test_record_shape_contratto():
         ), p.name
         assert rec["escalation"] in ("none", "rpct", "anac"), p.name
         assert rec["esito"] in (None, "ok", "parziale", "rifiutata", "ignorata"), p.name
+        assert rec.get("closure_reason") in (
+            None, "fuori_perimetro", "limite_rpct", "rinuncia",
+        ), p.name
 
 
 @pytest.mark.policy
