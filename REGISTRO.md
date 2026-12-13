@@ -1,8 +1,8 @@
 # Registro FOIA — richieste inviate
 
-_Ultimo atto registrato: 2026-12-11 · 27 richieste_
+_Ultimo atto registrato: 2026-12-13 · 28 richieste_
 
-- **Inviate**: 27
+- **Inviate**: 28
 - **Risposte**: 11
 - **Consegne** (`ok`): 4
 - **Rigetti**: 3
@@ -12,8 +12,9 @@ _Ultimo atto registrato: 2026-12-11 · 27 richieste_
 
 | Target | Issue | Data invio | Richiedente | Scadenza | Esito | Escalation | Protocollo |
 |---|---|---|---|---|---|---|---|
+| mimit_osservaprezzi_livelli | — | 2026-12-13 | 01 | 2027-01-12 | in attesa | — | — |
 | bologna_anagrafe_opendata | — | 2026-12-11 | 01 | 2027-01-10 | in attesa | — | — |
-| opencivitas_documentazione | — | 2026-12-04 | 01 | 2027-01-03 | in attesa | — | — |
+| opencivitas_documentazione | #46 | 2026-12-04 | 01 | 2027-01-03 | in attesa | — | — |
 | aci_lod_riutilizzo | — | 2026-12-04 | 01 | 2027-01-03 | in attesa | — | — |
 | anac_semantica_importi | — | 2026-12-01 | 01 | 2026-12-31 | in attesa | — | — |
 | noipa_assenze_chiarimento | — | 2026-11-26 | 01 | 2026-12-26 | ok | — | — |
@@ -37,5 +38,5 @@ _Ultimo atto registrato: 2026-12-11 · 27 richieste_
 | salute_catalogo_link | #20 | 2026-11-05 | 01 | 2026-12-05 | in attesa | — | — |
 | mit_gtfs_nap | #24 | 2026-11-05 | 01 | 2026-12-05 | in attesa | RPCT | — |
 | art_d15 | #19 | 2026-11-03 | 01 | 2026-12-03 | rifiutata | RPCT | 0105170/2026 |
-| dgstat_modalita_definizione | — | 2026-10-31 | 01 | 2026-11-30 | ok | — | MDG.AD31DEB.DIT.30-11-2026.0042031.E |
+| dgstat_modalita_definizione | #45 | 2026-10-31 | 01 | 2026-11-30 | ok | — | MDG.AD31DEB.DIT.30-11-2026.0042031.E |
 | anac_importo_sal | — | 2026-10-21 | 01 | 2026-11-20 | ok | — | 0099990-2026 |
