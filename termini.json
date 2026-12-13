@@ -1,0 +1,59 @@
+{
+  "_nota": "Termini legali: date che non si calcolano dall'invio. Le scadenze amministrative (30 gg) stanno nel record, in `scadenza`. Qui stanno i termini che nascono da un atto: diniego, riesame, silenzio. Vanno aggiornati a mano.",
+  "_tipi": {
+    "tar": "ricorso al TAR, art. 116 c.p.a. - 30 giorni dalla decisione o dal silenzio",
+    "rpct": "decisione del RPCT sul riesame - 20 giorni, art. 5 co. 7 D.Lgs. 33/2013",
+    "adempimento": "altro termine nostro (chiusura, pubblicazione, risposta)"
+  },
+  "termini": [
+    {
+      "caso": "enea_superbonus",
+      "tipo": "tar",
+      "data": "2026-12-17",
+      "nota": "termine per ricorrere contro il diniego di conferma (30 gg dalla notifica del 17/11)",
+      "fonte": "art. 5 co. 7 D.Lgs. 33/2013 + art. 116 co. 1 c.p.a."
+    },
+    {
+      "caso": "art_d15",
+      "tipo": "tar",
+      "data": "2026-12-23",
+      "nota": "termine per ricorrere contro il diniego (30 gg dalla notifica del 23/11); il riesame non lo sospende",
+      "fonte": "art. 5 co. 7 D.Lgs. 33/2013 + art. 116 co. 1 c.p.a."
+    },
+    {
+      "caso": "mit_gtfs_nap",
+      "tipo": "rpct",
+      "data": "2026-12-26",
+      "nota": "decisione del RPCT sul riesame inviato il 06/12 (20 gg)",
+      "fonte": "art. 5 co. 7 D.Lgs. 33/2013"
+    },
+    {
+      "caso": "mit_gtfs_nap",
+      "tipo": "tar",
+      "data": "2027-01-04",
+      "nota": "termine TAR se il RPCT non decide (30 gg dal silenzio del 05/12)",
+      "fonte": "art. 116 co. 1 c.p.a."
+    },
+    {
+      "caso": "enac_traffico",
+      "tipo": "rpct",
+      "data": "2026-12-31",
+      "nota": "decisione del RPCT sul riesame inviato l'11/12 (20 gg)",
+      "fonte": "art. 5 co. 7 D.Lgs. 33/2013"
+    },
+    {
+      "caso": "enac_traffico",
+      "tipo": "tar",
+      "data": "2027-01-09",
+      "nota": "termine TAR se il RPCT non decide (30 gg dal silenzio del 10/12)",
+      "fonte": "art. 116 co. 1 c.p.a."
+    },
+    {
+      "caso": "mit_erp_monitoraggio",
+      "tipo": "tar",
+      "data": "2027-01-10",
+      "nota": "termine TAR se il MIT non nomina l'ufficio titolare dell'applicativo",
+      "fonte": "art. 116 co. 1 c.p.a."
+    }
+  ]
+}

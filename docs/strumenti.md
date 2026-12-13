@@ -30,11 +30,24 @@ python registro.py nota <target>/<file> "testo" [--append]
 python registro.py norma <target>/<file> --norma <id> [--norma <id> ...]
 python registro.py lista          # tutte le richieste
 python registro.py mio 01         # solo quelle di un richiedente
-python registro.py scadenze       # oltre i 30 giorni senza esito
+python registro.py scadenze       # oltre i 30 giorni senza esito (solo amministrative)
+python registro.py avvisi         # report per il promemoria: scadute + in scadenza + termini legali
 python registro.py collegamenti   # richieste inviate senza Issue collegata (gate CI)
 python registro.py collegamento <target>/<file> N   # collega una Issue a posteriori
 python registro.py build          # rigenera REGISTRO.md
 ```
+
+`registro.py avvisi` produce il markdown che il workflow **Scadenze** pubblica ogni giorno in una
+Issue (assegnata al manutentore, con un commento al giorno finché c'è qualcosa di urgente). Prima
+lo stesso controllo stampava in un log di GitHub Actions: nessuno lo leggeva, e il 13/12/2026 sei
+richieste risultavano scadute da giorni senza che nessuno lo sapesse.
+
+Due sorgenti di date, e non vanno confuse:
+
+| Sorgente | Cosa contiene |
+|---|---|
+| `richieste/*/*.json` → `scadenza` | 30 giorni dall'invio (art. 5 co. 6). Calcolata, non si tocca a mano |
+| `termini.json` | termini legali: TAR (30 gg dalla decisione o dal silenzio, art. 116 co. 1 c.p.a.) e decisione del RPCT (20 gg, art. 5 co. 7). **Si aggiornano a mano** quando arriva un diniego o si invia un riesame |
 
 `registro.py collegamenti` è un **gate**, non un report: esce con codice 1 se una richiesta
 inviata da più di due giorni non ha una Issue. La regola esiste perché senza di essa cinque

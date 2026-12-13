@@ -1,7 +1,7 @@
 # Struttura dei commi degli articoli citati nei testi del repo.
 # Generato da `python obblighi/check_citazioni.py --refresh` (legal-graph).
 # `commi: null` = articolo noto ma testo non verificabile: il check segnala, non fallisce.
-verificato_il: '2026-12-02'
+verificato_il: '2026-12-13'
 fonte: legal-graph
 norme:
   33/2013:
@@ -114,4 +114,6 @@ norme:
         - 9
   104/2010:
     urn: urn:nir:stato:decreto.legislativo:2010-07-02;104
-    articoli: {}
+    articoli:
+      '116':
+        commi: null

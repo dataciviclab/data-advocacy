@@ -34,6 +34,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent
 RICHIESTE = REPO / "richieste"
+TERMINI = REPO / "termini.json"
 REGISTRO = REPO / "REGISTRO.md"
 RICHIEDENTE_LOCALE = REPO / "richiedente.json"
 
@@ -273,6 +274,55 @@ def senza_issue(
     return out
 
 
+
+
+def carica_termini(path: Path = TERMINI) -> list[dict]:
+    """Termini legali (TAR, decisioni RPCT): date che non si calcolano dall'invio."""
+    if not path.exists():
+        return []
+    try:
+        return json.loads(path.read_text()).get("termini") or []
+    except json.JSONDecodeError:
+        print(f"⚠️  {path.name} illeggibile: i termini legali non sono riportati", file=sys.stderr)
+        return []
+
+
+def avvisi(records: list[tuple[Path, dict]], termini: list[dict], oggi: date | None = None) -> dict:
+    """Cosa scade: amministrativo (30 gg) e legale (TAR, RPCT), separati e ordinati."""
+    oggi = oggi or date.today()
+    scadute, in_scadenza, legali = [], [], []
+    for p, r in records:
+        if r.get("esito"):
+            continue
+        scad = r.get("scadenza")
+        if not scad:
+            continue
+        try:
+            giorni = (date.fromisoformat(scad) - oggi).days
+        except ValueError:
+            continue
+        escalata = r.get("escalation") not in (None, "none")
+        voce = {"target": r.get("target"), "record": f"{r.get('target')}/{p.name}",
+                "scadenza": scad, "giorni": giorni, "issue": r.get("issue"), "escalata": escalata}
+        if giorni < 0 and not escalata:
+            scadute.append(voce)
+        elif 0 <= giorni <= 7:
+            in_scadenza.append(voce)
+    for t in termini:
+        try:
+            giorni = (date.fromisoformat(str(t.get("data"))) - oggi).days
+        except ValueError:
+            continue
+        if giorni <= 30:
+            legali.append({**t, "giorni": giorni})
+    scadute.sort(key=lambda v: v["giorni"])
+    in_scadenza.sort(key=lambda v: v["giorni"])
+    legali.sort(key=lambda v: v["giorni"])
+    return {"scadute": scadute, "in_scadenza": in_scadenza, "legali": legali,
+            "urgente": bool(scadute) or any(v["giorni"] <= 3 for v in in_scadenza + legali)}
+
+
+
 # ── Comandi ────────────────────────────────────────────────────────────────
 
 
@@ -462,6 +512,49 @@ def cmd_collegamenti(_args: argparse.Namespace) -> None:
     sys.exit(1)
 
 
+
+
+def cmd_avvisi(_args: argparse.Namespace) -> None:
+    """Report markdown per il promemoria: lo pubblica il workflow, non un log."""
+    a = avvisi(carica_tutti(), carica_termini())
+    oggi = date.today().isoformat()
+    print(f"<!-- {'URGENTE' if a['urgente'] else 'OK'} -->")
+    print(f"# ⏰ Scadenze — aggiornato al {oggi}\n")
+    print("Generato da `registro.py avvisi` (workflow *Scadenze*). Non modificare a mano: "
+          "il corpo viene riscritto ogni giorno. I termini legali stanno in `termini.json`.\n")
+
+    if a["scadute"]:
+        print("## Scadute e non escalate\n")
+        print("| giorni di ritardo | richiesta | termine | Issue |")
+        print("|---|---|---|---|")
+        for v in a["scadute"]:
+            print(f"| {-v['giorni']} | `{v['target']}` | {v['scadenza']} | #{v['issue']} |")
+        print("\nRimedio: `registro.py escalation <target>/<file> rpct` (art. 5 co. 7). "
+              "Se non esiste un RPCT utilizzabile, va scritto nel record: è un limite, non una dimenticanza.\n")
+
+    if a["in_scadenza"]:
+        print("## Entro 7 giorni\n")
+        print("| giorni | richiesta | termine | Issue |")
+        print("|---|---|---|---|")
+        for v in a["in_scadenza"]:
+            print(f"| {v['giorni']} | `{v['target']}` | {v['scadenza']} | #{v['issue']} |")
+        print()
+
+    if a["legali"]:
+        print("## Termini legali (30 giorni)\n")
+        print("| giorni | caso | tipo | data | cosa |")
+        print("|---|---|---|---|---|")
+        for v in a["legali"]:
+            giorni = "scaduto" if v["giorni"] < 0 else v["giorni"]
+            print(f"| {giorni} | `{v['caso']}` | {v['tipo']} | {v['data']} | {v.get('nota','')} |")
+        print("\nFonti: art. 5 co. 7 D.Lgs. 33/2013 (riesame, 20 gg al RPCT) e art. 116 co. 1 c.p.a. "
+              "(ricorso entro 30 giorni dalla decisione o dal silenzio).\n")
+
+    if not (a["scadute"] or a["in_scadenza"] or a["legali"]):
+        print("Niente in scadenza nei prossimi 7 giorni.\n")
+
+
+
 def cmd_build(_args: argparse.Namespace) -> None:
     REGISTRO.write_text(build_registro())
     print(f"✅ Registro aggiornato: {REGISTRO}")
@@ -486,7 +579,7 @@ def main() -> None:
         "comando",
         choices=[
             "nuova", "risposta", "escalation", "nota", "norma", "verifica",
-            "collegamento", "collegamenti",
+            "collegamento", "collegamenti", "avvisi",
             "lista", "mio", "scadenze", "build",
         ],
     )
@@ -550,6 +643,8 @@ def main() -> None:
         cmd_lista(args)
     elif args.comando == "collegamento":
         cmd_collegamento(args)
+    elif args.comando == "avvisi":
+        cmd_avvisi(args)
     elif args.comando == "collegamenti":
         cmd_collegamenti(args)
     elif args.comando == "scadenze":

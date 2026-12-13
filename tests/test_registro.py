@@ -205,3 +205,42 @@ def test_collegamento_imposta_issue_su_record_esistente(tmp_path, monkeypatch):
     args = argparse.Namespace(arg=f"prova_collegamento/{path.name}", arg2="77", issue=None)
     registro.cmd_collegamento(args)
     assert registro.carica_record(path)["issue"] == 77
+
+
+@pytest.mark.contract
+def test_avvisi_separa_scadute_scadenze_e_termini(tmp_path):
+    """Il promemoria deve vedere tre cose: amministrative scadute, in scadenza, termini legali.
+
+    Regressione del 13/12/2026: il vecchio workflow stampava solo `scadenze()` in un log di
+    Actions, e i termini TAR/RPCT (che non stanno nel record) non li vedeva nessuno.
+    """
+    oggi = date(2026, 12, 13)
+    records = [
+        (tmp_path / "a.json", {"target": "scaduta", "data_invio": "2026-11-01",
+                               "scadenza": "2026-12-05", "escalation": "none", "issue": 1}),
+        (tmp_path / "b.json", {"target": "oggi", "data_invio": "2026-11-13",
+                               "scadenza": "2026-12-13", "escalation": "none", "issue": 2}),
+        (tmp_path / "c.json", {"target": "escalata", "data_invio": "2026-11-05",
+                               "scadenza": "2026-12-05", "escalation": "rpct", "issue": 3}),
+        (tmp_path / "d.json", {"target": "risposta", "data_invio": "2026-11-01",
+                               "scadenza": "2026-12-01", "esito": "ok", "escalation": "none"}),
+    ]
+    termini = [
+        {"caso": "enea", "tipo": "tar", "data": "2026-12-17", "nota": "termine TAR"},
+        {"caso": "lontana", "tipo": "tar", "data": "2027-06-01", "nota": "fuori orizzonte"},
+    ]
+    a = registro.avvisi(records, termini, oggi=oggi)
+    assert [v["target"] for v in a["scadute"]] == ["scaduta"]
+    assert [v["target"] for v in a["in_scadenza"]] == ["oggi"]
+    assert [v["caso"] for v in a["legali"]] == ["enea"]
+    assert a["urgente"] is True
+
+
+@pytest.mark.contract
+def test_avvisi_non_urgente_senza_scadenze(tmp_path):
+    oggi = date(2026, 12, 13)
+    records = [(tmp_path / "a.json", {"target": "tranquilla", "data_invio": "2026-12-10",
+                                      "scadenza": "2027-01-09", "escalation": "none", "issue": 1})]
+    a = registro.avvisi(records, [], oggi=oggi)
+    assert a["urgente"] is False
+    assert a["scadute"] == [] and a["in_scadenza"] == []

@@ -1,0 +1,58 @@
+name: Scadenze
+
+# Pubblica le scadenze in una Issue, non in un log.
+# Prima questo workflow eseguiva `registro.py scadenze` e stampava il risultato nel log di
+# Actions: nessuno lo leggeva, e le richieste scadevano in silenzio (13/12/2026).
+
+on:
+  schedule:
+    - cron: "0 7 * * *" # ogni giorno: le scadenze non si fermano nel weekend
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  avvisi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Genera il report
+        run: python registro.py avvisi > "$RUNNER_TEMP/avvisi.md"
+
+      - name: Pubblica la Issue delle scadenze
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          n=$(gh issue list --state open --search 'Scadenze in:title' --json number --jq '.[0].number // empty')
+
+          if [ -z "${n:-}" ]; then
+            gh issue create \
+              --title "⏰ Scadenze" \
+              --label foia \
+              --assignee Gabrymi93 \
+              --body-file "$RUNNER_TEMP/avvisi.md" >/dev/null
+            n=$(gh issue list --state open --search 'Scadenze in:title' --json number --jq '.[0].number')
+            echo "Issue creata: #$n"
+          else
+            gh issue edit "$n" --body-file "$RUNNER_TEMP/avvisi.md" >/dev/null
+            echo "Issue aggiornata: #$n"
+          fi
+
+          # Un commento al giorno al massimo, e solo se c'è qualcosa di urgente.
+          if grep -q "URGENTE" "$RUNNER_TEMP/avvisi.md"; then
+            oggi=$(date -u +%F)
+            ultimo=$(gh issue view "$n" --json comments --jq '.comments[-1].createdAt // ""' | cut -c1-10)
+            if [ "$ultimo" != "$oggi" ]; then
+              gh issue comment "$n" --body "@Gabrymi93 $oggi: qualcosa è scaduto o scade entro 3 giorni. Tabella aggiornata nel corpo di #$n."
+              echo "Avviso inviato"
+            else
+              echo "Avviso già inviato oggi"
+            fi
+          fi
