@@ -117,3 +117,9 @@ norme:
     articoli:
       '116':
         commi: null
+  175/2016:
+    urn: urn:nir:stato:decreto.legislativo:2016-08-19;175
+    articoli:
+      '2':
+        commi:
+        - 1

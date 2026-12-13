@@ -385,7 +385,7 @@
       "ipa_name": "Camera dei Deputati",
       "ipa_name_match": "exact",
       "ipa_verified": true,
-      "kind": "istituzione",
+      "kind": "organo_costituzionale",
       "name": "Camera dei Deputati",
       "pec": "camera_protcentrale@certcamera.it",
       "source_refs": [
@@ -843,7 +843,7 @@
     }
   },
   "office_checks": {
-    "checked_at": "2026-12-12",
+    "checked_at": "2026-12-13",
     "checks": [
       {
         "entity_id": "comune_bologna",
@@ -891,6 +891,20 @@
         "source": "IPA ipa_unita_organizzative m_svec, 2026-12-02 (denominazione + Mail1 tipo Pec)",
         "status": "verified",
         "unit_id": "dgcm_div6"
+      },
+      {
+        "entity_id": "camera",
+        "note": "«Nell'ambito soggettivo di applicazione del d.lgs. 33/2013 il legislatore non ha considerato direttamente gli Organi costituzionali e gli Organi a rilevanza costituzionale e i loro apparati»: e' auspicato un adeguamento autonomo, non e' un obbligo. La richiesta a Camera (SILOS) e' quindi fuori perimetro FOIA.",
+        "source": "FAQ ANAC, 'Ambito soggettivo di applicazione della trasparenza (art. 2-bis)', consultata il 13/12/2026",
+        "status": "non_soggetto",
+        "unit_id": null
+      },
+      {
+        "entity_id": "aspi",
+        "note": "ASPI: Holding Reti Autostradali 88,06%; HRP partecipata 51% CDP Equity (100% Cassa Depositi e Prestiti), 24,5% Blackstone, 24,5% Macquarie. Controllo pubblico indiretto: la qualificazione come 'societa' in controllo pubblico' (art. 2 co. 1 lett. m D.Lgs. 175/2016) e' plausibile ma va confermata, perche' la catena passa da CDP. ASPI non e' in IPA perche' non e' un'amministrazione: l'assenza di IPA non dice nulla sul perimetro FOIA.",
+        "source": "autostrade.it, pagina Azionisti (consultata il 13/12/2026)",
+        "status": "verified",
+        "unit_id": null
       }
     ],
     "result": "proceed_with_labels",

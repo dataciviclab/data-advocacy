@@ -49,6 +49,10 @@ NORME: dict[str, tuple[str, str]] = {
         "urn:nir:stato:decreto.legislativo:2010-07-02;104",
         r"D\.\s?Lgs\.?\s*104\s*/\s*2010|\bc\.p\.a\.?|codice del processo amministrativo",
     ),
+    "175/2016": (
+        "urn:nir:stato:decreto.legislativo:2016-08-19;175",
+        r"D\.\s?Lgs\.?\s*175\s*/\s*2016|testo unico in materia di societ",
+    ),
 }
 
 # norme che citiamo ma non verifichiamo comma per comma, con il motivo dichiarato.
