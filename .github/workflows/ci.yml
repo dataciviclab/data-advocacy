@@ -26,3 +26,5 @@ jobs:
         run: |
           python registro.py build
           git diff --exit-code REGISTRO.md
+      - name: Ogni richiesta inviata ha una Issue
+        run: python registro.py collegamenti

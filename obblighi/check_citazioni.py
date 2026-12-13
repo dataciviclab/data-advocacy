@@ -51,8 +51,28 @@ NORME: dict[str, tuple[str, str]] = {
     ),
 }
 
+# norme che citiamo ma non verifichiamo comma per comma, con il motivo dichiarato.
+# Non sono errori: la citazione passa, ma il check la nomina invece di ignorarla.
+FUORI_PERIMETRO: dict[str, str] = {
+    "97/2016": "D.Lgs. di riforma del 33/2013: le modifiche sono già nel testo coordinato",
+    "50/2016": "codice dei contratti, citato di passaggio",
+    "200/2021": "disciplina nazionale dei pagamenti PAC",
+    "2021/2116": "regolamento UE: legal-graph copre la normativa italiana",
+    "2023/2854": "Data Act, regolamento UE",
+    "2023/138": "regolamento UE sugli high-value datasets",
+    "2019/1024": "direttiva open data (open data directive)",
+    "47/2014": "decreto-legge sul piano casa",
+}
+
 ART = re.compile(
     r"art(?:icolo)?\.?\s*(\d+(?:-bis)?)(?:\s*(?:,\s*)?(?:co\.?|comma)\s*(\d+))?",
+    re.I,
+)
+# riconosce una citazione normativa generica: serve a non lasciare invisibile
+# una norma che non è in NORME (prima passava senza essere né verificata né segnalata).
+NORMA_GENERICA = re.compile(
+    r"(?:D\.\s?Lgs\.?|D\.\s?L\.|decreto legislativo|decreto-legge"
+    r"|Reg\.\s?UE|Regolamento UE|direttiva UE|legge)\s*(\d+)\s*/\s*(\d{4})",
     re.I,
 )
 QUOTATA = re.compile(r"«[^»]*»")
@@ -100,6 +120,21 @@ def _comma_esiste(rif: dict, norma: str, articolo: str, comma: str | None) -> bo
     return int(comma) in commi
 
 
+def _norma_nella_coda(coda: str) -> str | None:
+    """Identificativo della norma citata dopo l'articolo, o None se non se ne cita una.
+
+    Prima cerca le norme verificate (`NORME`), poi qualsiasi forma riconoscibile: così una
+    norma non coperta diventa un errore esplicito invece di passare invisibile.
+    """
+    for norma, (_urn, pat) in NORME.items():
+        if re.search(pat, coda, re.I):
+            return norma
+    m = NORMA_GENERICA.search(coda)
+    if m:
+        return f"{m.group(1)}/{m.group(2)}"
+    return None
+
+
 def verifica_testo(rif: dict, testo: str, etichetta: str = "testo") -> tuple[list[str], list[str], int]:
     """Come `verifica`, ma su una stringa: serve a controllare un atto prima di generarlo."""
     errori, ignote, ok = [], [], 0
@@ -108,22 +143,36 @@ def verifica_testo(rif: dict, testo: str, etichetta: str = "testo") -> tuple[lis
         for m in ART.finditer(riga):
             art, comma = m.group(1), m.group(2)
             coda = riga[m.end(): m.end() + FINESTRA]
-            for norma, (_urn, pat) in NORME.items():
-                if not re.search(pat, coda, re.I):
-                    continue
-                prefisso = etichetta
-                etichetta_riga = f"{prefisso}: art. {art}"
-                if comma:
-                    etichetta_riga += f", co. {comma}"
-                etichetta_riga += f", D.Lgs. {norma}"
-                esito = _comma_esiste(rif, norma, art, comma)
-                if esito is None:
-                    ignote.append(etichetta_riga)
-                elif esito:
-                    ok += 1
-                else:
-                    errori.append(f"{etichetta_riga}   ← {riga.strip()[:110]}")
-                break
+            norma = _norma_nella_coda(coda)
+            if norma is None:
+                continue
+            etichetta_riga = f"{etichetta}: art. {art}"
+            if comma:
+                etichetta_riga += f", co. {comma}"
+            if norma in FUORI_PERIMETRO:
+                ignote.append(f"{etichetta_riga}, {norma} — fuori perimetro: {FUORI_PERIMETRO[norma]}")
+                continue
+            if norma not in NORME:
+                errori.append(
+                    f"{etichetta_riga}, norma {norma}   ← norma non coperta dal check: "
+                    f"aggiungila a NORME, oppure dichiarala in FUORI_PERIMETRO   | {riga.strip()[:90]}"
+                )
+                continue
+            etichetta_riga += f", D.Lgs. {norma}"
+            articoli = ((rif.get("norme") or {}).get(norma) or {}).get("articoli") or {}
+            if art not in articoli:
+                errori.append(
+                    f"{etichetta_riga}   ← articolo non presente in riferimenti.yaml: "
+                    f"esegui `python obblighi/check_citazioni.py --refresh`   | {riga.strip()[:90]}"
+                )
+                continue
+            esito = _comma_esiste(rif, norma, art, comma)
+            if esito is None:
+                ignote.append(etichetta_riga)
+            elif esito:
+                ok += 1
+            else:
+                errori.append(f"{etichetta_riga}   ← {riga.strip()[:110]}")
     return errori, ignote, ok
 
 
@@ -208,15 +257,16 @@ def main() -> int:
 
     print(f"citazioni verificate: {ok}")
     if ignote:
-        print(f"non verificabili (in tabella senza commi): {len(set(ignote))}")
+        print(f"non verificate ({len(set(ignote))}):")
         for x in sorted(set(ignote))[:8]:
             print(f"  ? {x}")
     if errori:
         print(f"\n❌ CITAZIONI INESISTENTI: {len(errori)}", file=sys.stderr)
         for x in errori:
             print(f"  ✗ {x}", file=sys.stderr)
-        print("\nCorreggi la citazione o, se la norma è cambiata, "
-              "rigenera la tabella con --refresh.", file=sys.stderr)
+        print("\nCorreggi la citazione; se la norma è nuova, aggiungila a NORME e rigenera "
+              "la tabella con --refresh. Se non è verificabile, dichiarala in FUORI_PERIMETRO.",
+              file=sys.stderr)
         return 1
     print("✅ nessuna citazione inesistente")
     return 0

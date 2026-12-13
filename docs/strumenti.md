@@ -31,8 +31,14 @@ python registro.py norma <target>/<file> --norma <id> [--norma <id> ...]
 python registro.py lista          # tutte le richieste
 python registro.py mio 01         # solo quelle di un richiedente
 python registro.py scadenze       # oltre i 30 giorni senza esito
+python registro.py collegamenti   # richieste inviate senza Issue collegata (gate CI)
+python registro.py collegamento <target>/<file> N   # collega una Issue a posteriori
 python registro.py build          # rigenera REGISTRO.md
 ```
+
+`registro.py collegamenti` è un **gate**, non un report: esce con codice 1 se una richiesta
+inviata da più di due giorni non ha una Issue. La regola esiste perché senza di essa cinque
+richieste sono passate senza Issue fra il 23/11 e il 13/12/2026 (audit del 13/12).
 
 Il ciclo completo:
 

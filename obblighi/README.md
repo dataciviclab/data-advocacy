@@ -26,8 +26,24 @@ norma (urn + articolo + comma + ancora)   obblighi.yaml
 | `mapping_source_ipa.yaml` | 36 `source_id` → `codice_ipa` (fonte ↔ ente) |
 | `schemas/` | schema JSON di `obligation` e `application` |
 | `locator.py` | verifica l'ancora **dentro il comma** (offline, via `legal-graph`) |
+| `check_citazioni.py` | ogni «art. N, co. M» dei testi del repo deve esistere davvero |
 | `validate.py` | schema + FK + integrità; `--with-locator` per le ancore |
 | `build_mapping.py` | genera/verifica il mapping dal clean IPA |
+
+### `check_citazioni.py` — politica (fail-closed, dal 13/12/2026)
+
+Blocca la generazione di un atto (`bozza.py`) e la CI se una citazione non è verificabile:
+
+| Caso | Prima | Ora |
+|---|---|---|
+| comma inesistente di un articolo in tabella | errore | errore |
+| articolo non presente in `riferimenti.yaml` | warning | **errore** — rigenera con `--refresh` |
+| norma fuori da `NORME` | **invisibile** | **errore** — aggiungila a `NORME` o dichiarala in `FUORI_PERIMETRO` |
+| norma in `FUORI_PERIMETRO` (es. regolamenti UE) | invisibile | segnalata, non bloccante |
+| check che non riesce a girare | warning, l'atto parte | **errore**, l'atto non parte |
+
+Motivo del cambio: l'audit del 13/12/2026 ha misurato che «art. 99, comma 1, D.Lgs. 33/2013»
+(articolo inesistente) e «art. 5, D.Lgs. 50/2016» (norma fuori tabella) passavano entrambi.
 
 ## Obblighi (`obblighi.yaml`)
 

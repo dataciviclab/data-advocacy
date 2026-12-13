@@ -242,6 +242,37 @@ def scadenze(records: list[tuple[Path, dict]], oggi: date | None = None) -> list
     return out
 
 
+GIORNI_GRAZIA_ISSUE = 2
+
+
+def senza_issue(
+    records: list[tuple[Path, dict]],
+    oggi: date | None = None,
+    giorni: int = GIORNI_GRAZIA_ISSUE,
+) -> list[tuple[Path, dict]]:
+    """Richieste inviate da più di `giorni` giorni e senza Issue collegata.
+
+    La procedura (docs/strumenti.md) prescrive: apri la Issue, poi `nuova --issue N`.
+    Nulla lo imponeva, e fra il 23/11 e il 13/12 cinque richieste sono passate senza.
+    """
+    oggi = oggi or date.today()
+    out = []
+    for p, r in records:
+        if r.get("issue"):
+            continue
+        invio = r.get("data_invio")
+        if not invio:
+            continue
+        try:
+            giorni_invio = (oggi - date.fromisoformat(invio)).days
+        except ValueError:
+            out.append((p, r))  # data illeggibile: è comunque un problema
+            continue
+        if giorni_invio > giorni:
+            out.append((p, r))
+    return out
+
+
 # ── Comandi ────────────────────────────────────────────────────────────────
 
 
@@ -405,6 +436,32 @@ def cmd_scadenze(_args: argparse.Namespace) -> None:
     print()
 
 
+def cmd_collegamento(args: argparse.Namespace) -> None:
+    if not args.arg:
+        print("❌ Usa: registro.py collegamento <target>/<file> <numero issue>", file=sys.stderr)
+        sys.exit(1)
+    numero = args.arg2 if args.arg2 and args.arg2.isdigit() else None
+    if numero is None:
+        print("❌ Mancante il numero della Issue.", file=sys.stderr)
+        sys.exit(1)
+    path = risolvi_record(args.arg)
+    rec = aggiorna_record(path, issue=int(numero))
+    print(f"✅ {rec['target']} ({path.name}): issue = #{numero}")
+
+
+def cmd_collegamenti(_args: argparse.Namespace) -> None:
+    orfane = senza_issue(carica_tutti(), giorni=_args.giorni)
+    if not orfane:
+        print("\n✅ Ogni richiesta inviata ha una Issue collegata.\n")
+        return
+    print(f"\n❌ RICHIESTE SENZA ISSUE ({len(orfane)}) — oltre {_args.giorni} giorni dall'invio\n")
+    for p, r in orfane:
+        print(f"  • {r.get('target')} — inviata {r.get('data_invio')}, scadenza {r.get('scadenza')}")
+        print(f"    ▶  apri la Issue, poi: python registro.py collegamento {r.get('target')}/{p.name} N")
+    print()
+    sys.exit(1)
+
+
 def cmd_build(_args: argparse.Namespace) -> None:
     REGISTRO.write_text(build_registro())
     print(f"✅ Registro aggiornato: {REGISTRO}")
@@ -429,6 +486,7 @@ def main() -> None:
         "comando",
         choices=[
             "nuova", "risposta", "escalation", "nota", "norma", "verifica",
+            "collegamento", "collegamenti",
             "lista", "mio", "scadenze", "build",
         ],
     )
@@ -453,6 +511,12 @@ def main() -> None:
         help="data effettiva della risposta (default: oggi)",
     )
     parser.add_argument("--note", default="", help="nota libera")
+    parser.add_argument(
+        "--giorni",
+        type=int,
+        default=2,
+        help="giorni di tolleranza prima di segnalare una richiesta senza Issue (default 2)",
+    )
     parser.add_argument(
         "--append",
         action="store_true",
@@ -484,6 +548,10 @@ def main() -> None:
             args.arg = _richiedente_locale()
             print(f"(richiedente locale: {args.arg})")
         cmd_lista(args)
+    elif args.comando == "collegamento":
+        cmd_collegamento(args)
+    elif args.comando == "collegamenti":
+        cmd_collegamenti(args)
     elif args.comando == "scadenze":
         cmd_scadenze(args)
     elif args.comando == "build":

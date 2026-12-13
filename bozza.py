@@ -199,13 +199,19 @@ def _verifica_citazioni(body: str, bid: str) -> None:
         spec.loader.exec_module(mod)
         riferimenti = mod.carica_riferimenti()
         if not riferimenti:
-            return
-        errori, _ignote, _ok = mod.verifica_testo(riferimenti, body, f"blocco {bid}")
-    except Exception as e:  # pragma: no cover - il check non deve impedire la generazione per un errore suo
-        print(f"⚠️  controllo citazioni non eseguito: {e}", file=sys.stderr)
-        return
+            print("❌ tabella `obblighi/riferimenti.yaml` assente o vuota: "
+                  "l'atto non viene generato senza il controllo citazioni.", file=sys.stderr)
+            raise SystemExit(1)
+        errori, ignote, _ok = mod.verifica_testo(riferimenti, body, f"blocco {bid}")
+    except Exception as e:  # pragma: no cover - dipende dall'ambiente
+        print(f"❌ controllo citazioni non eseguito ({e}): l'atto non viene generato.", file=sys.stderr)
+        raise SystemExit(1) from e
+    if ignote:
+        print("⚠️  citazioni non verificate in questo atto:", file=sys.stderr)
+        for x in ignote:
+            print(f"   ? {x}", file=sys.stderr)
     if errori:
-        print("❌ citazioni normative inesistenti nel testo:", file=sys.stderr)
+        print("❌ citazioni normative inesistenti o non coperte dal testo:", file=sys.stderr)
         for x in errori:
             print(f"   ✗ {x}", file=sys.stderr)
         raise SystemExit(1)

@@ -176,3 +176,32 @@ def test_cmd_nota_append(tmp_path, monkeypatch):
         )
     )
     assert json.loads(p.read_text())["note"] == "prima\nseconda"
+
+
+@pytest.mark.contract
+def test_senza_issue_segnala_le_inviate_ma_non_quelle_di_oggi(tmp_path):
+    """Regressione dell'audit 13/12/2026: 5 richieste inviate senza Issue collegata.
+
+    La regola è: oltre la tolleranza, una richiesta inviata deve avere una Issue.
+    """
+    oggi = date(2026, 12, 13)
+    records = [
+        (tmp_path / "a.json", {"target": "vecchia_senza_issue", "data_invio": "2026-11-01"}),
+        (tmp_path / "b.json", {"target": "vecchia_con_issue", "data_invio": "2026-11-01", "issue": 42}),
+        (tmp_path / "c.json", {"target": "inviata_oggi", "data_invio": "2026-12-13"}),
+    ]
+    out = registro.senza_issue(records, oggi=oggi)
+    assert [r["target"] for _, r in out] == ["vecchia_senza_issue"]
+
+
+@pytest.mark.contract
+def test_collegamento_imposta_issue_su_record_esistente(tmp_path, monkeypatch):
+    """Un record creato senza --issue deve poter essere collegato dopo, senza riscriverlo."""
+    base = tmp_path / "richieste"
+    monkeypatch.setattr(registro, "RICHIESTE", base)
+    path = registro.percorso_record("prova_collegamento", "2026-12-01", "01", base=base)
+    path.parent.mkdir(parents=True)
+    registro.salva_record(path, {"target": "prova_collegamento", "data_invio": "2026-12-01", "issue": None})
+    args = argparse.Namespace(arg=f"prova_collegamento/{path.name}", arg2="77", issue=None)
+    registro.cmd_collegamento(args)
+    assert registro.carica_record(path)["issue"] == 77

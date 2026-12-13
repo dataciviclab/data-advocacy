@@ -64,10 +64,16 @@ def test_citazione_tra_caporali_ignorata(tmp_path):
     assert ok == 0
 
 
-def test_articolo_fuori_tabella_e_ignoto(tmp_path):
+def test_articolo_fuori_tabella_blocca(tmp_path):
+    """Articolo non in tabella = non verificato: blocca (audit 13/12/2026).
+
+    Prima era solo un warning, e un articolo inventato passava. Il contratto ora è
+    fail-closed: se l'articolo manca in `riferimenti.yaml`, si rigenera con --refresh.
+    """
     errori, ignote, _ = _verifica(tmp_path, "l'art. 99, comma 3, del D.Lgs. 33/2013")
-    assert errori == []
-    assert len(ignote) == 1
+    assert ignote == []
+    assert len(errori) == 1
+    assert "articolo non presente" in errori[0]
 
 
 def test_repo_reale_pulito():
@@ -100,3 +106,34 @@ def test_bozza_blocca_citazione_errata():
 def test_bozza_accetta_citazione_corretta():
     bozza = _load_bozza()
     bozza._verifica_citazioni("ai sensi dell'art. 7, comma 1, del D.Lgs. 33/2013", "prova")
+
+
+def test_articolo_non_in_tabella_blocca(tmp_path):
+    """Regressione dell'audit 13/12: `art. 99` del 33/2013 passava con un warning."""
+    errori, _, _ = _verifica(tmp_path, "ai sensi dell'art. 99, comma 1, del D.Lgs. 33/2013")
+    assert len(errori) == 1
+    assert "articolo non presente" in errori[0]
+
+
+def test_norma_fuori_perimetro_segnalata_ma_passa(tmp_path):
+    """Una norma dichiarata in FUORI_PERIMETRO non blocca, ma non è più invisibile."""
+    errori, ignote, _ = _verifica(
+        tmp_path, "ai sensi dell'art. 6, comma 1, del D.Lgs. 97/2016"
+    )
+    assert errori == []
+    assert any("fuori perimetro" in x for x in ignote)
+
+
+def test_norma_non_coperta_blocca(tmp_path):
+    """Regressione dell'audit 13/12: una norma fuori da NORME passava senza output."""
+    errori, _, _ = _verifica(tmp_path, "ai sensi dell'art. 5 del D.Lgs. 99/2099")
+    assert len(errori) == 1
+    assert "norma non coperta" in errori[0]
+
+
+def test_bozza_blocca_articolo_non_in_tabella():
+    import pytest
+
+    bozza = _load_bozza()
+    with pytest.raises(SystemExit):
+        bozza._verifica_citazioni("ai sensi dell'art. 99, comma 1, del D.Lgs. 33/2013", "prova")
