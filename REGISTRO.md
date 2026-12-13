@@ -15,9 +15,9 @@ _Ultimo atto registrato: 2026-12-13 · 28 richieste_
 | mimit_osservaprezzi_livelli | — | 2026-12-13 | 01 | 2027-01-12 | in attesa | — | — |
 | bologna_anagrafe_opendata | — | 2026-12-11 | 01 | 2027-01-10 | in attesa | — | — |
 | opencivitas_documentazione | #46 | 2026-12-04 | 01 | 2027-01-03 | in attesa | — | — |
-| aci_lod_riutilizzo | — | 2026-12-04 | 01 | 2027-01-03 | in attesa | — | — |
-| anac_semantica_importi | — | 2026-12-01 | 01 | 2026-12-31 | in attesa | — | — |
-| noipa_assenze_chiarimento | — | 2026-11-26 | 01 | 2026-12-26 | ok | — | — |
+| aci_lod_riutilizzo | #48 | 2026-12-04 | 01 | 2027-01-03 | in attesa | — | — |
+| anac_semantica_importi | #49 | 2026-12-01 | 01 | 2026-12-31 | in attesa | — | — |
+| noipa_assenze_chiarimento | #50 | 2026-11-26 | 01 | 2026-12-26 | ok | — | — |
 | mit_erp_monitoraggio | #43 | 2026-11-23 | 01 | 2026-12-23 | parziale | — | 0018788/2026 |
 | mit_catalogo_segnalazione_rpct | #44 | 2026-11-23 | 01 | 2026-12-23 | in attesa | — | 0000918/2026 |
 | cdc_bdu_metadati | #42 | 2026-11-20 | 01 | 2026-12-20 | in attesa | — | — |
@@ -39,4 +39,4 @@ _Ultimo atto registrato: 2026-12-13 · 28 richieste_
 | mit_gtfs_nap | #24 | 2026-11-05 | 01 | 2026-12-05 | in attesa | RPCT | — |
 | art_d15 | #19 | 2026-11-03 | 01 | 2026-12-03 | rifiutata | RPCT | 0105170/2026 |
 | dgstat_modalita_definizione | #45 | 2026-10-31 | 01 | 2026-11-30 | ok | — | MDG.AD31DEB.DIT.30-11-2026.0042031.E |
-| anac_importo_sal | — | 2026-10-21 | 01 | 2026-11-20 | ok | — | 0099990-2026 |
+| anac_importo_sal | #51 | 2026-10-21 | 01 | 2026-11-20 | ok | — | 0099990-2026 |
