@@ -12,8 +12,8 @@ _Ultimo atto registrato: 2026-12-13 · 28 richieste_
 
 | Target | Issue | Data invio | Richiedente | Scadenza | Esito | Escalation | Protocollo |
 |---|---|---|---|---|---|---|---|
-| mimit_osservaprezzi_livelli | — | 2026-12-13 | 01 | 2027-01-12 | in attesa | — | — |
-| bologna_anagrafe_opendata | — | 2026-12-11 | 01 | 2027-01-10 | in attesa | — | — |
+| mimit_osservaprezzi_livelli | #52 | 2026-12-13 | 01 | 2027-01-12 | in attesa | — | — |
+| bologna_anagrafe_opendata | #53 | 2026-12-11 | 01 | 2027-01-10 | in attesa | — | — |
 | opencivitas_documentazione | #46 | 2026-12-04 | 01 | 2027-01-03 | in attesa | — | — |
 | aci_lod_riutilizzo | #48 | 2026-12-04 | 01 | 2027-01-03 | in attesa | — | — |
 | anac_semantica_importi | #49 | 2026-12-01 | 01 | 2026-12-31 | in attesa | — | — |

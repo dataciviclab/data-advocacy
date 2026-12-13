@@ -36,7 +36,11 @@ proprio.
 - `target` — slug del dataset richiesto, corrisponde alla cartella.
 - `issue` — numero della Issue che descrive il target.
 - `richiedente` — etichetta anonima (`01`, `02`, …). L'identità vera resta in `richiedente.json`,
-  che non è versionato.
+  che non è versionato. **Un numero per persona**: `richiedente.example.json` arriva con `01`, e il
+  primo che contribuisce tiene `01`. Chi arriva dopo prende il primo numero libero guardando
+  `REGISTRO.md` (oggi è in uso solo `01`). Due persone con lo stesso numero producono record
+  indistinguibili; se scrivono sullo stesso target lo stesso giorno si scontrano anche sul nome del
+  file, che è `<target>/<data>_<richiedente>.json`.
 - `data_invio` / `scadenza` — la scadenza è `data_invio + 30 giorni`, calcolata in automatico.
 - `protocollo` — numero assegnato dall'ente alla ricezione.
 - `esito` — `null` (in attesa) · `ok` · `parziale` · `rifiutata` · `ignorata`.
@@ -49,6 +53,14 @@ proprio.
 
 **Correzione verificata** = `esito: ok` **e** `verificato_il` valorizzato. Un "ok" senza verifica
 sul dato non conta.
+
+### Dove sta il testo dell'atto
+
+Le bozze `.eml` stanno in `bozze/`, che **non è versionata**: contengono nome e PEC della persona
+fisica che ha firmato. Nei record il percorso compare come «copia locale, non versionata».
+Il contenuto pubblico dell'atto è nel commento della Issue collegata; il record ne conserva la
+sostanza (cosa è stato chiesto, a chi, quando, con quale risposta). Chi clona il repo non trova le
+`.eml`, e non deve trovarle.
 
 ## Escalation
 

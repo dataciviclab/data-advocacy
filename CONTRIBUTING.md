@@ -42,6 +42,9 @@ PEC restano in locale (`richiedente.json`): non vanno mai committate.
 python registro.py nuova <target> --issue <N>
 ```
 
+Se è la tua prima richiesta, imposta in `richiedente.json` il **primo numero libero** guardando
+`REGISTRO.md` (oggi è in uso solo `01`): il numero identifica te, non il target.
+
 Subito dopo, **lascia un commento sulla Issue**: data di consegna, scadenza, norme e path
 del record. La Issue è il contesto pubblico del target; il commento è la traccia di invio,
 visibile a chi non apre `richieste/`.

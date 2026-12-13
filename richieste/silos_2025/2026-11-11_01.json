@@ -8,7 +8,7 @@
   "data_risposta": null,
   "esito": null,
   "escalation": "none",
-  "note": "PEC consegnata a camera_protcentrale@certcamera.it (accettazione 17:37:48, consegna 17:37:51). Target: dump SILOS 2025 in CSV, struttura del 2024, o riallineamento del dump. Bozza: bozze/silos_2025.eml.",
+  "note": "PEC consegnata a camera_protcentrale@certcamera.it (accettazione 17:37:48, consegna 17:37:51). Target: dump SILOS 2025 in CSV, struttura del 2024, o riallineamento del dump. Bozza (copia locale, non versionata): bozze/silos_2025.eml.",
   "norma": [
     "art6_formati_dlgs36",
     "art7_formato_aperto"

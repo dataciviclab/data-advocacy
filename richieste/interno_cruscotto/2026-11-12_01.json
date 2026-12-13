@@ -8,7 +8,7 @@
   "data_risposta": null,
   "esito": null,
   "escalation": "none",
-  "note": "PEC consegnata a gabinetto.ministro@pec.interno.it (accettazione 14:23:48, consegna 14:23:50, id jpec13219.20261112142348.51788.4000.1.1@pec.aruba.it). Target: Cruscotto statistico immigrazione in CSV (211 PDF dal 2017, DiPS titolare / DLCI editore). Bozza: bozze/interno_cruscotto.eml.",
+  "note": "PEC consegnata a gabinetto.ministro@pec.interno.it (accettazione 14:23:48, consegna 14:23:50, id jpec13219.20261112142348.51788.4000.1.1@pec.aruba.it). Target: Cruscotto statistico immigrazione in CSV (211 PDF dal 2017, DiPS titolare / DLCI editore). Bozza (copia locale, non versionata): bozze/interno_cruscotto.eml.",
   "norma": [
     "art5_riutilizzo_dlgs36",
     "art6_formati_dlgs36"
