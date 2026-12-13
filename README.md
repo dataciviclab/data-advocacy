@@ -23,11 +23,9 @@ Quattro ruoli. Non serve farli tutti: il punto è che si possono **separare**.
 | **Revisore** | controlla che l'evidenza sia datata e riproducibile prima dell'invio | no |
 | **Manutentore** | merge, registro, coerenza del board | no |
 
-I target già pronti e non ancora inviati sono in [`TARGETS.md`](TARGETS.md). Chi non ha una PEC
-può comunque proporre un target, verificarlo e scrivere la richiesta: **un'altra persona la
-invierà**.
-
-Board operativo: [FOIA Layer 2](https://github.com/orgs/dataciviclab/projects/8).
+I target pronti e non ancora inviati stanno nella colonna **Da inviare** del
+[board FOIA Layer 2](https://github.com/orgs/dataciviclab/projects/8). Chi non ha una PEC può
+comunque proporre un target, verificarlo e scrivere la richiesta: **un'altra persona la invierà**.
 
 ---
 
@@ -54,7 +52,7 @@ Ogni difetto dichiarato deve avere tre cose: un **URL**, una **data di verifica*
 | **Target** — dataset + evidenza del difetto | Issue GitHub (`foia-request.yml`) | chiunque |
 | **Richiesta** — una PEC inviata | `richieste/<target>/<data>_<richiedente>.json` | `registro.py` |
 | **Registro** — tabella pubblica | `REGISTRO.md` | `registro.py` (generato) |
-| **Enti** — anagrafica: PEC, unità, competenza verificata | `entities/registry.json` | revisione manuale, con la fonte |
+| **Anagrafica** — enti: PEC, unità, competenza verificata | `anagrafica/registry.json` | revisione manuale, con la fonte |
 
 Una sola fonte di verità: i file in `richieste/`. Il registro è **derivato**, mai editato a mano.
 L'identità e la PEC del richiedente restano **locali** (`richiedente.json`, non versionato): nel
@@ -71,7 +69,7 @@ Forma del record, stati e regole di escalation: [`docs/modello-dati.md`](docs/mo
 |---|---|
 | `registro.py` | registro delle richieste: record, scadenze, tabella pubblica |
 | `bozza.py` | genera la bozza `.eml` (testo + HTML + allegati) da una nota-richiesta |
-| `enti.py` | anagrafica enti: valida il registro, mostra la scheda di un ente |
+| `anagrafica.py` | enti: valida il registro, mostra la scheda di un ente |
 | `portal_scan.py` | confronta il portale diretto di un ente col catalogo nazionale |
 | `obblighi/` | obblighi informativi ancorati al testo di legge (norma → ente → evidenza) |
 | `foia.py` | campagna 2026 archiviata (Layer 1) |
@@ -94,7 +92,7 @@ storico resta in `foia.py` e `data/archivio/`.
 - [Come contribuire](CONTRIBUTING.md)
 - [Codice di condotta](CODE_OF_CONDUCT.md)
 - [Cosa pubblichiamo e diritto di replica](DISCLAIMER.md)
-- [Target pronti da inviare](TARGETS.md)
+- [Board: target pronti da inviare](https://github.com/orgs/dataciviclab/projects/8)
 - [Modello dati](docs/modello-dati.md) · [Strumenti](docs/strumenti.md)
 
 ## Licenza

@@ -121,5 +121,5 @@ segnale SO ──► target-selection ──► Issue (target) ──► PEC ─
 **Riferimenti**: `skills/minister-open-data-audit.md` (score dell'ente),
 `skills/obblighi.md` (come si aggiunge un obbligo/applicazione),
 `obblighi/obblighi.yaml` (catalogo canonico delle norme),
-`skills/foia-verifica-e-azione.md` (Layer 1), `source-observatory` `source-check`
+`legacy/layer1/foia-verifica-e-azione.md` (Layer 1, archiviato), `source-observatory` `source-check`
 (per l'ingest, non per l'advocacy).

@@ -8,9 +8,9 @@ poteva accorgersene. Ora il destinatario si dichiara per **identificativo** e il
 l'anagrafica, non la memoria di chi scrive.
 
 Uso:
-    python enti.py                    # valida l'anagrafica (gate CI), esce 1 se rotta
-    python enti.py --ente mimit       # scheda di un ente
-    python enti.py --lista            # elenco degli enti
+    python anagrafica.py               # valida l'anagrafica (gate CI), esce 1 se rotta
+    python anagrafica.py --ente mimit  # scheda di un ente
+    python anagrafica.py --lista       # elenco degli enti
 
 Solo standard library: è un file di contratto, non un servizio.
 """
@@ -25,7 +25,7 @@ import unicodedata
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent
-REGISTRY = REPO / "entities" / "registry.json"
+REGISTRY = REPO / "anagrafica" / "registry.json"
 
 PEC_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[a-z]{2,}$")
 

@@ -231,7 +231,7 @@ def _verifica_destinatario(meta: dict, body: str, bid: str, anagrafica: dict | N
     import importlib.util
     import sys
 
-    spec = importlib.util.spec_from_file_location("enti", REPO / "enti.py")
+    spec = importlib.util.spec_from_file_location("anagrafica", REPO / "anagrafica.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     if anagrafica is None:

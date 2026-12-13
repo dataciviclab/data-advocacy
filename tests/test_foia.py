@@ -5,7 +5,8 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-FOIA = sys.executable, str(REPO / "foia.py")
+LAYER1 = REPO / "legacy" / "layer1"
+FOIA = sys.executable, str(LAYER1 / "foia.py")
 
 
 def _run(*args: str) -> subprocess.CompletedProcess:
@@ -121,7 +122,7 @@ class TestImport:
     # cleanup dopo l'import: rimuove test-target da enti.json
     def teardown_method(self):
         import json
-        path = Path(__file__).resolve().parent.parent / "enti" / "enti.json"
+        path = Path(__file__).resolve().parent.parent / "legacy" / "layer1" / "enti" / "enti.json"
         enti = json.loads(path.read_text())
         enti = [e for e in enti if e.get("id") != "test-target"]
         path.write_text(json.dumps(enti, indent=2, ensure_ascii=False))
@@ -145,12 +146,12 @@ class TestGenerazioneBozza:
         import json
 
         # Carica foia come modulo
-        spec = importlib.util.spec_from_file_location("foia", REPO / "foia.py")
+        spec = importlib.util.spec_from_file_location("foia", LAYER1 / "foia.py")
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
 
         # Prepara ente con note_foia
-        enti_path = REPO / "enti" / "enti.json"
+        enti_path = LAYER1 / "enti" / "enti.json"
         enti = json.loads(enti_path.read_text())
         ente = next(e for e in enti if e["id"] == "mimit_rna")
 

@@ -111,7 +111,7 @@ contiene i dati al posto del CSV, è violazione.
 ## 3. Genera il pacchetto
 
 ```bash
-python foia.py --stato ID_ENTE --azione foia
+python legacy/layer1/foia.py --stato ID_ENTE --azione foia
 ```
 
 Produce in `bozze/`:
@@ -124,7 +124,7 @@ Produce in `bozze/`:
 Se vuoi anche la bozza DCD (segnalazione formato chiuso):
 
 ```bash
-python foia.py --stato ID_ENTE --azione foia+dcd
+python legacy/layer1/foia.py --stato ID_ENTE --azione foia+dcd
 ```
 
 Aggiunge `bozze/dcd_ID_ENTE.txt`.
@@ -175,14 +175,14 @@ Se è presente anche la bozza DCD, la invii a `protocollo@pec.agid.gov.it` solo 
 ## 6. Traccia l'invio
 
 ```bash
-python foia.py --send ID_ENTE
+python legacy/layer1/foia.py --send ID_ENTE
 ```
 
 Registra data invio, calcola scadenza (30gg), aggiorna il report.
 
 ```bash
-python foia.py --report       # Riepilogo campagna
-python foia.py --da-fare      # Coda azioni pendenti
+python legacy/layer1/foia.py --report       # Riepilogo campagna
+python legacy/layer1/foia.py --da-fare      # Coda azioni pendenti
 ```
 
 ---
@@ -204,7 +204,7 @@ python foia.py --da-fare      # Coda azioni pendenti
 Quando l'ente risponde:
 
 ```bash
-python foia.py --respond ID_ENTE --status ok --note "CSV ricevuto con N dataset"
+python legacy/layer1/foia.py --respond ID_ENTE --status ok --note "CSV ricevuto con N dataset"
 ```
 
 Poi:
@@ -224,9 +224,9 @@ Se la risposta è in formato chiuso (PDF, XLSX, lettera):
 ## 9. Escalation (30gg senza risposta)
 
 ```bash
-python foia.py --scadenze
-python foia.py --anac ID_ENTE     # genera bozza segnalazione ANAC
-python foia.py --dcd ID_ENTE      # genera bozza DCD per AgID
+python legacy/layer1/foia.py --scadenze
+python legacy/layer1/foia.py --anac ID_ENTE     # genera bozza segnalazione ANAC
+python legacy/layer1/foia.py --dcd ID_ENTE      # genera bozza DCD per AgID
 ```
 
 - **ANAC** (`protocollo@pec.anac.it`): per mancata risposta FOIA (30gg) o dati non aggiornati
@@ -237,7 +237,7 @@ python foia.py --dcd ID_ENTE      # genera bozza DCD per AgID
 
 ## Riferimenti
 
-- `foia.py` — script operativo (Layer 1)
+- `foia.py` — script operativo (Layer 1, in questa cartella)
 - `registro.py` — log delle richieste Layer 2
 - `enti/enti.json` — anagrafica enti (da ampliare)
 - `data/archivio/tracker.json` — tracker storico Layer 1 (congelato)

@@ -2,15 +2,16 @@
 
 ## Cosa sta in questo repo
 
-- `registro.py` — log condiviso delle richieste FOIA (campagna Layer 2)
+- `registro.py` — registro delle richieste: record, scadenze, tabella pubblica
 - `bozza.py` — genera la bozza `.eml` da una nota-richiesta
-- `portal_scan.py` — confronto portale diretto vs catalogo nazionale
+- `anagrafica.py` — enti: valida `anagrafica/registry.json`, mostra la scheda di un ente
 - `richieste/` — un file JSON per ogni PEC inviata (**fonte di verità**)
 - `REGISTRO.md` — tabella pubblica, **generata** da `registro.py build`
 - `richiedente.json` — dati del richiedente, **locale e non versionato**
-- `foia.py` — tool Layer 1 archiviato (bozze catalogo) + `enti/enti.json`
+- `anagrafica/` — enti, PEC, unità, competenza verificata con la fonte
 - `obblighi/` — livello semantico obblighi informativi (norma → ente → fonte → obbligo)
 - `skills/` — procedure operative
+- `legacy/layer1/` — campagna 2026 chiusa (catalogo), conservata per memoria; non è il lavoro corrente
 
 ## Come contribuire
 
@@ -26,6 +27,11 @@ Genera la bozza dal testo della richiesta:
 ```bash
 python bozza.py <nota-richiesta.md>
 ```
+
+Com'è fatta una nota-richiesta, per intero e senza dati personali:
+[`docs/esempio-atto.md`](docs/esempio-atto.md). Se il blocco PEC dichiara `ENTE=`, il generatore
+rifiuta un indirizzo che non appartiene a quell'ente e avvisa se l'ufficio nominato non esiste in
+anagrafica.
 
 Ogni richiedente invia la **propria** PEC come persona fisica. L'identità e la
 PEC restano in locale (`richiedente.json`): non vanno mai committate.
@@ -83,6 +89,10 @@ python obblighi/build_mapping.py --check-contract
 - `REGISTRO.md` è **generato**: non editarlo a mano.
 - I record in `richieste/` sono **append-only**: non riscrivere quelli altrui.
 - Un target = una Issue. Lo stato vive nel record, non nella Issue.
+- **Ogni PR o rimuove qualcosa, o dichiara perché non c'era niente da rimuovere.** Un repo che
+  cresce e basta diventa illeggibile: la pulizia fa parte della modifica, non è un lavoro a parte.
+- **Un concetto, un nome.** Se due file o due directory si chiamano quasi uguale
+  (`enti/` e `entities/`), uno dei due non deve esistere.
 
 ## Cosa NON sta in questo repo
 
@@ -100,7 +110,9 @@ serve accedere agli altri repo per contribuire: i target si propongono da una Is
 Usa `.github/PULL_REQUEST_TEMPLATE.md`. Ogni PR deve:
 - `ruff check .` e `pytest tests/` passare
 - `python registro.py build` aggiornare `REGISTRO.md` senza errori
-- `python obblighi/validate.py` e `python obblighi/build_mapping.py --check-contract` passare
+- `python anagrafica.py`, `python obblighi/check_citazioni.py`,
+  `python obblighi/validate.py`, `python obblighi/build_mapping.py --check-contract` passare
+- `python registro.py collegamenti` non trovare richieste inviate senza Issue
 - includere test per nuova logica (se applicabile)
 
 ## Riferimenti

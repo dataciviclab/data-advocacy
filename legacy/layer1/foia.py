@@ -41,16 +41,18 @@ import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
+# Layer 1, archiviato: i suoi dati stanno qui, ma richiedente.json e bozze/ restano in root.
 REPO = Path(__file__).resolve().parent
+ROOT = REPO.parents[1]
 ENTI = REPO / "enti" / "enti.json"
 # Layer 1 (archiviato): il tracker storico della campagna catalogo è congelato.
 # Il log della campagna corrente (Layer 2) è in richieste/ (vedi registro.py).
 TRACKER = REPO / "data" / "archivio" / "tracker.json"
 TEMPLATE = REPO / "template.txt"
 TEMPLATE_CATALOGO = REPO / "template-catalogo.txt"
-RICHIEDENTE = REPO / "richiedente.json"
+RICHIEDENTE = ROOT / "richiedente.json"
 ALLEGATO_CSV = REPO / "data" / "allegato_catalogo.csv"
-BOZZE = REPO / "bozze"
+BOZZE = ROOT / "bozze"
 
 TERMINE_RISPOSTA = 30
 

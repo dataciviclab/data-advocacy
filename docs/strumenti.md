@@ -82,7 +82,7 @@ data odierna.
 ### `ENTE=` — il destinatario non si scrive a memoria
 
 Con `ENTE=<ente>` o `ENTE=<ente>/<unità>` il generatore risolve il destinatario da
-`entities/registry.json` (`python enti.py --ente mimit/dgcm_div6`) e:
+`anagrafica/registry.json` (`python anagrafica.py --ente mimit/dgcm_div6`) e:
 
 - **rifiuta** la bozza se `TO` non è un indirizzo noto di quell'ente;
 - **avvisa** se il corpo nomina una «Direzione Generale» / un «Dipartimento» che non corrisponde a

@@ -1,4 +1,4 @@
-"""Test dell'anagrafica enti.
+"""Test dell'anagrafica anagrafica.
 
 Contratto protetto: il destinatario di un atto si dichiara per identificativo e la sua PEC deve
 appartenere all'ente. Nasce dall'errore del 13/12/2026 (PEC al MIMIT nominava la «Direzione
@@ -20,7 +20,7 @@ def _load(nome: str):
     return mod
 
 
-enti = _load("enti")
+anagrafica = _load("anagrafica")
 
 MINIMO = {
     "entities": {
@@ -36,19 +36,19 @@ MINIMO = {
 
 @pytest.mark.contract
 def test_anagrafica_reale_valida():
-    assert enti.valida(enti.carica()) == []
+    assert anagrafica.valida(anagrafica.carica()) == []
 
 
 @pytest.mark.contract
 def test_descrivi_ente_e_unita():
-    assert enti.descrivi(MINIMO, "demo")[0] == "Ente Demo"
-    nome, pec, ident = enti.descrivi(MINIMO, "demo/ufficio")
+    assert anagrafica.descrivi(MINIMO, "demo")[0] == "Ente Demo"
+    nome, pec, ident = anagrafica.descrivi(MINIMO, "demo/ufficio")
     assert (nome, pec, ident) == ("Ufficio Dati", "dati@pec.demo.it", "ufficio")
 
 
 @pytest.mark.contract
 def test_indirizzi_include_ente_e_unita():
-    assert set(enti.indirizzi(MINIMO, "demo")) == {"protocollo@pec.demo.it", "dati@pec.demo.it"}
+    assert set(anagrafica.indirizzi(MINIMO, "demo")) == {"protocollo@pec.demo.it", "dati@pec.demo.it"}
 
 
 @pytest.mark.contract
@@ -59,7 +59,7 @@ def test_unita_orfana_segnalata():
         "units": {},
         "case_to_entity": {},
     }
-    errori = enti.valida(rotto)
+    errori = anagrafica.valida(rotto)
     assert any("manca" in e for e in errori)
 
 
@@ -73,7 +73,7 @@ def test_pec_duplicata_segnalata():
         "units": {},
         "case_to_entity": {},
     }
-    assert any("usata da" in e for e in enti.valida(rotto))
+    assert any("usata da" in e for e in anagrafica.valida(rotto))
 
 
 @pytest.mark.contract
