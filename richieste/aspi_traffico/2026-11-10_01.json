@@ -7,8 +7,8 @@
   "protocollo": null,
   "data_risposta": null,
   "esito": null,
-  "escalation": "none",
-  "note": "PEC consegnata a autostradeperlitalia@pec.autostrade.it (ricevuta 10/11/2026 10:43). Target: transiti/TGM per sezione in CSV. Bozza (copia locale, non versionata): bozze/aspi_traffico.eml. Issue GitHub da aprire.\nMessage-ID della PEC (intestazione, non la ricevuta): <TOA5NJ$88E5D90DF2363E7D0766F13492BEEFB9@pec.it>",
+  "escalation": "rpct",
+  "note": "PEC consegnata a autostradeperlitalia@pec.autostrade.it (ricevuta 10/11/2026 10:43). Target: transiti/TGM per sezione in CSV. Bozza (copia locale, non versionata): bozze/aspi_traffico.eml. Issue GitHub da aprire.\nMessage-ID della PEC (intestazione, non la ricevuta): <TOA5NJ$88E5D90DF2363E7D0766F13492BEEFB9@pec.it>\nRIESAME INVIATO il 14/12/2026, accettazione 10:40:21, consegna 10:40:23 a autostradeperlitalia@pec.autostrade.it. Ricevute: jpec13219.20261214104021.33815.4000.1.1@pec.aruba.it (trasporto), Message-ID dell'atto <TQ1479$25926F7133275BD505A496C3B6E7D2FC@pec.it>. Decorrenza: decisione del RPCT entro 20 giorni (03/01/2027); se silenzio, termine TAR dal 03/01.",
   "norma": [
     "art7_formato_aperto",
     "art9_catalogo_unico"

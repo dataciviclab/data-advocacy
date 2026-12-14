@@ -54,6 +54,76 @@
       "data": "2027-01-10",
       "nota": "termine TAR se il MIT non nomina l'ufficio titolare dell'applicativo",
       "fonte": "art. 116 co. 1 c.p.a."
+    },
+    {
+      "caso": "aspi_traffico",
+      "tipo": "rpct",
+      "data": "2027-01-03",
+      "nota": "decisione del RPCT sul riesame inviato il 14/12 (20 giorni)",
+      "fonte": "art. 5 co. 7 D.Lgs. 33/2013"
+    },
+    {
+      "caso": "aspi_traffico",
+      "tipo": "tar",
+      "data": "2027-02-02",
+      "nota": "termine TAR se il RPCT non decide (30 giorni dal silenzio del 03/01)",
+      "fonte": "art. 116 co. 1 c.p.a."
+    },
+    {
+      "caso": "interno_cruscotto",
+      "tipo": "rpct",
+      "data": "2027-01-03",
+      "nota": "decisione del RPCT sul riesame inviato il 14/12 (20 giorni)",
+      "fonte": "art. 5 co. 7 D.Lgs. 33/2013"
+    },
+    {
+      "caso": "interno_cruscotto",
+      "tipo": "tar",
+      "data": "2027-02-02",
+      "nota": "termine TAR se il RPCT non decide (30 giorni dal silenzio del 03/01)",
+      "fonte": "art. 116 co. 1 c.p.a."
+    },
+    {
+      "caso": "anas_tgma",
+      "tipo": "rpct",
+      "data": "2027-01-03",
+      "nota": "decisione del RPCT sul riesame inviato il 14/12 (20 giorni)",
+      "fonte": "art. 5 co. 7 D.Lgs. 33/2013"
+    },
+    {
+      "caso": "anas_tgma",
+      "tipo": "tar",
+      "data": "2027-02-02",
+      "nota": "termine TAR se il RPCT non decide (30 giorni dal silenzio del 03/01)",
+      "fonte": "art. 116 co. 1 c.p.a."
+    },
+    {
+      "caso": "rfi_stazioni",
+      "tipo": "rpct",
+      "data": "2027-01-03",
+      "nota": "decisione del RPCT sul riesame inviato il 14/12 (20 giorni)",
+      "fonte": "art. 5 co. 7 D.Lgs. 33/2013"
+    },
+    {
+      "caso": "rfi_stazioni",
+      "tipo": "tar",
+      "data": "2027-02-02",
+      "nota": "termine TAR se il RPCT non decide (30 giorni dal silenzio del 03/01)",
+      "fonte": "art. 116 co. 1 c.p.a."
+    },
+    {
+      "caso": "salute_catalogo_link",
+      "tipo": "rpct",
+      "data": "2027-01-03",
+      "nota": "decisione del RPCT sul riesame inviato il 14/12 (20 giorni)",
+      "fonte": "art. 5 co. 7 D.Lgs. 33/2013"
+    },
+    {
+      "caso": "salute_catalogo_link",
+      "tipo": "tar",
+      "data": "2027-02-02",
+      "nota": "termine TAR se il RPCT non decide (30 giorni dal silenzio del 03/01)",
+      "fonte": "art. 116 co. 1 c.p.a."
     }
   ]
 }

@@ -7,8 +7,8 @@
   "protocollo": null,
   "data_risposta": null,
   "esito": null,
-  "escalation": "none",
-  "note": "Protocollo ANAS: 1080994 del 18/11/2026 16:42:59, AOO CDG - Direzione Generale, registro R.UFFICIALE. Riferimento interno CDG.PROT.GEN. REG. UFF.E. 1047858 del 10-11-2026 (registrato 8 giorni dopo la consegna). Ricevuta di segnatura, non risposta di merito.\nMessage-ID della PEC (intestazione, non la ricevuta): <TOA3YA$E0CDFF39E2A801D3AE6BC190269C077A@pec.it>",
+  "escalation": "rpct",
+  "note": "Protocollo ANAS: 1080994 del 18/11/2026 16:42:59, AOO CDG - Direzione Generale, registro R.UFFICIALE. Riferimento interno CDG.PROT.GEN. REG. UFF.E. 1047858 del 10-11-2026 (registrato 8 giorni dopo la consegna). Ricevuta di segnatura, non risposta di merito.\nMessage-ID della PEC (intestazione, non la ricevuta): <TOA3YA$E0CDFF39E2A801D3AE6BC190269C077A@pec.it>\nRIESAME INVIATO il 14/12/2026, accettazione 10:42:08, consegna 10:44:07 a anas@postacert.stradeanas.it. Ricevute: jpec13219.20261214104208.52517.4003.1.1@pec.aruba.it (trasporto), Message-ID dell'atto <TQ14A8$ACBE9F2D8776C714406CAE30B7725C45@pec.it>. Decorrenza: decisione del RPCT entro 20 giorni (03/01/2027); se silenzio, termine TAR dal 03/01.",
   "norma": [
     "art7_formato_aperto",
     "art9_catalogo_unico"

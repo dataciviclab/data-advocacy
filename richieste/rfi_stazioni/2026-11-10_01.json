@@ -7,8 +7,8 @@
   "protocollo": null,
   "data_risposta": null,
   "esito": null,
-  "escalation": "none",
-  "note": "PEC consegnata a reteferroviariaitaliana@pec.rfi.it (ricevuta 10/11/2026 10:39). Target: elenco stazioni (2.116) in CSV. Bozza (copia locale, non versionata): bozze/rfi_stazioni.eml.\nMessage-ID della PEC (intestazione, non la ricevuta): <TOA5IB$C4B2330F542316166C90B66A590EE8FD@pec.it>",
+  "escalation": "rpct",
+  "note": "PEC consegnata a reteferroviariaitaliana@pec.rfi.it (ricevuta 10/11/2026 10:39). Target: elenco stazioni (2.116) in CSV. Bozza (copia locale, non versionata): bozze/rfi_stazioni.eml.\nMessage-ID della PEC (intestazione, non la ricevuta): <TOA5IB$C4B2330F542316166C90B66A590EE8FD@pec.it>\nRIESAME INVIATO il 14/12/2026, accettazione 10:42:43, consegna 10:42:44 a reteferroviariaitaliana@pec.rfi.it. Ricevute: jpec13219.20261214104243.52734.4003.1.1@pec.aruba.it (trasporto), Message-ID dell'atto <TQ14B7$B7BD7E5F3D5FC2CB065FBAB0551BDBDF@pec.it>. Decorrenza: decisione del RPCT entro 20 giorni (03/01/2027); se silenzio, termine TAR dal 03/01.",
   "norma": [
     "art7_formato_aperto",
     "art9_catalogo_unico"

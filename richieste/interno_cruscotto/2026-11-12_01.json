@@ -7,8 +7,8 @@
   "protocollo": null,
   "data_risposta": null,
   "esito": null,
-  "escalation": "none",
-  "note": "PEC consegnata a gabinetto.ministro@pec.interno.it (accettazione 14:23:48, consegna 14:23:50, id jpec13219.20261112142348.51788.4000.1.1@pec.aruba.it). Target: Cruscotto statistico immigrazione in CSV (211 PDF dal 2017, DiPS titolare / DLCI editore). Bozza (copia locale, non versionata): bozze/interno_cruscotto.eml.",
+  "escalation": "rpct",
+  "note": "PEC consegnata a gabinetto.ministro@pec.interno.it (accettazione 14:23:48, consegna 14:23:50, id jpec13219.20261112142348.51788.4000.1.1@pec.aruba.it). Target: Cruscotto statistico immigrazione in CSV (211 PDF dal 2017, DiPS titolare / DLCI editore). Bozza (copia locale, non versionata): bozze/interno_cruscotto.eml.\nRIESAME INVIATO il 14/12/2026, accettazione 10:41:17, consegna 10:41:18 a responsabiletrasparenzaecorruzione@pec.interno.it. Ricevute: jpec13219.20261214104117.60592.4006.1.1@pec.aruba.it (trasporto), Message-ID dell'atto <TQ148T$731A72505B13CDB1DFF22D29A2C13A2E@pec.it>. Decorrenza: decisione del RPCT entro 20 giorni (03/01/2027); se silenzio, termine TAR dal 03/01.",
   "norma": [
     "art5_riutilizzo_dlgs36",
     "art6_formati_dlgs36"
