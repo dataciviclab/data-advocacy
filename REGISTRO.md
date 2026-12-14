@@ -1,9 +1,9 @@
 # Registro FOIA — richieste inviate
 
-_Ultimo atto registrato: 2026-12-13 · 28 richieste_
+_Ultimo atto registrato: 2026-12-14 · 28 richieste_
 
 - **Inviate**: 28
-- **Risposte**: 11
+- **Risposte**: 12
 - **Consegne** (`ok`): 4
 - **Rigetti**: 3
 - **Escalation**: 8
@@ -35,7 +35,7 @@ _Ultimo atto registrato: 2026-12-13 · 28 richieste_
 | anas_tgma | #31 | 2026-11-10 | 01 | 2026-12-10 | in attesa | RPCT | — |
 | opencivitas_rdf2022_tot | #27 | 2026-11-06 | 01 | 2026-12-06 | ok | — | SOGEI_PROT_74305_2026 |
 | agenas_pnla | #29 | 2026-11-06 | 01 | 2026-12-06 | rifiutata | — | 2026/0014379 |
-| salute_catalogo_link | #20 | 2026-11-05 | 01 | 2026-12-05 | in attesa | RPCT | — |
+| salute_catalogo_link | #20 | 2026-11-05 | 01 | 2026-12-05 | parziale | RPCT | — |
 | mit_gtfs_nap | #24 | 2026-11-05 | 01 | 2026-12-05 | in attesa | RPCT | — |
 | art_d15 | #19 | 2026-11-03 | 01 | 2026-12-03 | rifiutata | RPCT | 0105170/2026 |
 | dgstat_modalita_definizione | #45 | 2026-10-31 | 01 | 2026-11-30 | ok | — | MDG.AD31DEB.DIT.30-11-2026.0042031.E |
