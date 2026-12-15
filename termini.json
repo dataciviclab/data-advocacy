@@ -10,8 +10,9 @@
       "caso": "enea_superbonus",
       "tipo": "tar",
       "data": "2026-12-17",
-      "nota": "termine per ricorrere contro il diniego di conferma (30 gg dalla notifica del 17/11)",
-      "fonte": "art. 5 co. 7 D.Lgs. 33/2013 + art. 116 co. 1 c.p.a."
+      "nota": "termine per ricorrere contro il diniego di conferma (30 gg dalla notifica del 17/11) — NON impugnato: chiusura decisa il 15/12/2026",
+      "fonte": "art. 5 co. 7 D.Lgs. 33/2013 + art. 116 co. 1 c.p.a.",
+      "chiuso": true
     },
     {
       "caso": "art_d15",

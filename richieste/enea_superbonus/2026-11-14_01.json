@@ -8,12 +8,13 @@
   "data_risposta": "2026-11-26",
   "esito": "rifiutata",
   "escalation": "none",
-  "note": "Controdeduzione inviata come PEC nuova il 17/11 (accettazione 14:26:35, consegna 14:26:39, id jpec13219.20261117142635.63135.4001.1.1@pec.aruba.it). Contesta il criterio del diniego: art. 6 co. 2 chiede 'difficolta sproporzionate, che implicano attivita eccedenti la semplice manipolazione', non 'attivita ulteriori rispetto ai compiti istituzionali'. Riduce l'oggetto a una sola edizione (dati al 30/09/2026). Bozza (copia locale, non versionata): bozze/enea_superbonus_riesame.eml. TERMINE TAR: 17/12/2026.\nCONFERMA DEL DINIEGO con atto del 26/11/2026, prot. ENEA/2026/0090402/DUEE, firmato dalla Direttrice Ilaria Bertini. Ribadisce lo stesso criterio (attivita' ulteriori di individuazione, estrazione, verifica, riorganizzazione; aggravio operativo; costi aggiuntivi non coperti) senza esaminare il criterio dell'art. 6 co. 2 ('difficolta' sproporzionate... eccedenti la semplice manipolazione'). La riduzione a una singola edizione non viene valutata nel merito: viene trattata come dataset distinto. TERMINE TAR 17/12/2026.",
+  "note": "Controdeduzione inviata come PEC nuova il 17/11 (accettazione 14:26:35, consegna 14:26:39, id jpec13219.20261117142635.63135.4001.1.1@pec.aruba.it). Contesta il criterio del diniego: art. 6 co. 2 chiede 'difficolta sproporzionate, che implicano attivita eccedenti la semplice manipolazione', non 'attivita ulteriori rispetto ai compiti istituzionali'. Riduce l'oggetto a una sola edizione (dati al 30/09/2026). Bozza (copia locale, non versionata): bozze/enea_superbonus_riesame.eml. TERMINE TAR: 17/12/2026.\nCONFERMA DEL DINIEGO con atto del 26/11/2026, prot. ENEA/2026/0090402/DUEE, firmato dalla Direttrice Ilaria Bertini. Ribadisce lo stesso criterio (attivita' ulteriori di individuazione, estrazione, verifica, riorganizzazione; aggravio operativo; costi aggiuntivi non coperti) senza esaminare il criterio dell'art. 6 co. 2 ('difficolta' sproporzionate... eccedenti la semplice manipolazione'). La riduzione a una singola edizione non viene valutata nel merito: viene trattata come dataset distinto. TERMINE TAR 17/12/2026.\nCHIUSURA 15/12/2026: NON si ricorre. Il termine TAR del 17/12/2026 decade senza impugnazione. Motivo: costo e tempi del giudizio amministrativo a fronte di una questione di formato; e il caso e' portato avanti da onData con una segnalazione al Difensore civico per il digitale (art. 17 co. 1-quater CAD) che cita i nostri due dinieghi. Il diniego resta un vizio motivazionale documentato: non esamina il criterio dell'art. 6 co. 2 D.Lgs. 36/2006 e non valuta la riduzione di oggetto a una singola edizione. Dossier: _local/notes/current/2026-12-15_ENEA_CHIUSURA.md.",
   "norma": [
     "art5_riutilizzo_dlgs36",
     "art6_formati_dlgs36",
     "art52_cad_opendata"
   ],
   "tipo_risposta": "negativa_motivata",
-  "verificato_il": null
+  "verificato_il": null,
+  "closure_reason": "rinuncia"
 }

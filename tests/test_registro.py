@@ -263,3 +263,19 @@ def test_chiusura_fuori_perimetro_non_e_scadenza(tmp_path):
     assert registro.scadenze(records, oggi=oggi) == []
     a = registro.avvisi(records, [], oggi=oggi)
     assert a["scadute"] == [] and a["in_scadenza"] == [] and a["urgente"] is False
+
+
+@pytest.mark.contract
+def test_termine_chiuso_non_compare_negli_avvisi(tmp_path):
+    """Un termine legale deciso e non impugnato non deve continuare a suonare.
+
+    Caso reale: ENEA, termine TAR del 17/12/2026, chiuso il 15/12 con la scelta di non ricorrere.
+    Senza questo, l'avviso avrebbe segnalato per sempre un termine "scaduto".
+    """
+    oggi = date(2026, 12, 15)
+    termini = [
+        {"caso": "enea", "tipo": "tar", "data": "2026-12-17", "chiuso": True},
+        {"caso": "art", "tipo": "tar", "data": "2026-12-23"},
+    ]
+    a = registro.avvisi([], termini, oggi=oggi)
+    assert [v["caso"] for v in a["legali"]] == ["art"]

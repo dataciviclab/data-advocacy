@@ -311,6 +311,8 @@ def avvisi(records: list[tuple[Path, dict]], termini: list[dict], oggi: date | N
         elif 0 <= giorni <= 7:
             in_scadenza.append(voce)
     for t in termini:
+        if t.get("chiuso"):
+            continue
         try:
             giorni = (date.fromisoformat(str(t.get("data"))) - oggi).days
         except ValueError:
