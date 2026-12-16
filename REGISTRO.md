@@ -2,13 +2,17 @@
 
 _Ultimo atto registrato: 2026-12-14 · 28 richieste_
 
+_Due assi indipendenti: l'**esito** dice cosa abbiamo ottenuto, la **natura della risposta** dice cosa è arrivato. Non si sommano fra loro._
+
 - **Inviate**: 28
-- **Risposte**: 12
-- **Consegne** (`ok`): 4
-- **Rigetti**: 3
+- **Risposte ricevute**: 13 (di cui 12 con esito registrato)
+- **Esiti**: `ok` 3 · `parziale` 6 · `rifiutata` 3 · senza esito 16
+- **Natura della risposta**: interlocutoria 4 · negativa motivata 4 · documentazione 5 · nessuna 15
+- **Tempi di risposta**: mediana 20 giorni su 13 risposte datate (min 3, max 39), giorni solari
 - **Escalation**: 8
 - **Correzioni verificate** (`ok` + data): 3
-- **Interlocutorie**: 4
+
+`Richiedente` è un'etichetta anonima (l'identità resta locale): lo stesso numero su richieste diverse indica la stessa persona. Le copie firmate delle PEC non sono pubblicate: contengono dati del richiedente.
 
 | Target | Issue | Data invio | Richiedente | Scadenza | Esito | Escalation | Protocollo |
 |---|---|---|---|---|---|---|---|
@@ -17,7 +21,7 @@ _Ultimo atto registrato: 2026-12-14 · 28 richieste_
 | opencivitas_documentazione | #46 | 2026-12-04 | 01 | 2027-01-03 | in attesa | — | — |
 | aci_lod_riutilizzo | #48 | 2026-12-04 | 01 | 2027-01-03 | in attesa | — | — |
 | anac_semantica_importi | #49 | 2026-12-01 | 01 | 2026-12-31 | in attesa | — | — |
-| noipa_assenze_chiarimento | #50 | 2026-11-26 | 01 | 2026-12-26 | ok | — | — |
+| noipa_assenze_chiarimento | #50 | 2026-11-26 | 01 | 2026-12-26 | parziale | — | — |
 | mit_erp_monitoraggio | #43 | 2026-11-23 | 01 | 2026-12-23 | parziale | — | 0018788/2026 |
 | mit_catalogo_segnalazione_rpct | #44 | 2026-11-23 | 01 | 2026-12-23 | in attesa | — | 0000918/2026 |
 | cdc_bdu_metadati | #42 | 2026-11-20 | 01 | 2026-12-20 | in attesa | — | — |

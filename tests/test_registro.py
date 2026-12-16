@@ -279,3 +279,44 @@ def test_termine_chiuso_non_compare_negli_avvisi(tmp_path):
     ]
     a = registro.avvisi([], termini, oggi=oggi)
     assert [v["caso"] for v in a["legali"]] == ["art"]
+
+
+@pytest.mark.contract
+def test_statistiche_tengono_i_due_assi_separati():
+    """Regressione del 16/12/2026: il registro sommava esiti e natura della risposta.
+
+    Fino a quella data l'intestazione stampava "4 consegne · 3 rigetti · 4 interlocutorie"
+    accanto a "12 risposte" — cioè 11 — perché contava `esito` e `tipo_risposta` insieme.
+    Un inoltro è una risposta ricevuta che non ha ancora un esito: i due assi non si sommano.
+    """
+    records = [
+        (Path("a.json"), {"target": "accolta", "data_invio": "2026-11-01",
+                          "data_risposta": "2026-11-11", "esito": "ok",
+                          "tipo_risposta": "documentazione", "escalation": "none"}),
+        (Path("b.json"), {"target": "inoltro", "data_invio": "2026-11-02",
+                          "data_risposta": "2026-11-20", "esito": None,
+                          "tipo_risposta": "interlocutoria", "escalation": "rpct"}),
+        (Path("c.json"), {"target": "muta", "data_invio": "2026-11-03", "escalation": "none"}),
+    ]
+    s = registro.statistiche(records)
+    assert s["totale"] == 3
+    assert s["risposte"] == 2  # due risposte datate
+    assert s["classificate"] == 1  # una sola con esito
+    assert s["esiti"]["ok"] == 1
+    assert sum(s["esiti"].values()) == 1
+    assert s["natura"]["interlocutoria"] == 1
+    assert s["escalation"] == 1
+    assert s["tempi"] == {"n": 2, "mediana": 14.0, "min": 10, "max": 18}
+
+
+@pytest.mark.contract
+def test_registro_dichiara_i_due_assi_e_i_tempi(tmp_path):
+    """Il registro pubblico spiega i due assi e dichiara il campione dei tempi."""
+    p = registro.record_nuovo("a", data_invio="2026-11-03", base=tmp_path)
+    registro.aggiorna_record(
+        p, esito="parziale", tipo_risposta="interlocutoria", data_risposta="2026-11-20"
+    )
+    md = registro.build_registro(tmp_path)
+    assert "Risposte ricevute" in md
+    assert "Natura della risposta" in md
+    assert "mediana 17 giorni su 1 risposta datata" in md
