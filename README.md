@@ -135,6 +135,7 @@ visibilità: cerchiamo dataset.
 - [Come contribuire](CONTRIBUTING.md) · [Codice di condotta](CODE_OF_CONDUCT.md)
 - [Cosa pubblichiamo e diritto di replica](DISCLAIMER.md)
 - [Modello dei dati](docs/modello-dati.md) · [Strumenti e comandi](docs/strumenti.md)
+- [Dossier dei casi](dossier/README.md)
 - [Board delle richieste](https://github.com/orgs/dataciviclab/projects/8)
 - [Campagna precedente (2026, archiviata)](legacy/layer1/README.md)
 
