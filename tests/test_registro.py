@@ -305,18 +305,44 @@ def test_statistiche_tengono_i_due_assi_separati():
     assert s["esiti"]["ok"] == 1
     assert sum(s["esiti"].values()) == 1
     assert s["natura"]["interlocutoria"] == 1
+    assert s["senza_risposta"] == 1  # la terza non ha ricevuto nulla
     assert s["escalation"] == 1
     assert s["tempi"] == {"n": 2, "mediana": 14.0, "min": 10, "max": 18}
 
 
 @pytest.mark.contract
-def test_registro_dichiara_i_due_assi_e_i_tempi(tmp_path):
-    """Il registro pubblico spiega i due assi e dichiara il campione dei tempi."""
+def test_registro_dichiara_i_due_assi(tmp_path):
+    """Il registro pubblico nomina i due assi; i numeri sono verificati altrove."""
     p = registro.record_nuovo("a", data_invio="2026-11-03", base=tmp_path)
     registro.aggiorna_record(
         p, esito="parziale", tipo_risposta="interlocutoria", data_risposta="2026-11-20"
     )
     md = registro.build_registro(tmp_path)
-    assert "Risposte ricevute" in md
-    assert "Natura della risposta" in md
-    assert "mediana 17 giorni su 1 risposta datata" in md
+    for etichetta in (
+        "Risposte ricevute",
+        "Esiti",
+        "Natura della risposta",
+        "Tempi di risposta",
+    ):
+        assert etichetta in md
+
+
+@pytest.mark.contract
+def test_natura_non_ripete_l_etichetta_nessuna(tmp_path):
+    """`nessuna` è assenza di risposta, non una natura: non deve comparire due volte."""
+    p = registro.record_nuovo("a", data_invio="2026-11-03", base=tmp_path)
+    registro.aggiorna_record(p, tipo_risposta="nessuna")
+    md = registro.build_registro(tmp_path)
+    assert "nessuna 1" not in md  # la voce duplicata che il review ha riprodotto
+    assert "senza risposta 1" in md
+
+
+@pytest.mark.contract
+def test_registro_senza_risposte_datate_non_stampa_vuoti(tmp_path):
+    """Regressione: con n=0 la riga dei tempi stampava "mediana — ... (min None, max None)"
+    e i separatori restavano appesi."""
+    registro.record_nuovo("unico", data_invio="2026-11-03", base=tmp_path)
+    md = registro.build_registro(tmp_path)
+    assert "None" not in md
+    assert "nessuna risposta datata" in md
+    assert "  " not in md

@@ -44,8 +44,8 @@ Al **16 dicembre 2026**, su 28 richieste inviate:
 | | |
 |---|---|
 | Risposte ricevute | **13** (12 con esito registrato) |
-| Accolte | **3** |
-| Parziali | **6** |
+| Accolte | **4** |
+| Parziali | **5** |
 | Dinieghi | **3** |
 | Tempi di risposta | **mediana 20 giorni** su 13 risposte datate, da 3 a 39 (giorni solari) |
 | Escalation al responsabile della trasparenza | **8** |

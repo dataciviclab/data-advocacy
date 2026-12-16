@@ -173,6 +173,14 @@ def statistiche(records: list[tuple[Path, dict]]) -> dict:
     non ha ancora un esito.
     """
     giorni = tempi_risposta(records)
+    # `nessuna` non è una natura della risposta: è l'assenza di risposta. Resta fuori
+    # dal conteggio per natura e finisce in `senza_risposta`, così l'etichetta non
+    # compare due volte nella stessa riga.
+    senza_risposta = sum(
+        1
+        for _, r in records
+        if not r.get("data_risposta") or r.get("tipo_risposta") == "nessuna"
+    )
     return {
         "totale": len(records),
         "risposte": sum(1 for _, r in records if r.get("data_risposta")),
@@ -181,7 +189,9 @@ def statistiche(records: list[tuple[Path, dict]]) -> dict:
         "natura": {
             t: sum(1 for _, r in records if r.get("tipo_risposta") == t)
             for t in TIPI_RISPOSTA
+            if t != "nessuna"
         },
+        "senza_risposta": senza_risposta,
         "escalation": sum(
             1 for _, r in records if r.get("escalation") not in (None, "none")
         ),
@@ -212,6 +222,18 @@ def _numero(valore: float | None) -> str:
     if valore is None:
         return "—"
     return str(int(valore)) if float(valore).is_integer() else str(valore)
+
+
+def _riga_tempi(tempi: dict) -> str:
+    """Descrizione dei tempi con il campione dichiarato, o niente se il campione è vuoto."""
+    if not tempi["n"]:
+        return "nessuna risposta datata"
+    uno = tempi["n"] == 1
+    return (
+        f"mediana {_numero(tempi['mediana'])} giorni su {tempi['n']}"
+        f" rispost{'a' if uno else 'e'} datat{'a' if uno else 'e'}"
+        f" (min {tempi['min']}, max {tempi['max']}), giorni solari"
+    )
 
 
 def _riga_registro(r: dict) -> str:
@@ -258,6 +280,14 @@ def build_registro(base: Path = RICHIESTE) -> str:
         if ultima
         else f"_{s['totale']} richieste_"
     )
+    esiti = " · ".join(
+        [f"`{e}` {n}" for e, n in s["esiti"].items() if n]
+        + [f"senza esito {s['totale'] - s['classificate']}"]
+    )
+    natura = " · ".join(
+        [f"{t.replace('_', ' ')} {n}" for t, n in s["natura"].items() if n]
+        + [f"senza risposta {s['senza_risposta']}"]
+    )
     righe = [
         "# Registro FOIA — richieste inviate",
         "",
@@ -267,20 +297,11 @@ def build_registro(base: Path = RICHIESTE) -> str:
         " risposta** dice cosa è arrivato. Non si sommano fra loro._",
         "",
         f"- **Inviate**: {s['totale']}",
-        f"- **Risposte ricevute**: {s['risposte']} (di cui {s['classificate']} con esito"
-        " registrato)",
-        "- **Esiti**: "
-        + " · ".join(f"`{e}` {n}" for e, n in s["esiti"].items() if n)
-        + f" · senza esito {s['totale'] - s['classificate']}",
-        "- **Natura della risposta**: "
-        + " · ".join(
-            f"{t.replace('_', ' ')} {n}" for t, n in s["natura"].items() if n
-        )
-        + f" · nessuna {s['totale'] - s['risposte']}",
-        f"- **Tempi di risposta**: mediana {_numero(s['tempi']['mediana'])} giorni su"
-        f" {s['tempi']['n']} rispost{'a' if s['tempi']['n'] == 1 else 'e'}"
-        f" datat{'a' if s['tempi']['n'] == 1 else 'e'} (min {s['tempi']['min']}, max"
-        f" {s['tempi']['max']}), giorni solari",
+        f"- **Risposte ricevute**: {s['risposte']}"
+        + (f" (di cui {s['classificate']} con esito registrato)" if s["classificate"] else ""),
+        f"- **Esiti**: {esiti}",
+        f"- **Natura della risposta**: {natura}",
+        f"- **Tempi di risposta**: {_riga_tempi(s['tempi'])}",
         f"- **Escalation**: {s['escalation']}",
         f"- **Correzioni verificate** (`ok` + data): {s['verificate']}",
         "",
