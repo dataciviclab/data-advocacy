@@ -25,9 +25,15 @@ def _load():
 registro = _load()
 
 
+def _nuovo(*args, **kwargs):
+    """Scorciatoia: i test che non esercitano `tipo_atto` usano `accesso` per default."""
+    kwargs.setdefault("tipo_atto", ["accesso"])
+    return registro.record_nuovo(*args, **kwargs)
+
+
 @pytest.mark.contract
 def test_nuova_crea_record(tmp_path):
-    p = registro.record_nuovo(
+    p = _nuovo(
         "ART D15", issue=19, richiedente="01", data_invio="2026-11-03", base=tmp_path
     )
     assert p.exists()
@@ -41,14 +47,14 @@ def test_nuova_crea_record(tmp_path):
 
 @pytest.mark.policy
 def test_nuova_rifiuta_duplicato(tmp_path):
-    registro.record_nuovo("art_d15", data_invio="2026-11-03", base=tmp_path)
+    _nuovo("art_d15", data_invio="2026-11-03", base=tmp_path)
     with pytest.raises(FileExistsError):
-        registro.record_nuovo("art_d15", data_invio="2026-11-03", base=tmp_path)
+        _nuovo("art_d15", data_invio="2026-11-03", base=tmp_path)
 
 
 @pytest.mark.contract
 def test_aggiorna_record_esito(tmp_path):
-    p = registro.record_nuovo("art_d15", data_invio="2026-11-03", base=tmp_path)
+    p = _nuovo("art_d15", data_invio="2026-11-03", base=tmp_path)
     registro.aggiorna_record(p, esito="rifiutata", protocollo="0053634/2026")
     rec = json.loads(p.read_text())
     assert rec["esito"] == "rifiutata"
@@ -57,7 +63,7 @@ def test_aggiorna_record_esito(tmp_path):
 
 @pytest.mark.contract
 def test_build_registro_contiene_target(tmp_path):
-    registro.record_nuovo("art_d15", issue=19, data_invio="2026-11-03", base=tmp_path)
+    _nuovo("art_d15", issue=19, data_invio="2026-11-03", base=tmp_path)
     md = registro.build_registro(tmp_path)
     assert "art_d15" in md
     assert "#19" in md
@@ -67,8 +73,8 @@ def test_build_registro_contiene_target(tmp_path):
 @pytest.mark.policy
 def test_scadenze_rileva_non_esitate(tmp_path):
     vecchia = (date.today() - timedelta(days=40)).isoformat()
-    registro.record_nuovo("scaduto", data_invio=vecchia, base=tmp_path)
-    registro.record_nuovo("recente", data_invio=date.today().isoformat(), base=tmp_path)
+    _nuovo("scaduto", data_invio=vecchia, base=tmp_path)
+    _nuovo("recente", data_invio=date.today().isoformat(), base=tmp_path)
     scad = registro.scadenze(registro.carica_tutti(tmp_path))
     assert len(scad) == 1
     assert scad[0][1]["target"] == "scaduto"
@@ -77,9 +83,9 @@ def test_scadenze_rileva_non_esitate(tmp_path):
 @pytest.mark.policy
 def test_scadenze_ignora_esitate_e_escalate(tmp_path):
     vecchia = (date.today() - timedelta(days=40)).isoformat()
-    p = registro.record_nuovo("risposta", data_invio=vecchia, base=tmp_path)
+    p = _nuovo("risposta", data_invio=vecchia, base=tmp_path)
     registro.aggiorna_record(p, esito="ok")
-    q = registro.record_nuovo("escalata", data_invio=vecchia, base=tmp_path)
+    q = _nuovo("escalata", data_invio=vecchia, base=tmp_path)
     registro.aggiorna_record(q, escalation="rpct")
     assert registro.scadenze(registro.carica_tutti(tmp_path)) == []
 
@@ -96,6 +102,7 @@ def test_record_shape_contratto():
     keys = {
         "target", "issue", "richiedente", "data_invio", "scadenza",
         "protocollo", "data_risposta", "esito", "escalation", "note",
+        "tipo_atto",
     }
     optional = {"norma", "tipo_risposta", "verificato_il", "closure_reason"}  # retro-compatibile
     files = list((REPO / "richieste").glob("*/*.json"))
@@ -105,6 +112,8 @@ def test_record_shape_contratto():
         assert keys <= set(rec), f"{p.name}: chiavi mancanti {keys - set(rec)}"
         assert set(rec) <= keys | optional, f"{p.name}: chiavi inattese {set(rec) - keys - optional}"
         assert isinstance(rec.get("norma", []), list), p.name
+        assert rec["tipo_atto"], f"{p.name}: tipo_atto vuoto"
+        assert set(rec["tipo_atto"]) <= set(registro.TIPI_ATTO), f"{p.name}: tipo_atto ignoto"
         assert rec.get("tipo_risposta") in (
             None, "nessuna", "interlocutoria", "negativa_motivata", "documentazione", "impegno",
         ), p.name
@@ -129,7 +138,7 @@ def test_norma_dei_record_esiste_negli_obblighi():
 
 @pytest.mark.contract
 def test_aggiorna_nota(tmp_path):
-    p = registro.record_nuovo("art_d15", data_invio="2026-11-03", base=tmp_path)
+    p = _nuovo("art_d15", data_invio="2026-11-03", base=tmp_path)
     registro.aggiorna_record(p, note="protocollata 04/11/2026")
     assert json.loads(p.read_text())["note"] == "protocollata 04/11/2026"
 
@@ -137,8 +146,8 @@ def test_aggiorna_nota(tmp_path):
 @pytest.mark.contract
 def test_build_registro_data_dai_dati(tmp_path):
     """L'intestazione porta la data più recente fra invii e risposte."""
-    registro.record_nuovo("a", data_invio="2026-11-03", base=tmp_path)
-    p = registro.record_nuovo("b", data_invio="2026-11-10", base=tmp_path)
+    _nuovo("a", data_invio="2026-11-03", base=tmp_path)
+    p = _nuovo("b", data_invio="2026-11-10", base=tmp_path)
     registro.aggiorna_record(p, data_risposta="2026-11-26")
     md = registro.build_registro(tmp_path)
     assert "_Ultimo atto registrato: 2026-11-26 · 2 richieste_" in md
@@ -151,7 +160,7 @@ def test_build_registro_non_dipende_dall_orologio(tmp_path, monkeypatch):
     Il registro è derivato dai record, quindi due build sullo stesso stato devono
     dare lo stesso byte anche se l'orologio cambia.
     """
-    registro.record_nuovo("a", data_invio="2026-11-03", base=tmp_path)
+    _nuovo("a", data_invio="2026-11-03", base=tmp_path)
     prima = registro.build_registro(tmp_path)
 
     class _FakeDate(date):
@@ -167,7 +176,7 @@ def test_build_registro_non_dipende_dall_orologio(tmp_path, monkeypatch):
 @pytest.mark.policy
 def test_cmd_nota_append(tmp_path, monkeypatch):
     """--append preserva la nota esistente (le note legali non si sovrascrivono)."""
-    p = registro.record_nuovo("art_d15", data_invio="2026-11-03", base=tmp_path)
+    p = _nuovo("art_d15", data_invio="2026-11-03", base=tmp_path)
     registro.aggiorna_record(p, note="prima")
     monkeypatch.setattr(registro, "RICHIESTE", tmp_path)
     registro.cmd_nota(
@@ -204,7 +213,16 @@ def test_collegamento_imposta_issue_su_record_esistente(tmp_path, monkeypatch):
     monkeypatch.setattr(registro, "RICHIESTE", base)
     path = registro.percorso_record("prova_collegamento", "2026-12-01", "01", base=base)
     path.parent.mkdir(parents=True)
-    registro.salva_record(path, {"target": "prova_collegamento", "data_invio": "2026-12-01", "issue": None})
+    registro.salva_record(
+        path,
+        {
+            "target": "prova_collegamento",
+            "data_invio": "2026-12-01",
+            "scadenza": "2026-12-31",
+            "issue": None,
+            "tipo_atto": ["accesso"],
+        },
+    )
     args = argparse.Namespace(arg=f"prova_collegamento/{path.name}", arg2="77", issue=None)
     registro.cmd_collegamento(args)
     assert registro.carica_record(path)["issue"] == 77
@@ -313,7 +331,7 @@ def test_statistiche_tengono_i_due_assi_separati():
 @pytest.mark.contract
 def test_registro_dichiara_i_due_assi(tmp_path):
     """Il registro pubblico nomina i due assi; i numeri sono verificati altrove."""
-    p = registro.record_nuovo("a", data_invio="2026-11-03", base=tmp_path)
+    p = _nuovo("a", data_invio="2026-11-03", base=tmp_path)
     registro.aggiorna_record(
         p, esito="parziale", tipo_risposta="interlocutoria", data_risposta="2026-11-20"
     )
@@ -330,7 +348,7 @@ def test_registro_dichiara_i_due_assi(tmp_path):
 @pytest.mark.contract
 def test_natura_non_ripete_l_etichetta_nessuna(tmp_path):
     """`nessuna` è assenza di risposta, non una natura: non deve comparire due volte."""
-    p = registro.record_nuovo("a", data_invio="2026-11-03", base=tmp_path)
+    p = _nuovo("a", data_invio="2026-11-03", base=tmp_path)
     registro.aggiorna_record(p, tipo_risposta="nessuna")
     md = registro.build_registro(tmp_path)
     assert "nessuna 1" not in md  # la voce duplicata che il review ha riprodotto
@@ -341,11 +359,67 @@ def test_natura_non_ripete_l_etichetta_nessuna(tmp_path):
 def test_registro_senza_risposte_datate_non_stampa_vuoti(tmp_path):
     """Regressione: con n=0 la riga dei tempi stampava "mediana — ... (min None, max None)"
     e i separatori restavano appesi."""
-    registro.record_nuovo("unico", data_invio="2026-11-03", base=tmp_path)
+    _nuovo("unico", data_invio="2026-11-03", base=tmp_path)
     md = registro.build_registro(tmp_path)
     assert "None" not in md
     assert "nessuna risposta datata" in md
     assert "  " not in md
+
+
+@pytest.mark.contract
+def test_segnalazione_non_ha_termine_e_l_istanza_lo_ha(tmp_path):
+    """`tipo_atto` e `scadenza` non possono contraddirsi.
+
+    La segnalazione al RPCT (art. 43 D.Lgs. 33/2013) non ha termine di decadenza; l'istanza
+    di accesso sì. Prima del 16/12/2026 il registro dava invio+30 a ogni record, quindi una
+    segnalazione comparve fra le richieste in ritardo.
+    """
+    seg = _nuovo(
+        "segnalazione", data_invio="2026-11-23", tipo_atto=["segnalazione"], base=tmp_path
+    )
+    assert json.loads(seg.read_text())["scadenza"] is None
+    with pytest.raises(ValueError, match="non ha termine"):
+        registro.aggiorna_record(seg, scadenza="2026-12-23")
+
+    ist = _nuovo(
+        "istanza", data_invio="2026-11-23", tipo_atto=["accesso"], base=tmp_path
+    )
+    assert json.loads(ist.read_text())["scadenza"] == "2026-12-23"
+    with pytest.raises(ValueError, match="non può essere null"):
+        registro.aggiorna_record(ist, scadenza=None)
+
+
+@pytest.mark.contract
+def test_statistiche_dichiarano_la_popolazione_dei_tempi():
+    """La mediana su tutte le risposte e quella sulle sole istanze di accesso non coincidono:
+    il registro deve poter dire su quale popolazione sta contando."""
+    records = [
+        (Path("a.json"), {"target": "acc", "tipo_atto": ["accesso"],
+                          "data_invio": "2026-11-01", "data_risposta": "2026-11-21"}),
+        (Path("b.json"), {"target": "acc2", "tipo_atto": ["accesso", "riutilizzo"],
+                          "data_invio": "2026-11-01", "data_risposta": "2026-12-04"}),
+        (Path("c.json"), {"target": "seg", "tipo_atto": ["segnalazione"],
+                          "data_invio": "2026-11-23", "data_risposta": "2026-11-26"}),
+    ]
+    s = registro.statistiche(records)
+    assert s["tempi"] == {"n": 3, "mediana": 20.0, "min": 3, "max": 33}
+    assert s["tempi_per_atto"]["accesso"] == {"n": 2, "mediana": 26.5, "min": 20, "max": 33}
+    assert s["tempi_per_atto"]["segnalazione"] == {"n": 1, "mediana": 3.0, "min": 3, "max": 3}
+
+
+@pytest.mark.contract
+def test_registro_dichiara_la_popolazione_nel_tempo_di_risposta(tmp_path):
+    """Se la popolazione di accesso differisce dal totale, il registro pubblica entrambe."""
+    for target, tipo, risposta in (
+        ("acc", ["accesso"], "2026-11-21"),
+        ("seg", ["segnalazione"], "2026-11-26"),
+    ):
+        p = _nuovo(target, data_invio="2026-11-01" if target == "acc" else "2026-11-23",
+                                  tipo_atto=tipo, base=tmp_path)
+        registro.aggiorna_record(p, data_risposta=risposta)
+    md = registro.build_registro(tmp_path)
+    assert "Tempi di risposta" in md
+    assert "atti con `accesso`" in md
 
 
 @pytest.mark.contract
@@ -366,3 +440,28 @@ def test_record_senza_termine_non_e_una_scadenza(tmp_path):
     riga = registro._riga_registro(records[0][1])
     assert "None" not in riga
     assert "—" in riga
+
+
+@pytest.mark.contract
+def test_tipo_atto_e_obbligatorio(tmp_path):
+    """Un record senza tipo_atto esce in silenzio dalle statistiche per popolazione:
+    la scrittura deve fallire subito, non passare per essere preso dopo dal test di contratto."""
+    with pytest.raises(ValueError, match="obbligatorio"):
+        registro.record_nuovo(
+            "senza_tipo", data_invio="2026-11-03", tipo_atto=[], base=tmp_path
+        )
+    with pytest.raises(ValueError, match="obbligatorio"):
+        registro.controlla_coerenza({"target": "x", "tipo_atto": [], "scadenza": "2026-12-03"})
+
+
+@pytest.mark.contract
+def test_registro_dichiara_la_sovrapposizione_delle_popolazioni(tmp_path):
+    """I doppi (`accesso` + `riutilizzo`) contano in entrambe le popolazioni: il registro
+    lo dice, altrimenti 19 + 10 non fa 28 e chi somma i conteggi pensa a un errore."""
+    p = registro.record_nuovo(
+        "doppio", data_invio="2026-11-03", tipo_atto=["accesso", "riutilizzo"], base=tmp_path
+    )
+    registro.aggiorna_record(p, data_risposta="2026-11-20")
+    md = registro.build_registro(tmp_path)
+    assert "si sovrappongono" in md
+    assert "1 record con più di un tipo" in md

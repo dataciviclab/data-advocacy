@@ -14,6 +14,9 @@
     "art7_formato_aperto",
     "art9_catalogo_unico"
   ],
+  "tipo_atto": [
+    "accesso"
+  ],
   "tipo_risposta": null,
   "verificato_il": null
 }

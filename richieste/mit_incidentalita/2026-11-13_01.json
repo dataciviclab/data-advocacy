@@ -13,6 +13,9 @@
     "art6_qualita",
     "art7_formato_aperto"
   ],
+  "tipo_atto": [
+    "accesso"
+  ],
   "tipo_risposta": null,
   "verificato_il": null
 }

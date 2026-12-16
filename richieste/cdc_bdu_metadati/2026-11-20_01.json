@@ -14,6 +14,10 @@
     "art6_formati_dlgs36",
     "art52_cad_opendata"
   ],
+  "tipo_atto": [
+    "accesso",
+    "riutilizzo"
+  ],
   "tipo_risposta": null,
   "verificato_il": null
 }

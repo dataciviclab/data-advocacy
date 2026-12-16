@@ -12,6 +12,9 @@
   "norma": [
     "art6_qualita"
   ],
+  "tipo_atto": [
+    "segnalazione"
+  ],
   "tipo_risposta": "interlocutoria",
   "verificato_il": null
 }

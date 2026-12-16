@@ -13,5 +13,8 @@
     "art6_qualita",
     "art7_formato_aperto"
   ],
+  "tipo_atto": [
+    "accesso"
+  ],
   "tipo_risposta": "negativa_motivata"
 }
