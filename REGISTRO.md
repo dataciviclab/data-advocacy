@@ -9,7 +9,7 @@ _Due assi indipendenti: l'**esito** dice cosa abbiamo ottenuto, la **natura dell
 - **Esiti**: `ok` 4 · `parziale` 5 · `rifiutata` 3 · senza esito 16
 - **Natura della risposta**: interlocutoria 4 · negativa motivata 4 · documentazione 5 · senza risposta 15
 - **Tempi di risposta**: mediana 20 giorni su 13 risposte datate (min 3, max 39), giorni solari
-- **Escalation**: 8
+- **Escalation**: 10
 - **Correzioni verificate** (`ok` + data): 3
 
 `Richiedente` è un'etichetta anonima (l'identità resta locale): lo stesso numero su richieste diverse indica la stessa persona. Le copie firmate delle PEC non sono pubblicate: contengono dati del richiedente.
@@ -26,8 +26,8 @@ _Due assi indipendenti: l'**esito** dice cosa abbiamo ottenuto, la **natura dell
 | mit_catalogo_segnalazione_rpct | #44 | 2026-11-23 | 01 | — | in attesa | — | 0000918/2026 |
 | cdc_bdu_metadati | #42 | 2026-11-20 | 01 | 2026-12-20 | in attesa | — | — |
 | enea_superbonus | #41 | 2026-11-14 | 01 | 2026-12-14 | rifiutata | — | ENEA/2026/0087708/DUEE |
-| salute_posti_letto | #21 | 2026-11-13 | 01 | 2026-12-13 | in attesa | — | — |
-| mit_incidentalita | #25 | 2026-11-13 | 01 | 2026-12-13 | in attesa | — | — |
+| salute_posti_letto | #21 | 2026-11-13 | 01 | 2026-12-13 | in attesa | RPCT | — |
+| mit_incidentalita | #25 | 2026-11-13 | 01 | 2026-12-13 | in attesa | RPCT | — |
 | interno_cruscotto | #40 | 2026-11-12 | 01 | 2026-12-12 | in attesa | RPCT | — |
 | inps_osservatori_api | #39 | 2026-11-12 | 01 | 2026-12-12 | parziale | — | INPS.0008.09/12/2026.0001417 |
 | dap_detenuti_istituto | #37 | 2026-11-12 | 01 | 2026-12-12 | parziale | — | m_dg.GDAP.02/12/2026.0556968.E |

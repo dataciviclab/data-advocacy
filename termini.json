@@ -125,6 +125,34 @@
       "data": "2027-02-02",
       "nota": "termine TAR se il RPCT non decide (30 giorni dal silenzio del 03/01)",
       "fonte": "art. 116 co. 1 c.p.a."
+    },
+    {
+      "caso": "salute_posti_letto",
+      "tipo": "rpct",
+      "data": "2027-01-05",
+      "nota": "decisione del RPCT sul riesame inviato il 16/12 (20 giorni)",
+      "fonte": "art. 5 co. 7 D.Lgs. 33/2013"
+    },
+    {
+      "caso": "salute_posti_letto",
+      "tipo": "tar",
+      "data": "2027-02-04",
+      "nota": "termine TAR se il RPCT non decide (30 giorni dal silenzio del 05/01)",
+      "fonte": "art. 116 co. 1 c.p.a."
+    },
+    {
+      "caso": "mit_incidentalita",
+      "tipo": "rpct",
+      "data": "2027-01-05",
+      "nota": "decisione del RPCT sul riesame inviato il 16/12 (20 giorni)",
+      "fonte": "art. 5 co. 7 D.Lgs. 33/2013"
+    },
+    {
+      "caso": "mit_incidentalita",
+      "tipo": "tar",
+      "data": "2027-02-04",
+      "nota": "termine TAR se il RPCT non decide (30 giorni dal silenzio del 05/01)",
+      "fonte": "art. 116 co. 1 c.p.a."
     }
   ]
 }

@@ -7,8 +7,8 @@
   "protocollo": null,
   "data_risposta": null,
   "esito": null,
-  "escalation": "none",
-  "note": "PEC consegnata a gab@postacert.sanita.it (accettazione 10:44:50, consegna 10:46:24). Target: posti letto per Regione e disciplina, allineamento catalogo + ripristino link (C_17_dataset_17_0_upFile.csv -> 404, riverificato il 13/11). Bozza (copia locale, non versionata): bozze/salute_posti_letto.eml. ATTENZIONE: si sovrappone a salute_catalogo_link (inviata 05/11), che copriva gia' link morti e allineamento al portale.",
+  "escalation": "rpct",
+  "note": "PEC consegnata a gab@postacert.sanita.it (accettazione 10:44:50, consegna 10:46:24). Target: posti letto per Regione e disciplina, allineamento catalogo + ripristino link (C_17_dataset_17_0_upFile.csv -> 404, riverificato il 13/11). Bozza (copia locale, non versionata): bozze/salute_posti_letto.eml. ATTENZIONE: si sovrappone a salute_catalogo_link (inviata 05/11), che copriva gia' link morti e allineamento al portale.\nRIESAME INVIATO il 16/12/2026: accettazione 18:47:19, consegna 18:48:49 a gab@postacert.sanita.it. Ricevuta di trasporto jpec13219.20261216184719.28075.4002.1.1@pec.aruba.it; Message-ID dell'atto <TQ5G2V$B72B28BE2685597DAF1AA85FAFA59EE4@pec.it>. Decorrenza: decisione del RPCT entro 20 giorni (05/01/2027); se silenzio, termine TAR dal 05/01 (04/02/2027).",
   "norma": [
     "art6_qualita",
     "art7_formato_aperto",
