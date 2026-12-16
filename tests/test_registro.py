@@ -96,6 +96,7 @@ def test_record_shape_contratto():
     keys = {
         "target", "issue", "richiedente", "data_invio", "scadenza",
         "protocollo", "data_risposta", "esito", "escalation", "note",
+        "tipo_atto",
     }
     optional = {"norma", "tipo_risposta", "verificato_il", "closure_reason"}  # retro-compatibile
     files = list((REPO / "richieste").glob("*/*.json"))
@@ -105,6 +106,8 @@ def test_record_shape_contratto():
         assert keys <= set(rec), f"{p.name}: chiavi mancanti {keys - set(rec)}"
         assert set(rec) <= keys | optional, f"{p.name}: chiavi inattese {set(rec) - keys - optional}"
         assert isinstance(rec.get("norma", []), list), p.name
+        assert rec["tipo_atto"], f"{p.name}: tipo_atto vuoto"
+        assert set(rec["tipo_atto"]) <= set(registro.TIPI_ATTO), f"{p.name}: tipo_atto ignoto"
         assert rec.get("tipo_risposta") in (
             None, "nessuna", "interlocutoria", "negativa_motivata", "documentazione", "impegno",
         ), p.name
@@ -346,6 +349,62 @@ def test_registro_senza_risposte_datate_non_stampa_vuoti(tmp_path):
     assert "None" not in md
     assert "nessuna risposta datata" in md
     assert "  " not in md
+
+
+@pytest.mark.contract
+def test_segnalazione_non_ha_termine_e_l_istanza_lo_ha(tmp_path):
+    """`tipo_atto` e `scadenza` non possono contraddirsi.
+
+    La segnalazione al RPCT (art. 43 D.Lgs. 33/2013) non ha termine di decadenza; l'istanza
+    di accesso sì. Prima del 16/12/2026 il registro dava invio+30 a ogni record, quindi una
+    segnalazione comparve fra le richieste in ritardo.
+    """
+    seg = registro.record_nuovo(
+        "segnalazione", data_invio="2026-11-23", tipo_atto=["segnalazione"], base=tmp_path
+    )
+    assert json.loads(seg.read_text())["scadenza"] is None
+    with pytest.raises(ValueError, match="non ha termine"):
+        registro.aggiorna_record(seg, scadenza="2026-12-23")
+
+    ist = registro.record_nuovo(
+        "istanza", data_invio="2026-11-23", tipo_atto=["accesso"], base=tmp_path
+    )
+    assert json.loads(ist.read_text())["scadenza"] == "2026-12-23"
+    with pytest.raises(ValueError, match="non può essere null"):
+        registro.aggiorna_record(ist, scadenza=None)
+
+
+@pytest.mark.contract
+def test_statistiche_dichiarano_la_popolazione_dei_tempi():
+    """La mediana su tutte le risposte e quella sulle sole istanze di accesso non coincidono:
+    il registro deve poter dire su quale popolazione sta contando."""
+    records = [
+        (Path("a.json"), {"target": "acc", "tipo_atto": ["accesso"],
+                          "data_invio": "2026-11-01", "data_risposta": "2026-11-21"}),
+        (Path("b.json"), {"target": "acc2", "tipo_atto": ["accesso", "riutilizzo"],
+                          "data_invio": "2026-11-01", "data_risposta": "2026-12-04"}),
+        (Path("c.json"), {"target": "seg", "tipo_atto": ["segnalazione"],
+                          "data_invio": "2026-11-23", "data_risposta": "2026-11-26"}),
+    ]
+    s = registro.statistiche(records)
+    assert s["tempi"] == {"n": 3, "mediana": 20.0, "min": 3, "max": 33}
+    assert s["tempi_per_atto"]["accesso"] == {"n": 2, "mediana": 26.5, "min": 20, "max": 33}
+    assert s["tempi_per_atto"]["segnalazione"] == {"n": 1, "mediana": 3.0, "min": 3, "max": 3}
+
+
+@pytest.mark.contract
+def test_registro_dichiara_la_popolazione_nel_tempo_di_risposta(tmp_path):
+    """Se la popolazione di accesso differisce dal totale, il registro pubblica entrambe."""
+    for target, tipo, risposta in (
+        ("acc", ["accesso"], "2026-11-21"),
+        ("seg", ["segnalazione"], "2026-11-26"),
+    ):
+        p = registro.record_nuovo(target, data_invio="2026-11-01" if target == "acc" else "2026-11-23",
+                                  tipo_atto=tipo, base=tmp_path)
+        registro.aggiorna_record(p, data_risposta=risposta)
+    md = registro.build_registro(tmp_path)
+    assert "Tempi di risposta" in md
+    assert "sole istanze di accesso" in md
 
 
 @pytest.mark.contract

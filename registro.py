@@ -43,6 +43,9 @@ ESITI = ("ok", "parziale", "rifiutata", "ignorata")
 ESCALATION = ("none", "rpct", "anac")
 # Asse ortogonale all'esito: cosa è arrivato, non cosa ha risolto.
 TIPI_RISPOSTA = ("nessuna", "interlocutoria", "negativa_motivata", "documentazione", "impegno")
+# Strumenti con cui l'atto è stato presentato. Lista, non valore singolo: cinque atti
+# dichiarano due strumenti nello stesso oggetto (accesso civico *e* istanza di riutilizzo).
+TIPI_ATTO = ("accesso", "riutilizzo", "segnalazione", "chiarimento", "informativa")
 
 
 # ── Record ────────────────────────────────────────────────────────────────
@@ -69,11 +72,13 @@ def record_nuovo(
     data_invio: str | None = None,
     scadenza: str | None = None,
     norma: list[str] | None = None,
+    tipo_atto: list[str] | None = None,
     base: Path = RICHIESTE,
 ) -> Path:
     """Crea un record per una PEC inviata. Rifiuta duplicati identici."""
     data_invio = data_invio or date.today().isoformat()
-    if scadenza is None:
+    tipi = list(tipo_atto or [])
+    if scadenza is None and "segnalazione" not in tipi:
         scadenza = (
             date.fromisoformat(data_invio) + timedelta(days=TERMINE_RISPOSTA)
         ).isoformat()
@@ -89,6 +94,7 @@ def record_nuovo(
         "escalation": "none",
         "note": "",
         "norma": norma or [],
+        "tipo_atto": tipi,
         "tipo_risposta": None,
         "verificato_il": None,
     }
@@ -99,7 +105,30 @@ def record_nuovo(
     return path
 
 
+def controlla_coerenza(rec: dict) -> None:
+    """`tipo_atto` e `scadenza` non sono indipendenti: la segnalazione al RPCT non ha termine.
+
+    Senza questo, il registro tollera due campi che si contraddicono e chi scrive un record
+    sceglie a caso (è quello che è successo fino al 16/12/2026: una segnalazione con la
+    scadenza inventata di invio+30 comparve fra le richieste in ritardo).
+    """
+    tipi = rec.get("tipo_atto") or []
+    ignoti = [t for t in tipi if t not in TIPI_ATTO]
+    if ignoti:
+        raise ValueError(f"tipo_atto ignoto: {', '.join(ignoti)} (ammessi: {', '.join(TIPI_ATTO)})")
+    segnalazione = "segnalazione" in tipi
+    if segnalazione and rec.get("scadenza"):
+        raise ValueError(
+            "una segnalazione al RPCT non ha termine di decadenza: `scadenza` deve essere null"
+        )
+    if tipi and not segnalazione and not rec.get("scadenza"):
+        raise ValueError(
+            f"tipo_atto {tipi} ha un termine: `scadenza` non può essere null"
+        )
+
+
 def salva_record(path: Path, rec: dict) -> None:
+    controlla_coerenza(rec)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(rec, indent=2, ensure_ascii=False) + "\n")
 
@@ -162,6 +191,15 @@ def tempi_risposta(records: list[tuple[Path, dict]]) -> list[int]:
     return sorted(giorni)
 
 
+def _riassunto_tempi(giorni: list[int]) -> dict:
+    return {
+        "n": len(giorni),
+        "mediana": _mediana(giorni),
+        "min": giorni[0] if giorni else None,
+        "max": giorni[-1] if giorni else None,
+    }
+
+
 def statistiche(records: list[tuple[Path, dict]]) -> dict:
     """Conteggi del registro, tenuti sui due assi separati.
 
@@ -199,11 +237,15 @@ def statistiche(records: list[tuple[Path, dict]]) -> dict:
         "verificate": sum(
             1 for _, r in records if r.get("esito") == "ok" and r.get("verificato_il")
         ),
-        "tempi": {
-            "n": len(giorni),
-            "mediana": _mediana(giorni),
-            "min": giorni[0] if giorni else None,
-            "max": giorni[-1] if giorni else None,
+        "tempi": _riassunto_tempi(giorni),
+        # per popolazione: la mediana su tutte le risposte e quella sulle sole istanze di
+        # accesso non coincidono (20 vs 23 giorni al 16/12/2026). Un numero pubblicato senza
+        # la popolazione non si può ricontrollare.
+        "tempi_per_atto": {
+            t: _riassunto_tempi(
+                tempi_risposta([(p, r) for p, r in records if t in (r.get("tipo_atto") or [])])
+            )
+            for t in TIPI_ATTO
         },
     }
 
@@ -241,8 +283,9 @@ def _riga_registro(r: dict) -> str:
     esito = r.get("esito") or "in attesa"
     esc = r.get("escalation") or "none"
     esc = "—" if esc == "none" else esc.upper()
+    atto = "+".join(r.get("tipo_atto") or []) or "—"
     return (
-        f"| {r.get('target', '—')} | {issue} | {r.get('data_invio', '—')} "
+        f"| {r.get('target', '—')} | {atto} | {issue} | {r.get('data_invio', '—')} "
         f"| {r.get('richiedente', '—')} | {r.get('scadenza') or '—'} "
         f"| {esito} | {esc} | {r.get('protocollo') or '—'} |"
     )
@@ -288,6 +331,13 @@ def build_registro(base: Path = RICHIESTE) -> str:
         [f"{t.replace('_', ' ')} {n}" for t, n in s["natura"].items() if n]
         + [f"senza risposta {s['senza_risposta']}"]
     )
+    # la popolazione dichiarata accanto alla mediana: senza, il numero non si ricontrolla
+    tempi = [f"- **Tempi di risposta**: {_riga_tempi(s['tempi'])}"]
+    accesso = s["tempi_per_atto"]["accesso"]
+    if accesso["n"] and accesso["n"] != s["tempi"]["n"]:
+        tempi.append(
+            f"- **Tempi, sole istanze di accesso**: {_riga_tempi(accesso)}"
+        )
     righe = [
         "# Registro FOIA — richieste inviate",
         "",
@@ -301,7 +351,7 @@ def build_registro(base: Path = RICHIESTE) -> str:
         + (f" (di cui {s['classificate']} con esito registrato)" if s["classificate"] else ""),
         f"- **Esiti**: {esiti}",
         f"- **Natura della risposta**: {natura}",
-        f"- **Tempi di risposta**: {_riga_tempi(s['tempi'])}",
+        *tempi,
         f"- **Escalation**: {s['escalation']}",
         f"- **Correzioni verificate** (`ok` + data): {s['verificate']}",
         "",
@@ -309,8 +359,8 @@ def build_registro(base: Path = RICHIESTE) -> str:
         " su richieste diverse indica la stessa persona. Le copie firmate delle PEC non"
         " sono pubblicate: contengono dati del richiedente.",
         "",
-        "| Target | Issue | Data invio | Richiedente | Scadenza | Esito | Escalation | Protocollo |",
-        "|---|---|---|---|---|---|---|---|",
+        "| Target | Atto | Issue | Data invio | Richiedente | Scadenza | Esito | Escalation | Protocollo |",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
     righe += [_riga_registro(r) for _, r in records]
     return "\n".join(righe) + "\n"
@@ -425,6 +475,7 @@ def cmd_nuova(args: argparse.Namespace) -> None:
             richiedente=richiedente,
             data_invio=args.data,
             norma=args.norma,
+            tipo_atto=args.tipo_atto,
         )
     except FileExistsError as e:
         print(f"❌ {e}", file=sys.stderr)
@@ -709,6 +760,12 @@ def main() -> None:
         "--norma",
         action="append",
         help="id dell'obbligo (obblighi/obblighi.yaml); ripetibile",
+    )
+    parser.add_argument(
+        "--tipo-atto",
+        action="append",
+        choices=TIPI_ATTO,
+        help="strumento dell'atto (accesso, riutilizzo, segnalazione, ...); ripetibile",
     )
     args = parser.parse_args()
 

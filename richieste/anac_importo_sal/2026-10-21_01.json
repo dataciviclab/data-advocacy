@@ -11,5 +11,8 @@
   "note": "Chiarimento semantico: IMPORTO_SAL = importo cumulato dello stato di avanzamento; IMPORTO_CERT_PAGAMENTO = importo del singolo certificato/mandato. Fonte: modello dati SA1 (YAML, github.com/anticorruzione/npa). Richiesta 21/10, risposta USCP 27/10.",
   "tipo_risposta": "documentazione",
   "verificato_il": "2026-11-05",
-  "norma": []
+  "norma": [],
+  "tipo_atto": [
+    "chiarimento"
+  ]
 }

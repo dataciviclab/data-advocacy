@@ -12,6 +12,9 @@
   "norma": [
     "art7_formato_aperto"
   ],
+  "tipo_atto": [
+    "accesso"
+  ],
   "tipo_risposta": "documentazione",
   "verificato_il": "2026-12-04"
 }

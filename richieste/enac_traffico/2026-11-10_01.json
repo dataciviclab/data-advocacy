@@ -13,6 +13,10 @@
     "art7_formato_aperto",
     "art9_catalogo_unico"
   ],
+  "tipo_atto": [
+    "accesso",
+    "riutilizzo"
+  ],
   "tipo_risposta": null,
   "verificato_il": null
 }

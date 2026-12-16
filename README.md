@@ -39,7 +39,7 @@ Le norme che non possiamo verificare sono dichiarate una per una.
 
 ## Cosa abbiamo ottenuto
 
-Al **16 dicembre 2026**, su 28 richieste inviate:
+Al **16 dicembre 2026**, su 28 atti registrati:
 
 | | |
 |---|---|
@@ -47,8 +47,13 @@ Al **16 dicembre 2026**, su 28 richieste inviate:
 | Accolte | **4** |
 | Parziali | **5** |
 | Dinieghi | **3** |
-| Tempi di risposta | **mediana 20 giorni** su 13 risposte datate, da 3 a 39 (giorni solari) |
-| Escalation al responsabile della trasparenza | **8** |
+| Tempi, tutte le risposte | da **3 a 39 giorni**, mediana **20** (13 risposte datate) |
+| Tempi, sole istanze di accesso | da **18 a 39 giorni**, mediana **28** (7 risposte datate) |
+| Escalation al responsabile della trasparenza | **10** |
+
+I due tempi non dicono la stessa cosa, e conviene tenerli separati: le risposte più rapide arrivano
+su chiarimenti tecnici, segnalazioni e istanze di riutilizzo (3, 6, 8 e 12 giorni), mentre sulle
+**istanze di accesso** la mediana sale a **28 giorni**, cioè quasi il termine di legge.
 
 Esito e natura della risposta sono due assi diversi: un inoltro o una richiesta di chiarimenti è una
 risposta ricevuta che non ha ancora un esito. I due conteggi non si sommano fra loro.
@@ -58,8 +63,9 @@ segnalazione, chiarimenti scritti che hanno reso usabile un dataset, una version
 Le altre sono in attesa o negate. Il numero è piccolo e lo diciamo: una ventina di amministrazioni
 non è un campione.
 
-Il dato che ci sembra più utile a chi fa il nostro lavoro: **le amministrazioni rispondono**, e in
-media entro il termine. Il collo di bottiglia non è il silenzio, è la forma della risposta.
+Il dato che ci sembra più utile a chi fa il nostro lavoro: **le amministrazioni rispondono**, ma
+sulle istanze di accesso lo fanno al limite del termine — mediana 28 giorni su 7 risposte, massimo
+39. Quando la risposta arriva, il problema non è solo la forma: è anche il tempo.
 
 Ogni numero qui sopra si può ricontrollare in [`REGISTRO.md`](REGISTRO.md), che è generato dai
 record in `richieste/`: una riga per richiesta, con la data e il protocollo.

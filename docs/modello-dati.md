@@ -47,9 +47,34 @@ proprio.
   comparire in `scadenze` e negli avvisi come se fossero in ritardo. Se il termine non esiste, il
   campo resta vuoto e nel registro si legge `—`.
 - `protocollo` — numero assegnato dall'ente alla ricezione.
-- `esito` — `null` (in attesa) · `ok` · `parziale` · `rifiutata` · `ignorata`.
+- `esito` — cosa abbiamo ottenuto, **non come è arrivato**:
+
+  | valore | significato |
+  |---|---|
+  | `null` | in attesa: nessuna risposta, oppure una risposta che non decide |
+  | `ok` | abbiamo ottenuto ciò che abbiamo chiesto, e la risposta ha valore di riscontro |
+  | `parziale` | abbiamo ottenuto **parte** di ciò che abbiamo chiesto |
+  | `rifiutata` | la richiesta è stata negata con motivazione |
+  | `ignorata` | il termine è passato senza alcuna risposta |
+
+  `parziale` non significa «la risposta è arrivata male». Il canale è un fatto distinto (posta
+  ordinaria, firma non attendibile, nessun protocollo) e sta nella nota, o in un campo dedicato:
+  caricarlo sull'esito lo fa significare due cose e rende i conteggi non riproducibili.
 - `escalation` — `none` · `rpct` · `anac`.
 - `norma` — id degli obblighi applicati, da `obblighi/obblighi.yaml`.
+- `tipo_atto` — **lista** (come `norma`) degli strumenti con cui l'atto è stato presentato:
+  `accesso` (accesso civico generalizzato, art. 5 co. 2 D.Lgs. 33/2013) · `riutilizzo` (istanza di
+  riutilizzo, art. 5 D.Lgs. 36/2006) · `segnalazione` (al RPCT, art. 43 D.Lgs. 33/2013) ·
+  `chiarimento` (chiarimento tecnico su un dataset) · `informativa` (richiesta informativa).
+  È una lista, non un valore singolo, perché **cinque atti dichiarano due strumenti nello stesso
+  oggetto** («Richiesta di accesso civico generalizzato ex art. 5 D.Lgs. 33/2013 **e** istanza di
+  riutilizzo ex art. 5 D.Lgs. 36/2006»): sceglierne uno sarebbe una gerarchia che l'atto non
+  contiene.
+  Serve a calcolare le statistiche **per popolazione**: al 16/12/2026 la mediana dei tempi è 20
+  giorni su tutte le 13 risposte datate e **23** sulle sole 12 istanze di accesso. Un numero
+  pubblicato senza la popolazione è un numero che non si può ricontrollare.
+  Regola di coerenza, verificata da un test: `segnalazione` implica `scadenza: null`; ogni altro
+  tipo implica una scadenza presente.
 - `tipo_risposta` — `null` · `nessuna` · `interlocutoria` · `negativa_motivata` ·
   `documentazione` · `impegno`. È un asse **ortogonale** all'esito: dice cosa è arrivato, non
   cosa ha risolto.

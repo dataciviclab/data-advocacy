@@ -13,6 +13,9 @@
     "art5_riutilizzo_dlgs36",
     "art6_formati_dlgs36"
   ],
+  "tipo_atto": [
+    "riutilizzo"
+  ],
   "tipo_risposta": null,
   "verificato_il": null
 }
