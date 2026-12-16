@@ -48,12 +48,14 @@ Al **16 dicembre 2026**, su 28 atti registrati:
 | Parziali | **5** |
 | Dinieghi | **3** |
 | Tempi, tutte le risposte | da **3 a 39 giorni**, mediana **20** (13 risposte datate) |
-| Tempi, sole istanze di accesso | da **18 a 39 giorni**, mediana **28** (7 risposte datate) |
+| Tempi, atti con `accesso` (anche misti) | da **18 a 39 giorni**, mediana **28** (7 risposte datate) |
 | Escalation al responsabile della trasparenza | **10** |
 
 I due tempi non dicono la stessa cosa, e conviene tenerli separati: le risposte più rapide arrivano
 su chiarimenti tecnici, segnalazioni e istanze di riutilizzo (3, 6, 8 e 12 giorni), mentre sulle
-**istanze di accesso** la mediana sale a **28 giorni**, cioè quasi il termine di legge.
+**istanze di accesso** la mediana sale a **28 giorni**, cioè quasi il termine di legge. Le
+popolazioni si sovrappongono: i **5** atti che sono insieme `accesso` e `riutilizzo` contano in
+entrambe, quindi i conteggi per tipo non sommano al totale.
 
 Esito e natura della risposta sono due assi diversi: un inoltro o una richiesta di chiarimenti è una
 risposta ricevuta che non ha ancora un esito. I due conteggi non si sommano fra loro.

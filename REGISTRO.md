@@ -9,9 +9,11 @@ _Due assi indipendenti: l'**esito** dice cosa abbiamo ottenuto, la **natura dell
 - **Esiti**: `ok` 4 · `parziale` 5 · `rifiutata` 3 · senza esito 16
 - **Natura della risposta**: interlocutoria 4 · negativa motivata 4 · documentazione 5 · senza risposta 15
 - **Tempi di risposta**: mediana 20 giorni su 13 risposte datate (min 3, max 39), giorni solari
-- **Tempi, sole istanze di accesso**: mediana 28 giorni su 7 risposte datate (min 18, max 39), giorni solari
+- **Tempi, atti con `accesso`** (anche misti): mediana 28 giorni su 7 risposte datate (min 18, max 39), giorni solari
 - **Escalation**: 10
 - **Correzioni verificate** (`ok` + data): 3
+
+Le popolazioni per tipo si sovrappongono: 5 record con più di un tipo contano in ciascuno di essi, quindi i conteggi per tipo non sommano al totale.
 
 `Richiedente` è un'etichetta anonima (l'identità resta locale): lo stesso numero su richieste diverse indica la stessa persona. Le copie firmate delle PEC non sono pubblicate: contengono dati del richiedente.
 

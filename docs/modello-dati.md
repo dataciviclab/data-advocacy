@@ -65,14 +65,18 @@ proprio.
 - `tipo_atto` — **lista** (come `norma`) degli strumenti con cui l'atto è stato presentato:
   `accesso` (accesso civico generalizzato, art. 5 co. 2 D.Lgs. 33/2013) · `riutilizzo` (istanza di
   riutilizzo, art. 5 D.Lgs. 36/2006) · `segnalazione` (al RPCT, art. 43 D.Lgs. 33/2013) ·
-  `chiarimento` (chiarimento tecnico su un dataset) · `informativa` (richiesta informativa).
+  `chiarimento` (chiarimento tecnico su un dataset).
   È una lista, non un valore singolo, perché **cinque atti dichiarano due strumenti nello stesso
   oggetto** («Richiesta di accesso civico generalizzato ex art. 5 D.Lgs. 33/2013 **e** istanza di
   riutilizzo ex art. 5 D.Lgs. 36/2006»): sceglierne uno sarebbe una gerarchia che l'atto non
   contiene.
   Serve a calcolare le statistiche **per popolazione**: al 16/12/2026 la mediana dei tempi è 20
-  giorni su tutte le 13 risposte datate e **23** sulle sole 12 istanze di accesso. Un numero
-  pubblicato senza la popolazione è un numero che non si può ricontrollare.
+  giorni su tutte le 13 risposte datate e **28** sulle **7** risposte ad atti che includono
+  `accesso`. Le popolazioni **si sovrappongono**: i 5 atti che sono insieme `accesso` e
+  `riutilizzo` contano in entrambe, quindi i conteggi per tipo non sommano al totale.
+  Il campo è **obbligatorio**: un record senza `tipo_atto` non si scrive, perché uscirebbe in
+  silenzio dalle statistiche per popolazione (la stessa lezione di `norma`, che è obbligatoria nel
+  modello ed è vuota in quattro record).
   Regola di coerenza, verificata da un test: `segnalazione` implica `scadenza: null`; ogni altro
   tipo implica una scadenza presente.
 - `tipo_risposta` — `null` · `nessuna` · `interlocutoria` · `negativa_motivata` ·

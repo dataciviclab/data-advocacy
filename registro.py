@@ -45,7 +45,7 @@ ESCALATION = ("none", "rpct", "anac")
 TIPI_RISPOSTA = ("nessuna", "interlocutoria", "negativa_motivata", "documentazione", "impegno")
 # Strumenti con cui l'atto è stato presentato. Lista, non valore singolo: cinque atti
 # dichiarano due strumenti nello stesso oggetto (accesso civico *e* istanza di riutilizzo).
-TIPI_ATTO = ("accesso", "riutilizzo", "segnalazione", "chiarimento", "informativa")
+TIPI_ATTO = ("accesso", "riutilizzo", "segnalazione", "chiarimento")
 
 
 # ── Record ────────────────────────────────────────────────────────────────
@@ -116,12 +116,17 @@ def controlla_coerenza(rec: dict) -> None:
     ignoti = [t for t in tipi if t not in TIPI_ATTO]
     if ignoti:
         raise ValueError(f"tipo_atto ignoto: {', '.join(ignoti)} (ammessi: {', '.join(TIPI_ATTO)})")
+    if not tipi:
+        raise ValueError(
+            "tipo_atto è obbligatorio: un record senza tipo esce in silenzio dalle statistiche "
+            f"per popolazione (ammessi: {', '.join(TIPI_ATTO)})"
+        )
     segnalazione = "segnalazione" in tipi
     if segnalazione and rec.get("scadenza"):
         raise ValueError(
             "una segnalazione al RPCT non ha termine di decadenza: `scadenza` deve essere null"
         )
-    if tipi and not segnalazione and not rec.get("scadenza"):
+    if not segnalazione and not rec.get("scadenza"):
         raise ValueError(
             f"tipo_atto {tipi} ha un termine: `scadenza` non può essere null"
         )
@@ -336,8 +341,17 @@ def build_registro(base: Path = RICHIESTE) -> str:
     accesso = s["tempi_per_atto"]["accesso"]
     if accesso["n"] and accesso["n"] != s["tempi"]["n"]:
         tempi.append(
-            f"- **Tempi, sole istanze di accesso**: {_riga_tempi(accesso)}"
+            f"- **Tempi, atti con `accesso`** (anche misti): {_riga_tempi(accesso)}"
         )
+    doppi = sum(
+        1 for _, r in records if len(r.get("tipo_atto") or []) > 1
+    )
+    nota_pop = (
+        f"Le popolazioni per tipo si sovrappongono: {doppi} record con più di un tipo"
+        " contano in ciascuno di essi, quindi i conteggi per tipo non sommano al totale."
+        if doppi
+        else None
+    )
     righe = [
         "# Registro FOIA — richieste inviate",
         "",
@@ -355,6 +369,7 @@ def build_registro(base: Path = RICHIESTE) -> str:
         f"- **Escalation**: {s['escalation']}",
         f"- **Correzioni verificate** (`ok` + data): {s['verificate']}",
         "",
+        *([nota_pop, ""] if nota_pop else []),
         "`Richiedente` è un'etichetta anonima (l'identità resta locale): lo stesso numero"
         " su richieste diverse indica la stessa persona. Le copie firmate delle PEC non"
         " sono pubblicate: contengono dati del richiedente.",
