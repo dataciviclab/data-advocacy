@@ -41,7 +41,11 @@ proprio.
   `REGISTRO.md` (oggi è in uso solo `01`). Due persone con lo stesso numero producono record
   indistinguibili; se scrivono sullo stesso target lo stesso giorno si scontrano anche sul nome del
   file, che è `<target>/<data>_<richiedente>.json`.
-- `data_invio` / `scadenza` — la scadenza è `data_invio + 30 giorni`, calcolata in automatico.
+- `data_invio` / `scadenza` — la scadenza è `data_invio + 30 giorni`, calcolata in automatico per le
+  **istanze di accesso**. È **`null`** per gli atti che non hanno un termine di decadenza — per
+  esempio le **segnalazioni al RPCT** ex art. 43 del D.Lgs. 33/2013: una scadenza inventata le fa
+  comparire in `scadenze` e negli avvisi come se fossero in ritardo. Se il termine non esiste, il
+  campo resta vuoto e nel registro si legge `—`.
 - `protocollo` — numero assegnato dall'ente alla ricezione.
 - `esito` — `null` (in attesa) · `ok` · `parziale` · `rifiutata` · `ignorata`.
 - `escalation` — `none` · `rpct` · `anac`.

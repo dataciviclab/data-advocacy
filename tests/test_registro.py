@@ -346,3 +346,23 @@ def test_registro_senza_risposte_datate_non_stampa_vuoti(tmp_path):
     assert "None" not in md
     assert "nessuna risposta datata" in md
     assert "  " not in md
+
+
+@pytest.mark.contract
+def test_record_senza_termine_non_e_una_scadenza(tmp_path):
+    """Una segnalazione al RPCT (art. 43) non ha termine di 30 giorni: `scadenza: null`.
+
+    Regressione del 16/12/2026: il registro assegnava invio+30 a ogni record, quindi la
+    segnalazione al MIT risultava "in scadenza" il 23/12 pur non avendo alcun termine.
+    """
+    oggi = date(2026, 12, 16)
+    records = [
+        (tmp_path / "a.json", {"target": "segnalazione", "data_invio": "2026-11-23",
+                               "scadenza": None, "escalation": "none", "issue": 44}),
+    ]
+    assert registro.scadenze(records, oggi=oggi) == []
+    a = registro.avvisi(records, [], oggi=oggi)
+    assert a["scadute"] == [] and a["in_scadenza"] == []
+    riga = registro._riga_registro(records[0][1])
+    assert "None" not in riga
+    assert "—" in riga

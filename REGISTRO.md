@@ -23,7 +23,7 @@ _Due assi indipendenti: l'**esito** dice cosa abbiamo ottenuto, la **natura dell
 | anac_semantica_importi | #49 | 2026-12-01 | 01 | 2026-12-31 | in attesa | — | — |
 | noipa_assenze_chiarimento | #50 | 2026-11-26 | 01 | 2026-12-26 | ok | — | — |
 | mit_erp_monitoraggio | #43 | 2026-11-23 | 01 | 2026-12-23 | parziale | — | 0018788/2026 |
-| mit_catalogo_segnalazione_rpct | #44 | 2026-11-23 | 01 | 2026-12-23 | in attesa | — | 0000918/2026 |
+| mit_catalogo_segnalazione_rpct | #44 | 2026-11-23 | 01 | — | in attesa | — | 0000918/2026 |
 | cdc_bdu_metadati | #42 | 2026-11-20 | 01 | 2026-12-20 | in attesa | — | — |
 | enea_superbonus | #41 | 2026-11-14 | 01 | 2026-12-14 | rifiutata | — | ENEA/2026/0087708/DUEE |
 | salute_posti_letto | #21 | 2026-11-13 | 01 | 2026-12-13 | in attesa | — | — |

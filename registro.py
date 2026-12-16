@@ -243,7 +243,7 @@ def _riga_registro(r: dict) -> str:
     esc = "—" if esc == "none" else esc.upper()
     return (
         f"| {r.get('target', '—')} | {issue} | {r.get('data_invio', '—')} "
-        f"| {r.get('richiedente', '—')} | {r.get('scadenza', '—')} "
+        f"| {r.get('richiedente', '—')} | {r.get('scadenza') or '—'} "
         f"| {esito} | {esc} | {r.get('protocollo') or '—'} |"
     )
 
