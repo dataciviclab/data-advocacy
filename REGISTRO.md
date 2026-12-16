@@ -2,13 +2,17 @@
 
 _Ultimo atto registrato: 2026-12-14 · 28 richieste_
 
+_Due assi indipendenti: l'**esito** dice cosa abbiamo ottenuto, la **natura della risposta** dice cosa è arrivato. Non si sommano fra loro._
+
 - **Inviate**: 28
-- **Risposte**: 12
-- **Consegne** (`ok`): 4
-- **Rigetti**: 3
+- **Risposte ricevute**: 13 (di cui 12 con esito registrato)
+- **Esiti**: `ok` 4 · `parziale` 5 · `rifiutata` 3 · senza esito 16
+- **Natura della risposta**: interlocutoria 4 · negativa motivata 4 · documentazione 5 · senza risposta 15
+- **Tempi di risposta**: mediana 20 giorni su 13 risposte datate (min 3, max 39), giorni solari
 - **Escalation**: 8
 - **Correzioni verificate** (`ok` + data): 3
-- **Interlocutorie**: 4
+
+`Richiedente` è un'etichetta anonima (l'identità resta locale): lo stesso numero su richieste diverse indica la stessa persona. Le copie firmate delle PEC non sono pubblicate: contengono dati del richiedente.
 
 | Target | Issue | Data invio | Richiedente | Scadenza | Esito | Escalation | Protocollo |
 |---|---|---|---|---|---|---|---|

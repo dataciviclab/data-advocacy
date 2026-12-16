@@ -39,16 +39,19 @@ Le norme che non possiamo verificare sono dichiarate una per una.
 
 ## Cosa abbiamo ottenuto
 
-Al **13 dicembre 2026**, su 28 richieste inviate:
+Al **16 dicembre 2026**, su 28 richieste inviate:
 
 | | |
 |---|---|
-| Risposte con esito registrato | **11** |
+| Risposte ricevute | **13** (12 con esito registrato) |
 | Accolte | **4** |
-| Parziali | **4** |
+| Parziali | **5** |
 | Dinieghi | **3** |
-| Tempi di risposta (12 risposte datate) | **mediana 20 giorni**, da 3 a 34 |
-| Escalation al responsabile della trasparenza | **3** |
+| Tempi di risposta | **mediana 20 giorni** su 13 risposte datate, da 3 a 39 (giorni solari) |
+| Escalation al responsabile della trasparenza | **8** |
+
+Esito e natura della risposta sono due assi diversi: un inoltro o una richiesta di chiarimenti è una
+risposta ricevuta che non ha ancora un esito. I due conteggi non si sommano fra loro.
 
 Le risposte accolte hanno prodotto cose piccole e verificabili: un file corretto dopo la nostra
 segnalazione, chiarimenti scritti che hanno reso usabile un dataset, una versione in formato aperto.

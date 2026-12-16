@@ -147,12 +147,51 @@ def carica_tutti(base: Path = RICHIESTE) -> list[tuple[Path, dict]]:
 # ── Statistiche e registro ─────────────────────────────────────────────────
 
 
+def tempi_risposta(records: list[tuple[Path, dict]]) -> list[int]:
+    """Giorni solari fra invio e risposta, solo per le richieste con entrambe le date."""
+    giorni = []
+    for _, r in records:
+        if not (r.get("data_invio") and r.get("data_risposta")):
+            continue
+        try:
+            invio = date.fromisoformat(str(r["data_invio"])[:10])
+            risposta = date.fromisoformat(str(r["data_risposta"])[:10])
+        except ValueError:
+            continue
+        giorni.append((risposta - invio).days)
+    return sorted(giorni)
+
+
 def statistiche(records: list[tuple[Path, dict]]) -> dict:
+    """Conteggi del registro, tenuti sui due assi separati.
+
+    `esito` dice cosa abbiamo ottenuto, `tipo_risposta` dice cosa è arrivato: sono
+    ortogonali (vedi TIPI_RISPOSTA). Sommarli produce numeri che non tornano — fino
+    al 16/12/2026 il registro stampava "4 consegne + 3 rigetti + 4 interlocutorie"
+    accanto a "12 risposte", cioè 11. `risposte` conta le risposte datate, non gli
+    esiti registrati: un inoltro o una richiesta di chiarimenti è una risposta che
+    non ha ancora un esito.
+    """
+    giorni = tempi_risposta(records)
+    # `nessuna` non è una natura della risposta: è l'assenza di risposta. Resta fuori
+    # dal conteggio per natura e finisce in `senza_risposta`, così l'etichetta non
+    # compare due volte nella stessa riga.
+    senza_risposta = sum(
+        1
+        for _, r in records
+        if not r.get("data_risposta") or r.get("tipo_risposta") == "nessuna"
+    )
     return {
         "totale": len(records),
-        "risposte": sum(1 for _, r in records if r.get("esito")),
-        "consegne": sum(1 for _, r in records if r.get("esito") == "ok"),
-        "rigetti": sum(1 for _, r in records if r.get("esito") == "rifiutata"),
+        "risposte": sum(1 for _, r in records if r.get("data_risposta")),
+        "classificate": sum(1 for _, r in records if r.get("esito")),
+        "esiti": {e: sum(1 for _, r in records if r.get("esito") == e) for e in ESITI},
+        "natura": {
+            t: sum(1 for _, r in records if r.get("tipo_risposta") == t)
+            for t in TIPI_RISPOSTA
+            if t != "nessuna"
+        },
+        "senza_risposta": senza_risposta,
         "escalation": sum(
             1 for _, r in records if r.get("escalation") not in (None, "none")
         ),
@@ -160,10 +199,41 @@ def statistiche(records: list[tuple[Path, dict]]) -> dict:
         "verificate": sum(
             1 for _, r in records if r.get("esito") == "ok" and r.get("verificato_il")
         ),
-        "interlocutorie": sum(
-            1 for _, r in records if r.get("tipo_risposta") == "interlocutoria"
-        ),
+        "tempi": {
+            "n": len(giorni),
+            "mediana": _mediana(giorni),
+            "min": giorni[0] if giorni else None,
+            "max": giorni[-1] if giorni else None,
+        },
     }
+
+
+def _mediana(valori: list[int]) -> float | None:
+    if not valori:
+        return None
+    mezzo = len(valori) // 2
+    if len(valori) % 2:
+        return float(valori[mezzo])
+    return (valori[mezzo - 1] + valori[mezzo]) / 2
+
+
+def _numero(valore: float | None) -> str:
+    """Mediana leggibile: 20 e non 20.0."""
+    if valore is None:
+        return "—"
+    return str(int(valore)) if float(valore).is_integer() else str(valore)
+
+
+def _riga_tempi(tempi: dict) -> str:
+    """Descrizione dei tempi con il campione dichiarato, o niente se il campione è vuoto."""
+    if not tempi["n"]:
+        return "nessuna risposta datata"
+    uno = tempi["n"] == 1
+    return (
+        f"mediana {_numero(tempi['mediana'])} giorni su {tempi['n']}"
+        f" rispost{'a' if uno else 'e'} datat{'a' if uno else 'e'}"
+        f" (min {tempi['min']}, max {tempi['max']}), giorni solari"
+    )
 
 
 def _riga_registro(r: dict) -> str:
@@ -210,18 +280,34 @@ def build_registro(base: Path = RICHIESTE) -> str:
         if ultima
         else f"_{s['totale']} richieste_"
     )
+    esiti = " · ".join(
+        [f"`{e}` {n}" for e, n in s["esiti"].items() if n]
+        + [f"senza esito {s['totale'] - s['classificate']}"]
+    )
+    natura = " · ".join(
+        [f"{t.replace('_', ' ')} {n}" for t, n in s["natura"].items() if n]
+        + [f"senza risposta {s['senza_risposta']}"]
+    )
     righe = [
         "# Registro FOIA — richieste inviate",
         "",
         intestazione,
         "",
+        "_Due assi indipendenti: l'**esito** dice cosa abbiamo ottenuto, la **natura della"
+        " risposta** dice cosa è arrivato. Non si sommano fra loro._",
+        "",
         f"- **Inviate**: {s['totale']}",
-        f"- **Risposte**: {s['risposte']}",
-        f"- **Consegne** (`ok`): {s['consegne']}",
-        f"- **Rigetti**: {s['rigetti']}",
+        f"- **Risposte ricevute**: {s['risposte']}"
+        + (f" (di cui {s['classificate']} con esito registrato)" if s["classificate"] else ""),
+        f"- **Esiti**: {esiti}",
+        f"- **Natura della risposta**: {natura}",
+        f"- **Tempi di risposta**: {_riga_tempi(s['tempi'])}",
         f"- **Escalation**: {s['escalation']}",
         f"- **Correzioni verificate** (`ok` + data): {s['verificate']}",
-        f"- **Interlocutorie**: {s['interlocutorie']}",
+        "",
+        "`Richiedente` è un'etichetta anonima (l'identità resta locale): lo stesso numero"
+        " su richieste diverse indica la stessa persona. Le copie firmate delle PEC non"
+        " sono pubblicate: contengono dati del richiedente.",
         "",
         "| Target | Issue | Data invio | Richiedente | Scadenza | Esito | Escalation | Protocollo |",
         "|---|---|---|---|---|---|---|---|",
