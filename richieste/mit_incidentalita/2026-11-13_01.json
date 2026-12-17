@@ -4,11 +4,11 @@
   "richiedente": "01",
   "data_invio": "2026-11-13",
   "scadenza": "2026-12-13",
-  "protocollo": null,
-  "data_risposta": null,
-  "esito": null,
+  "protocollo": "0041385/2026",
+  "data_risposta": "2026-12-17",
+  "esito": "parziale",
   "escalation": "rpct",
-  "note": "PEC consegnata a m_inf@pec.mit.gov.it (accettazione 10:42:58, consegna 10:43:00). Target: incidentalita stradale 2019-2024, ultima edizione pubblicata Anno 2018. Bozza (copia locale, non versionata): bozze/mit_incidentalita.eml. Nota: le risorse risultano non aggiornate dal 2022-12-20, mentre la scheda di catalogo ha metadata_modified 2026-01-08.\nRIESAME INVIATO il 16/12/2026: accettazione 18:48:01, consegna 18:48:02 a rpct@pec.mit.gov.it. Ricevuta di trasporto jpec13219.20261216184801.95230.4005.1.1@pec.aruba.it; Message-ID dell'atto <TQ5G40$71E18F23F1B8A6ECD931FF1A47A11C35@pec.it>. Decorrenza: decisione del RPCT entro 20 giorni (05/01/2027); se silenzio, termine TAR dal 05/01 (04/02/2027).\nPROTOCOLLO del riesame: il MIT ha protocollato la PEC con prot. N 0001004 del 17/12/2026 (notifica RPCT 10:48). Nessun contenuto di merito: solo la registrazione del nostro atto del 16/12.",
+  "note": "PEC consegnata a m_inf@pec.mit.gov.it (accettazione 10:42:58, consegna 10:43:00). Target: incidentalita stradale 2019-2024, ultima edizione pubblicata Anno 2018. Bozza (copia locale, non versionata): bozze/mit_incidentalita.eml. Nota: le risorse risultano non aggiornate dal 2022-12-20, mentre la scheda di catalogo ha metadata_modified 2026-01-08.\nRIESAME INVIATO il 16/12/2026: accettazione 18:48:01, consegna 18:48:02 a rpct@pec.mit.gov.it. Ricevuta di trasporto jpec13219.20261216184801.95230.4005.1.1@pec.aruba.it; Message-ID dell'atto <TQ5G40$71E18F23F1B8A6ECD931FF1A47A11C35@pec.it>. Decorrenza: decisione del RPCT entro 20 giorni (05/01/2027); se silenzio, termine TAR dal 05/01 (04/02/2027).\nPROTOCOLLO del riesame: il MIT ha protocollato la PEC con prot. N 0001004 del 17/12/2026 (notifica RPCT 10:48). Nessun contenuto di merito: solo la registrazione del nostro atto del 16/12.\nRISCONTRO ricevuto il 17/12/2026 16:10 (PEC da dg.digit@pec.mit.gov.it, prot. 0041385 del 17/12/2026), firmato dal Direttore Generale Dott. Ing. Francesco Baldoni (Direzione Generale per la Digitalizzazione), in copia al RPCT e all'URP. Contenuto: (1) il portale Open Data dati.mit.gov.it e' in MANUTENZIONE, con revisione complessiva dei contenuti e dei dati, reingegnerizzazione dell'applicativo e revisione dei processi interni; durata NON stimabile; durante il periodo le criticita' segnalate non potranno essere verificate via portale; (2) sulla richiesta incidentalita' 2019-2024: la rilevazione statistica degli incidenti e' dell'ISTAT, che rende disponibili i dati con propri canali (IstatData, rapporto annuale 'Incidenti stradali in Italia - 2025', microdati micro.STAT e MFR: https://www.istat.it/microdati/rilevazione-degli-incidenti-stradali-con-lesioni-a-persone-3/). NON consegnano il dataset richiesto: indicano ISTAT come titolare. (3) la gestione del portale Open Data fa capo alla DG Digitalizzazione: D.M. 7 agosto 2026 n. 178 assegna gli Open Data alla Divisione 3, 'Ufficio di Statistica del Ministero, gestione Open data e comunicazione istituzionale'; dopo la riorganizzazione, le strutture competenti stanno avviando una revisione complessiva della gestione del catalogo, delle responsabilita' e delle procedure di verifica dei metadati prima della pubblicazione. ESITO: parziale (risposto il punto b: titolare e' ISTAT; non ottenuto il dato). Il termine del riesame al RPCT del 05/01/2027 non ha prodotto una decisione del RPCT: la risposta viene dalla DG Digitalizzazione. PDF salvato in _local/dossiers/foia/evidence/mit-2026-12-17/.",
   "norma": [
     "art6_qualita",
     "art7_formato_aperto"
@@ -16,6 +16,6 @@
   "tipo_atto": [
     "accesso"
   ],
-  "tipo_risposta": null,
+  "tipo_risposta": "negativa_motivata",
   "verificato_il": null
 }

@@ -146,8 +146,9 @@
       "caso": "mit_incidentalita",
       "tipo": "rpct",
       "data": "2027-01-05",
-      "nota": "decisione del RPCT sul riesame inviato il 16/12 (20 giorni)",
-      "fonte": "art. 5 co. 7 D.Lgs. 33/2013"
+      "nota": "decisione del RPCT sul riesame inviato il 16/12 (20 giorni) — riscontro DG Digitalizzazione del 17/12/2026 (prot. 0041385), in copia RPCT: la richiesta e' stata riscontrata dall'Amministrazione",
+      "fonte": "art. 5 co. 7 D.Lgs. 33/2013",
+      "chiuso": true
     },
     {
       "caso": "mit_incidentalita",

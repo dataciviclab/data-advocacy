@@ -5,11 +5,11 @@ _Ultimo atto registrato: 2026-12-17 · 28 richieste_
 _Due assi indipendenti: l'**esito** dice cosa abbiamo ottenuto, la **natura della risposta** dice cosa è arrivato. Non si sommano fra loro._
 
 - **Inviate**: 28
-- **Risposte ricevute**: 15 (di cui 14 con esito registrato)
-- **Esiti**: `ok` 4 · `parziale` 7 · `rifiutata` 3 · senza esito 14
-- **Natura della risposta**: interlocutoria 4 · negativa motivata 5 · documentazione 6 · senza risposta 13
-- **Tempi di risposta**: mediana 26 giorni su 15 risposte datate (min 3, max 42), giorni solari
-- **Tempi, atti con `accesso`** (anche misti): mediana 30 giorni su 9 risposte datate (min 18, max 42), giorni solari
+- **Risposte ricevute**: 16 (di cui 15 con esito registrato)
+- **Esiti**: `ok` 4 · `parziale` 8 · `rifiutata` 3 · senza esito 13
+- **Natura della risposta**: interlocutoria 4 · negativa motivata 6 · documentazione 6 · senza risposta 12
+- **Tempi di risposta**: mediana 26.5 giorni su 16 risposte datate (min 6, max 42), giorni solari
+- **Tempi, atti con `accesso`** (anche misti): mediana 32 giorni su 10 risposte datate (min 18, max 42), giorni solari
 - **Escalation**: 10
 - **Correzioni verificate** (`ok` + data): 3
 
@@ -30,7 +30,7 @@ Le popolazioni per tipo si sovrappongono: 5 record con più di un tipo contano i
 | cdc_bdu_metadati | accesso+riutilizzo | #42 | 2026-11-20 | 01 | 2026-12-20 | in attesa | — | — |
 | enea_superbonus | riutilizzo | #41 | 2026-11-14 | 01 | 2026-12-14 | rifiutata | — | ENEA/2026/0087708/DUEE |
 | salute_posti_letto | accesso | #21 | 2026-11-13 | 01 | 2026-12-13 | in attesa | RPCT | — |
-| mit_incidentalita | accesso | #25 | 2026-11-13 | 01 | 2026-12-13 | in attesa | RPCT | — |
+| mit_incidentalita | accesso | #25 | 2026-11-13 | 01 | 2026-12-13 | parziale | RPCT | 0041385/2026 |
 | interno_cruscotto | riutilizzo | #40 | 2026-11-12 | 01 | 2026-12-12 | in attesa | RPCT | — |
 | inps_osservatori_api | riutilizzo | #39 | 2026-11-12 | 01 | 2026-12-12 | parziale | — | INPS.0008.09/12/2026.0001417 |
 | dap_detenuti_istituto | riutilizzo | #37 | 2026-11-12 | 01 | 2026-12-12 | parziale | — | m_dg.GDAP.02/12/2026.0556968.E |
