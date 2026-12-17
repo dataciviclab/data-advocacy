@@ -25,14 +25,15 @@
       "caso": "mit_gtfs_nap",
       "tipo": "rpct",
       "data": "2026-12-26",
-      "nota": "decisione del RPCT sul riesame inviato il 06/12 (20 gg)",
-      "fonte": "art. 5 co. 7 D.Lgs. 33/2013"
+      "nota": "decisione del RPCT sul riesame inviato il 06/12 (20 gg) — DECISO il 17/12/2026 (prot. 0001003): riesame concluso, si rimanda alla DG Digitalizzazione",
+      "fonte": "art. 5 co. 7 D.Lgs. 33/2013",
+      "chiuso": true
     },
     {
       "caso": "mit_gtfs_nap",
       "tipo": "tar",
-      "data": "2027-01-04",
-      "nota": "termine TAR se il RPCT non decide (30 gg dal silenzio del 05/12)",
+      "data": "2027-01-16",
+      "nota": "termine TAR decorrente dal riscontro del RPCT notificato il 17/12/2026 (30 gg). Decisione: il NAP non ha i dati in GTFS (in NETEX al CCISS); il vecchio NAP e' della DG Digitalizzazione",
       "fonte": "art. 116 co. 1 c.p.a."
     },
     {

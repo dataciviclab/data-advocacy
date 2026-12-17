@@ -1,15 +1,15 @@
 # Registro FOIA — richieste inviate
 
-_Ultimo atto registrato: 2026-12-14 · 28 richieste_
+_Ultimo atto registrato: 2026-12-17 · 28 richieste_
 
 _Due assi indipendenti: l'**esito** dice cosa abbiamo ottenuto, la **natura della risposta** dice cosa è arrivato. Non si sommano fra loro._
 
 - **Inviate**: 28
-- **Risposte ricevute**: 13 (di cui 12 con esito registrato)
-- **Esiti**: `ok` 4 · `parziale` 5 · `rifiutata` 3 · senza esito 16
-- **Natura della risposta**: interlocutoria 4 · negativa motivata 4 · documentazione 5 · senza risposta 15
-- **Tempi di risposta**: mediana 20 giorni su 13 risposte datate (min 3, max 39), giorni solari
-- **Tempi, atti con `accesso`** (anche misti): mediana 28 giorni su 7 risposte datate (min 18, max 39), giorni solari
+- **Risposte ricevute**: 14 (di cui 13 con esito registrato)
+- **Esiti**: `ok` 4 · `parziale` 6 · `rifiutata` 3 · senza esito 15
+- **Natura della risposta**: interlocutoria 4 · negativa motivata 5 · documentazione 5 · senza risposta 14
+- **Tempi di risposta**: mediana 23 giorni su 14 risposte datate (min 3, max 42), giorni solari
+- **Tempi, atti con `accesso`** (anche misti): mediana 29 giorni su 8 risposte datate (min 18, max 42), giorni solari
 - **Escalation**: 10
 - **Correzioni verificate** (`ok` + data): 3
 
@@ -43,7 +43,7 @@ Le popolazioni per tipo si sovrappongono: 5 record con più di un tipo contano i
 | opencivitas_rdf2022_tot | accesso | #27 | 2026-11-06 | 01 | 2026-12-06 | ok | — | SOGEI_PROT_74305_2026 |
 | agenas_pnla | accesso | #29 | 2026-11-06 | 01 | 2026-12-06 | rifiutata | — | 2026/0014379 |
 | salute_catalogo_link | accesso | #20 | 2026-11-05 | 01 | 2026-12-05 | parziale | RPCT | — |
-| mit_gtfs_nap | accesso | #24 | 2026-11-05 | 01 | 2026-12-05 | in attesa | RPCT | — |
+| mit_gtfs_nap | accesso | #24 | 2026-11-05 | 01 | 2026-12-05 | parziale | RPCT | 0001003/2026 |
 | art_d15 | accesso | #19 | 2026-11-03 | 01 | 2026-12-03 | rifiutata | RPCT | 0105170/2026 |
 | dgstat_modalita_definizione | accesso | #45 | 2026-10-31 | 01 | 2026-11-30 | ok | — | MDG.AD31DEB.DIT.30-11-2026.0042031.E |
 | anac_importo_sal | chiarimento | #51 | 2026-10-21 | 01 | 2026-11-20 | ok | — | 0099990-2026 |
