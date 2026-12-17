@@ -4,11 +4,11 @@
   "richiedente": "01",
   "data_invio": "2026-11-10",
   "scadenza": "2026-12-10",
-  "protocollo": null,
-  "data_risposta": null,
-  "esito": null,
+  "protocollo": "ENAC-PROT-17/12/2026-0201413-P",
+  "data_risposta": "2026-12-17",
+  "esito": "parziale",
   "escalation": "rpct",
-  "note": "PEC consegnata a protocollo@pec.enac.gov.it (ricevuta 10/11/2026 11:28). Target: traffico aeroportuale per scalo e mese 2016-2025 in CSV. Bozza (copia locale, non versionata): bozze/enac_traffico.eml.\nRIESAME INVIATO l'11/12/2026: accettazione 09:51:49, consegna 09:51:49 a protocollo@pec.enac.gov.it, id jpec13219.20261211095149.50726.4003.1.1@pec.aruba.it, intestato al RPCT dott.ssa Giovanna Laschena (delibera CdA 13/2025 del 24/03/2025). ENAC non ha casella dedicata al RPCT: verificato su PIAO, delibere e pagina contatti. ATTENZIONE: trasparenza.enacservizi.it e' ENAC Servizi S.r.l. (societa' in house, RPCT Innocenzi), soggetto diverso - non confonderli. Elementi forti: ENAC ha CONFERMATO la ricezione il 10/11 alle 11:48:27 con rif. 161472959, quindi il silenzio e' l'unico fatto da provare; e il PIAO qualifica il RPCT come 'titolare del potere sostitutivo, attivabile nei casi di ritardo o mancata risposta'. Termine istanza 10/12/2026. Decisione RPCT entro 20 giorni (~31/12); TAR ~09/01/2027.",
+  "note": "PEC consegnata a protocollo@pec.enac.gov.it (ricevuta 10/11/2026 11:28). Target: traffico aeroportuale per scalo e mese 2016-2025 in CSV. Bozza (copia locale, non versionata): bozze/enac_traffico.eml.\nRIESAME INVIATO l'11/12/2026: accettazione 09:51:49, consegna 09:51:49 a protocollo@pec.enac.gov.it, id jpec13219.20261211095149.50726.4003.1.1@pec.aruba.it, intestato al RPCT dott.ssa Giovanna Laschena (delibera CdA 13/2025 del 24/03/2025). ENAC non ha casella dedicata al RPCT: verificato su PIAO, delibere e pagina contatti. ATTENZIONE: trasparenza.enacservizi.it e' ENAC Servizi S.r.l. (societa' in house, RPCT Innocenzi), soggetto diverso - non confonderli. Elementi forti: ENAC ha CONFERMATO la ricezione il 10/11 alle 11:48:27 con rif. 161472959, quindi il silenzio e' l'unico fatto da provare; e il PIAO qualifica il RPCT come 'titolare del potere sostitutivo, attivabile nei casi di ritardo o mancata risposta'. Termine istanza 10/12/2026. Decisione RPCT entro 20 giorni (~31/12); TAR ~09/01/2027.\nRISCONTRO ricevuto il 17/12/2026 15:01 (PEC da protocollo@pec.enac.gov.it, prot. ENAC-PROT-17/12/2026-0201413-P), firmato dalla Direttrice Dott.ssa Sabrina Paris (Direzione Vigilanza Tariffaria e Statistiche del Trasporto Aereo), in copia al RPCT. ALLEGATI: Dati_di_traffico_2019-2025_UTF8.csv (612.639 byte), Dati_aggregati_2016-2018_UTF8.csv (10.106 byte), lettera PDF di 3 pagine. CONTENUTO: (a) dal luglio 2025 ENAC pubblica dashboard con download in formato aperto: https://www.enac.gov.it/aeroporti/statistiche/dashboarddatiditraffico/ (dettaglio mensile ultimi tre anni + serie storiche annuali dal 2001); (b) la struttura competente e' la stessa Direzione Vigilanza Tariffaria e Statistiche del Trasporto Aereo; (c) acquisizione mensile dai gestori; dashboard aggiornata mensilmente; (d) licenza: 'Licenza Open Data 2.0' per tutti i dati ENAC nella sezione Open Data. VERIFICATO sui due CSV: 2019-2025 = 7.264 righe (45 aeroporti x 12 mesi x 7 anni, tipo nazionale/internazionale; nessuna cella vuota, nessuna chiave duplicata; 2025 totale 229.855.931 passeggeri su 45 aeroporti, come dichiarato); 2016-2018 = 135 righe (45 aeroporti x 3 anni), SOLO aggregato annuale, senza tipo e senza mese. DIFETTI: (1) il separatore e' il punto e virgola, non la virgola dichiarata nella lettera; (2) nei 2016-2018 i numeri usano il punto come separatore delle migliaia ('1.354.654'), nei 2019-2025 no; (3) 2016-2018 hanno 6 colonne vuote in coda all'header; (4) 2016-2018 non ha il dettaglio mensile ne' nazionalita'/internazionalita', richiesti; (5) la lettera dice che il 2025 del file (45 aeroporti, 229.855.931) differisce dal Documento Annuale (44, 229.740.554) per Grosseto (+4.269) e rettifiche. ESITO: parziale (2019-2025 dettagliato; 2016-2018 solo annuale). File salvati in _local/dossiers/foia/evidence/enac-2026-12-17/.",
   "norma": [
     "art7_formato_aperto",
     "art9_catalogo_unico"
@@ -17,6 +17,6 @@
     "accesso",
     "riutilizzo"
   ],
-  "tipo_risposta": null,
+  "tipo_risposta": "documentazione",
   "verificato_il": null
 }

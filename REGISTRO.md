@@ -5,11 +5,11 @@ _Ultimo atto registrato: 2026-12-17 · 28 richieste_
 _Due assi indipendenti: l'**esito** dice cosa abbiamo ottenuto, la **natura della risposta** dice cosa è arrivato. Non si sommano fra loro._
 
 - **Inviate**: 28
-- **Risposte ricevute**: 14 (di cui 13 con esito registrato)
-- **Esiti**: `ok` 4 · `parziale` 6 · `rifiutata` 3 · senza esito 15
-- **Natura della risposta**: interlocutoria 4 · negativa motivata 5 · documentazione 5 · senza risposta 14
-- **Tempi di risposta**: mediana 23 giorni su 14 risposte datate (min 3, max 42), giorni solari
-- **Tempi, atti con `accesso`** (anche misti): mediana 29 giorni su 8 risposte datate (min 18, max 42), giorni solari
+- **Risposte ricevute**: 15 (di cui 14 con esito registrato)
+- **Esiti**: `ok` 4 · `parziale` 7 · `rifiutata` 3 · senza esito 14
+- **Natura della risposta**: interlocutoria 4 · negativa motivata 5 · documentazione 6 · senza risposta 13
+- **Tempi di risposta**: mediana 26 giorni su 15 risposte datate (min 3, max 42), giorni solari
+- **Tempi, atti con `accesso`** (anche misti): mediana 30 giorni su 9 risposte datate (min 18, max 42), giorni solari
 - **Escalation**: 10
 - **Correzioni verificate** (`ok` + data): 3
 
@@ -37,7 +37,7 @@ Le popolazioni per tipo si sovrappongono: 5 record con più di un tipo contano i
 | silos_2025 | accesso | #35 | 2026-11-11 | 01 | 2026-12-11 | in attesa | — | — |
 | agea_beneficiari_pac | accesso | #36 | 2026-11-11 | 01 | 2026-12-11 | parziale | — | AGEA.92515.2026 |
 | rfi_stazioni | accesso+riutilizzo | #32 | 2026-11-10 | 01 | 2026-12-10 | in attesa | RPCT | — |
-| enac_traffico | accesso+riutilizzo | #34 | 2026-11-10 | 01 | 2026-12-10 | in attesa | RPCT | — |
+| enac_traffico | accesso+riutilizzo | #34 | 2026-11-10 | 01 | 2026-12-10 | parziale | RPCT | ENAC-PROT-17/12/2026-0201413-P |
 | aspi_traffico | accesso+riutilizzo | #33 | 2026-11-10 | 01 | 2026-12-10 | in attesa | RPCT | — |
 | anas_tgma | accesso+riutilizzo | #31 | 2026-11-10 | 01 | 2026-12-10 | in attesa | RPCT | — |
 | opencivitas_rdf2022_tot | accesso | #27 | 2026-11-06 | 01 | 2026-12-06 | ok | — | SOGEI_PROT_74305_2026 |

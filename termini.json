@@ -40,14 +40,15 @@
       "caso": "enac_traffico",
       "tipo": "rpct",
       "data": "2026-12-31",
-      "nota": "decisione del RPCT sul riesame inviato l'11/12 (20 gg)",
-      "fonte": "art. 5 co. 7 D.Lgs. 33/2013"
+      "nota": "decisione del RPCT sul riesame inviato l'11/12 (20 gg) — RISCONTRO ricevuto il 17/12/2026 (ENAC-PROT-17/12/2026-0201413-P): dati consegnati in CSV",
+      "fonte": "art. 5 co. 7 D.Lgs. 33/2013",
+      "chiuso": true
     },
     {
       "caso": "enac_traffico",
       "tipo": "tar",
-      "data": "2027-01-09",
-      "nota": "termine TAR se il RPCT non decide (30 gg dal silenzio del 10/12)",
+      "data": "2027-01-16",
+      "nota": "termine TAR decorrente dal riscontro ENAC notificato il 17/12/2026 (30 gg). Dati consegnati in CSV (2019-2025 mensile; 2016-2018 annuale): da decidere se ricorrere",
       "fonte": "art. 116 co. 1 c.p.a."
     },
     {
