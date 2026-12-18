@@ -19,7 +19,7 @@ Le popolazioni per tipo si sovrappongono: 6 record con più di un tipo contano i
 
 | Target | Atto | Issue | Data invio | Richiedente | Scadenza | Esito | Escalation | Protocollo |
 |---|---|---|---|---|---|---|---|---|
-| mit_nap_licenza | accesso+riutilizzo | — | 2026-12-18 | 01 | 2027-01-17 | in attesa | — | — |
+| mit_nap_licenza | accesso+riutilizzo | #57 | 2026-12-18 | 01 | 2027-01-17 | in attesa | — | — |
 | mimit_osservaprezzi_livelli | accesso | #52 | 2026-12-13 | 01 | 2027-01-12 | in attesa | — | — |
 | bologna_anagrafe_opendata | accesso | #53 | 2026-12-11 | 01 | 2027-01-10 | in attesa | — | — |
 | opencivitas_documentazione | accesso | #46 | 2026-12-04 | 01 | 2027-01-03 | in attesa | — | — |
