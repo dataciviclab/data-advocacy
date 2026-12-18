@@ -1,24 +1,25 @@
 # Registro FOIA — richieste inviate
 
-_Ultimo atto registrato: 2026-12-17 · 28 richieste_
+_Ultimo atto registrato: 2026-12-18 · 29 richieste_
 
 _Due assi indipendenti: l'**esito** dice cosa abbiamo ottenuto, la **natura della risposta** dice cosa è arrivato. Non si sommano fra loro._
 
-- **Inviate**: 28
+- **Inviate**: 29
 - **Risposte ricevute**: 16 (di cui 15 con esito registrato)
-- **Esiti**: `ok` 4 · `parziale` 8 · `rifiutata` 3 · senza esito 13
-- **Natura della risposta**: interlocutoria 4 · negativa motivata 6 · documentazione 6 · senza risposta 12
+- **Esiti**: `ok` 4 · `parziale` 8 · `rifiutata` 3 · senza esito 14
+- **Natura della risposta**: interlocutoria 4 · negativa motivata 6 · documentazione 6 · senza risposta 13
 - **Tempi di risposta**: mediana 26.5 giorni su 16 risposte datate (min 6, max 42), giorni solari
 - **Tempi, atti con `accesso`** (anche misti): mediana 32 giorni su 10 risposte datate (min 18, max 42), giorni solari
 - **Escalation**: 10
 - **Correzioni verificate** (`ok` + data): 3
 
-Le popolazioni per tipo si sovrappongono: 5 record con più di un tipo contano in ciascuno di essi, quindi i conteggi per tipo non sommano al totale.
+Le popolazioni per tipo si sovrappongono: 6 record con più di un tipo contano in ciascuno di essi, quindi i conteggi per tipo non sommano al totale.
 
 `Richiedente` è un'etichetta anonima (l'identità resta locale): lo stesso numero su richieste diverse indica la stessa persona. Le copie firmate delle PEC non sono pubblicate: contengono dati del richiedente.
 
 | Target | Atto | Issue | Data invio | Richiedente | Scadenza | Esito | Escalation | Protocollo |
 |---|---|---|---|---|---|---|---|---|
+| mit_nap_licenza | accesso+riutilizzo | — | 2026-12-18 | 01 | 2027-01-17 | in attesa | — | — |
 | mimit_osservaprezzi_livelli | accesso | #52 | 2026-12-13 | 01 | 2027-01-12 | in attesa | — | — |
 | bologna_anagrafe_opendata | accesso | #53 | 2026-12-11 | 01 | 2027-01-10 | in attesa | — | — |
 | opencivitas_documentazione | accesso | #46 | 2026-12-04 | 01 | 2027-01-03 | in attesa | — | — |

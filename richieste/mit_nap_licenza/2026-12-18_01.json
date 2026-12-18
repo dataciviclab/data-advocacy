@@ -1,0 +1,23 @@
+{
+  "target": "mit_nap_licenza",
+  "issue": null,
+  "richiedente": "01",
+  "data_invio": "2026-12-18",
+  "scadenza": "2027-01-17",
+  "protocollo": null,
+  "data_risposta": null,
+  "esito": null,
+  "escalation": "none",
+  "note": "INVIATA il 18/12/2026 14:23:04 (accettazione 14:23:04, consegna 14:23:05) a dg.ssa@pec.mit.gov.it, Direzione Generale per la Sicurezza Stradale e l'Autotrasporto - CCISS. Message-ID <TQ8T6G$E9E6171F9DC0504D51F524379CDEBF50@pec.it>; ricevuta di trasporto jpec13219.20261218142304.98937.4005.1.2@pec.aruba.it (Aruba ACCETTAZIONE 14:23:04, Legalmail CONSEGNA 14:23:05). Oggetto: Istanza di accesso civico generalizzato e di riutilizzo - licenza dei dataset NeTEx del National Access Point (cciss.it/nap). Chiede: quale licenza/condizioni di riutilizzo applica l'Amministrazione ai 52 dataset NeTEx (542 asset) del NAP del CCISS, il cui campo licence riporta 542/542 'No licence - No contract'; se esiste un atto che la adotta; di indicarla nei metadati; in riserva, titolare/ufficio se diverso. Premessa: RPCT del MIT, riscontro 17/12/2026 prot. 0001003, ha indicato nel CCISS il NAP del trasporto multimodale. Termine: 17/01/2027 (30 giorni). Nessuna Issue collegata al momento.",
+  "norma": [
+    "art5_riutilizzo_dlgs36",
+    "art6_formati_dlgs36",
+    "art52_cad_opendata"
+  ],
+  "tipo_atto": [
+    "accesso",
+    "riutilizzo"
+  ],
+  "tipo_risposta": null,
+  "verificato_il": null
+}
