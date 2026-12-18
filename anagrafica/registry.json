@@ -707,7 +707,8 @@
       "status": "active",
       "units": [
         "dg_casa",
-        "dg_digitalizzazione"
+        "dg_digitalizzazione",
+        "dg_sicurezza_stradale"
       ]
     },
     "rfi": {
@@ -1125,6 +1126,16 @@
       "kind": "ufficio",
       "name": "DG Digitalizzazione",
       "pec": "dg.digit@pec.mit.gov.it"
+    },
+    "dg_sicurezza_stradale": {
+      "alias": [
+        "Direzione Generale per la Sicurezza Stradale e l'Autotrasporto",
+        "DG Sicurezza Stradale e Autotrasporto"
+      ],
+      "entity_id": "mit",
+      "kind": "ufficio",
+      "name": "Direzione Generale per la Sicurezza Stradale e l'Autotrasporto",
+      "pec": "dg.ssa@pec.mit.gov.it"
     },
     "dgcm": {
       "entity_id": "mimit",
