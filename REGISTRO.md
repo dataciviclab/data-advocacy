@@ -5,11 +5,11 @@ _Ultimo atto registrato: 2026-12-18 · 29 richieste_
 _Due assi indipendenti: l'**esito** dice cosa abbiamo ottenuto, la **natura della risposta** dice cosa è arrivato. Non si sommano fra loro._
 
 - **Inviate**: 29
-- **Risposte ricevute**: 16 (di cui 15 con esito registrato)
-- **Esiti**: `ok` 4 · `parziale` 8 · `rifiutata` 3 · senza esito 14
-- **Natura della risposta**: interlocutoria 4 · negativa motivata 6 · documentazione 6 · senza risposta 13
-- **Tempi di risposta**: mediana 26.5 giorni su 16 risposte datate (min 6, max 42), giorni solari
-- **Tempi, atti con `accesso`** (anche misti): mediana 32 giorni su 10 risposte datate (min 18, max 42), giorni solari
+- **Risposte ricevute**: 17 (di cui 16 con esito registrato)
+- **Esiti**: `ok` 4 · `parziale` 8 · `rifiutata` 4 · senza esito 13
+- **Natura della risposta**: interlocutoria 4 · negativa motivata 7 · documentazione 6 · senza risposta 12
+- **Tempi di risposta**: mediana 26 giorni su 17 risposte datate (min 6, max 42), giorni solari
+- **Tempi, atti con `accesso`** (anche misti): mediana 30 giorni su 11 risposte datate (min 8, max 42), giorni solari
 - **Escalation**: 10
 - **Correzioni verificate** (`ok` + data): 3
 
@@ -40,7 +40,7 @@ Le popolazioni per tipo si sovrappongono: 6 record con più di un tipo contano i
 | rfi_stazioni | accesso+riutilizzo | #32 | 2026-11-10 | 01 | 2026-12-10 | in attesa | RPCT | — |
 | enac_traffico | accesso+riutilizzo | #34 | 2026-11-10 | 01 | 2026-12-10 | parziale | RPCT | ENAC-PROT-17/12/2026-0201413-P |
 | aspi_traffico | accesso+riutilizzo | #33 | 2026-11-10 | 01 | 2026-12-10 | in attesa | RPCT | — |
-| anas_tgma | accesso+riutilizzo | #31 | 2026-11-10 | 01 | 2026-12-10 | in attesa | RPCT | — |
+| anas_tgma | accesso+riutilizzo | #31 | 2026-11-10 | 01 | 2026-12-10 | rifiutata | RPCT | CDG.U.1080994/2026 |
 | opencivitas_rdf2022_tot | accesso | #27 | 2026-11-06 | 01 | 2026-12-06 | ok | — | SOGEI_PROT_74305_2026 |
 | agenas_pnla | accesso | #29 | 2026-11-06 | 01 | 2026-12-06 | rifiutata | — | 2026/0014379 |
 | salute_catalogo_link | accesso | #20 | 2026-11-05 | 01 | 2026-12-05 | parziale | RPCT | — |

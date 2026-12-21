@@ -90,15 +90,16 @@
       "caso": "anas_tgma",
       "tipo": "rpct",
       "data": "2027-01-03",
-      "nota": "decisione del RPCT sul riesame inviato il 14/12 (20 giorni)",
-      "fonte": "art. 5 co. 7 D.Lgs. 33/2013"
+      "nota": "decisione del RPCT sul riesame inviato il 14/12 (20 giorni) — RISCONTRO ricevuto il 21/12/2026 (prot. 1189338): confermato il diniego del 18/11 (prot. 1080994), nota e ricevute allegate",
+      "fonte": "art. 5 co. 7 D.Lgs. 33/2013",
+      "chiuso": true
     },
     {
       "caso": "anas_tgma",
       "tipo": "tar",
-      "data": "2027-02-02",
-      "nota": "termine TAR se il RPCT non decide (30 giorni dal silenzio del 03/01)",
-      "fonte": "art. 116 co. 1 c.p.a."
+      "data": "2027-01-20",
+      "nota": "termine TAR decorrente dalla comunicazione del RPCT del 21/12/2026 (30 gg). Decisione: confermato il diniego del 18/11 (ANAS esclusa ex art. 2-bis co. 2 lett. b D.Lgs. 33/2013); parte riutilizzo non esaminata",
+      "fonte": "art. 5 co. 7 D.Lgs. 33/2013 + art. 116 co. 1 c.p.a."
     },
     {
       "caso": "rfi_stazioni",
