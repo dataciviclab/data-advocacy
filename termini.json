@@ -25,7 +25,7 @@
       "caso": "mit_gtfs_nap",
       "tipo": "rpct",
       "data": "2026-12-26",
-      "nota": "decisione del RPCT sul riesame inviato il 06/12 (20 gg) — DECISO il 17/12/2026 (prot. 0001003): riesame concluso, si rimanda alla DG Digitalizzazione",
+      "nota": "decisione del RPCT sul riesame inviato il 06/12 (20 gg) — DECISO il 17/12/2026 (prot. 0001003): riesame concluso, si rimanda alla DG Digitalizzazione; supplemento di istruttoria prot. 0001034 del 24/12/2026: confermata la conclusione (NAP senza GTFS, dati in NETEX sul CCISS)",
       "fonte": "art. 5 co. 7 D.Lgs. 33/2013",
       "chiuso": true
     },
@@ -33,14 +33,14 @@
       "caso": "mit_gtfs_nap",
       "tipo": "tar",
       "data": "2027-01-16",
-      "nota": "termine TAR decorrente dal riscontro del RPCT notificato il 17/12/2026 (30 gg). Decisione: il NAP non ha i dati in GTFS (in NETEX al CCISS); il vecchio NAP e' della DG Digitalizzazione",
+      "nota": "termine TAR decorrente dal riscontro del RPCT notificato il 17/12/2026 (30 gg). Decisione: il NAP non ha i dati in GTFS (in NETEX al CCISS); il vecchio NAP e' della DG Digitalizzazione; il supplemento del 24/12 (prot. 0001034) conferma la decisione del 17/12",
       "fonte": "art. 116 co. 1 c.p.a."
     },
     {
       "caso": "enac_traffico",
       "tipo": "rpct",
       "data": "2026-12-31",
-      "nota": "decisione del RPCT sul riesame inviato l'11/12 (20 gg) — RISCONTRO ricevuto il 17/12/2026 (ENAC-PROT-17/12/2026-0201413-P): dati consegnati in CSV",
+      "nota": "decisione del RPCT sul riesame inviato l'11/12 (20 gg) — RISCONTRO ricevuto il 17/12/2026 (ENAC-PROT-17/12/2026-0201413-P): dati consegnati in CSV; il RPCT con prot. ENAC-PROT-23/12/2026-0204820-P del 23/12/2026 ha dichiarato concluso il riesame per cessazione della materia del contendere",
       "fonte": "art. 5 co. 7 D.Lgs. 33/2013",
       "chiuso": true
     },
@@ -48,7 +48,7 @@
       "caso": "enac_traffico",
       "tipo": "tar",
       "data": "2027-01-16",
-      "nota": "termine TAR decorrente dal riscontro ENAC notificato il 17/12/2026 (30 gg). Dati consegnati in CSV (2019-2025 mensile; 2016-2018 annuale): da decidere se ricorrere",
+      "nota": "termine TAR decorrente dal riscontro ENAC notificato il 17/12/2026 (30 gg). Dati consegnati in CSV (2019-2025 mensile; 2016-2018 solo annuale): esito parziale; il RPCT il 23/12 parla di 'integrale soddisfacimento'. Da decidere se ricorrere",
       "fonte": "art. 116 co. 1 c.p.a."
     },
     {
