@@ -4,11 +4,11 @@
   "richiedente": "01",
   "data_invio": "2026-11-13",
   "scadenza": "2026-12-13",
-  "protocollo": null,
-  "data_risposta": null,
-  "esito": null,
+  "protocollo": "0013068-29/12/2026-UMPNRR-MDS-P",
+  "data_risposta": "2026-12-29",
+  "esito": "parziale",
   "escalation": "rpct",
-  "note": "PEC consegnata a gab@postacert.sanita.it (accettazione 10:44:50, consegna 10:46:24). Target: posti letto per Regione e disciplina, allineamento catalogo + ripristino link (C_17_dataset_17_0_upFile.csv -> 404, riverificato il 13/11). Bozza (copia locale, non versionata): bozze/salute_posti_letto.eml. ATTENZIONE: si sovrappone a salute_catalogo_link (inviata 05/11), che copriva gia' link morti e allineamento al portale.\nRIESAME INVIATO il 16/12/2026: accettazione 18:47:19, consegna 18:48:49 a gab@postacert.sanita.it. Ricevuta di trasporto jpec13219.20261216184719.28075.4002.1.1@pec.aruba.it; Message-ID dell'atto <TQ5G2V$B72B28BE2685597DAF1AA85FAFA59EE4@pec.it>. Decorrenza: decisione del RPCT entro 20 giorni (05/01/2027); se silenzio, termine TAR dal 05/01 (04/02/2027).",
+  "note": "PEC consegnata a gab@postacert.sanita.it (accettazione 10:44:50, consegna 10:46:24). Target: posti letto per Regione e disciplina, allineamento catalogo + ripristino link (C_17_dataset_17_0_upFile.csv -> 404, riverificato il 13/11). Bozza (copia locale, non versionata): bozze/salute_posti_letto.eml. ATTENZIONE: si sovrappone a salute_catalogo_link (inviata 05/11), che copriva gia' link morti e allineamento al portale.\nRIESAME INVIATO il 16/12/2026: accettazione 18:47:19, consegna 18:48:49 a gab@postacert.sanita.it. Ricevuta di trasporto jpec13219.20261216184719.28075.4002.1.1@pec.aruba.it; Message-ID dell'atto <TQ5G2V$B72B28BE2685597DAF1AA85FAFA59EE4@pec.it>. Decorrenza: decisione del RPCT entro 20 giorni (05/01/2027); se silenzio, termine TAR dal 05/01 (04/02/2027).\nRISCONTRO ricevuto il 29/12/2026 13:08 (PEC da pnrr@postacert.sanita.it; UMPNRR Ufficio 4 - Piattaforme tecnologiche; segnatura 0013068-29/12/2026-UMPNRR-MDS-P, Reg. UMPNRR n. 13068; PDF 'DataCivicLab-riscontro accesso FOIA-POSTI-LETTO.pdf', firmato digitalmente da Michele Recine il 28/12 20:42). Fa riferimento all'istanza prot. 0011578-13/11/2026-UMPNRR-MDS-A. CONTENUTO: dichiara che l'istanza, 'sulla base della normativa vigente e dei provvedimenti ANAC, puo' essere in parte accolta', ma afferma che l'amministrazione 'non e' tenuta a rielaborare informazioni' e rimanda genericamente a https://www.dati.salute.gov.it/ (dove sarebbero descritti i dataset e i tempi di aggiornamento). NON risponde sui singoli punti: nessun ripristino del link di download, nessun dato 2020-2025, nessuna indicazione della struttura responsabile ne' della periodicita'. E' lo stesso schema del riscontro 14/12 su salute_catalogo_link. Arriva dopo il termine del 13/12 e dopo il riesame del 16/12; il riscontro e' dell'Ufficio sull'istanza originaria, il riesame al RPCT resta pendente (decisione attesa entro il 05/01/2027). Esito registrato: parziale; tipo risposta: negativa_motivata (come salute_catalogo_link). Evidenza locale: _local/dossiers/foia/evidence/salute-2026-12-29/.",
   "norma": [
     "art6_qualita",
     "art7_formato_aperto",
@@ -17,6 +17,6 @@
   "tipo_atto": [
     "accesso"
   ],
-  "tipo_risposta": null,
+  "tipo_risposta": "negativa_motivata",
   "verificato_il": null
 }

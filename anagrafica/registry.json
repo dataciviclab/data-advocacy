@@ -708,7 +708,8 @@
       "units": [
         "dg_casa",
         "dg_digitalizzazione",
-        "dg_sicurezza_stradale"
+        "dg_sicurezza_stradale",
+        "dg_sicurezza_stradale_div4"
       ]
     },
     "rfi": {
@@ -908,7 +909,7 @@
     }
   },
   "office_checks": {
-    "checked_at": "2026-12-13",
+    "checked_at": "2026-12-29",
     "checks": [
       {
         "entity_id": "comune_bologna",
@@ -970,6 +971,12 @@
         "source": "autostrade.it, pagina Azionisti (consultata il 13/12/2026)",
         "status": "verified",
         "unit_id": null
+      },
+      {
+        "entity_id": "mit",
+        "source": "PEC 29/12/2026 prot. 0032390 (dg.ssa-div4@pec.mit.gov.it)",
+        "status": "verified",
+        "unit_id": "dg_sicurezza_stradale_div4"
       }
     ],
     "result": "proceed_with_labels",
@@ -1244,6 +1251,16 @@
         "source": "PEC urp@corteconticert.it 2026-11-20",
         "status": "verified"
       }
+    },
+    "dg_sicurezza_stradale_div4": {
+      "alias": [
+        "Divisione 4 - CCISS",
+        "DG Sicurezza Stradale e Autotrasporto - Divisione 4 CCISS"
+      ],
+      "entity_id": "mit",
+      "kind": "ufficio",
+      "name": "Direzione Generale per la Sicurezza Stradale e l'Autotrasporto - Divisione 4 CCISS",
+      "pec": "dg.ssa-div4@pec.mit.gov.it"
     }
   }
 }

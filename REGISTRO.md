@@ -1,15 +1,15 @@
 # Registro FOIA — richieste inviate
 
-_Ultimo atto registrato: 2026-12-18 · 29 richieste_
+_Ultimo atto registrato: 2026-12-29 · 29 richieste_
 
 _Due assi indipendenti: l'**esito** dice cosa abbiamo ottenuto, la **natura della risposta** dice cosa è arrivato. Non si sommano fra loro._
 
 - **Inviate**: 29
-- **Risposte ricevute**: 17 (di cui 16 con esito registrato)
-- **Esiti**: `ok` 4 · `parziale` 8 · `rifiutata` 4 · senza esito 13
-- **Natura della risposta**: interlocutoria 4 · negativa motivata 7 · documentazione 6 · senza risposta 12
-- **Tempi di risposta**: mediana 26 giorni su 17 risposte datate (min 6, max 42), giorni solari
-- **Tempi, atti con `accesso`** (anche misti): mediana 30 giorni su 11 risposte datate (min 8, max 42), giorni solari
+- **Risposte ricevute**: 19 (di cui 17 con esito registrato)
+- **Esiti**: `ok` 4 · `parziale` 9 · `rifiutata` 4 · senza esito 12
+- **Natura della risposta**: interlocutoria 5 · negativa motivata 8 · documentazione 6 · senza risposta 10
+- **Tempi di risposta**: mediana 26 giorni su 19 risposte datate (min 6, max 46), giorni solari
+- **Tempi, atti con `accesso`** (anche misti): mediana 30 giorni su 13 risposte datate (min 8, max 46), giorni solari
 - **Escalation**: 10
 - **Correzioni verificate** (`ok` + data): 3
 
@@ -30,7 +30,7 @@ Le popolazioni per tipo si sovrappongono: 6 record con più di un tipo contano i
 | mit_catalogo_segnalazione_rpct | segnalazione | #44 | 2026-11-23 | 01 | — | in attesa | — | 0000918/2026 |
 | cdc_bdu_metadati | accesso+riutilizzo | #42 | 2026-11-20 | 01 | 2026-12-20 | in attesa | — | — |
 | enea_superbonus | riutilizzo | #41 | 2026-11-14 | 01 | 2026-12-14 | rifiutata | — | ENEA/2026/0087708/DUEE |
-| salute_posti_letto | accesso | #21 | 2026-11-13 | 01 | 2026-12-13 | in attesa | RPCT | — |
+| salute_posti_letto | accesso | #21 | 2026-11-13 | 01 | 2026-12-13 | parziale | RPCT | 0013068-29/12/2026-UMPNRR-MDS-P |
 | mit_incidentalita | accesso | #25 | 2026-11-13 | 01 | 2026-12-13 | parziale | RPCT | 0041385/2026 |
 | interno_cruscotto | riutilizzo | #40 | 2026-11-12 | 01 | 2026-12-12 | in attesa | RPCT | — |
 | inps_osservatori_api | riutilizzo | #39 | 2026-11-12 | 01 | 2026-12-12 | parziale | — | INPS.0008.09/12/2026.0001417 |
