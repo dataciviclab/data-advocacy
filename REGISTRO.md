@@ -1,17 +1,17 @@
 # Registro FOIA — richieste inviate
 
-_Ultimo atto registrato: 2026-12-29 · 29 richieste_
+_Ultimo atto registrato: 2026-12-30 · 29 richieste_
 
 _Due assi indipendenti: l'**esito** dice cosa abbiamo ottenuto, la **natura della risposta** dice cosa è arrivato. Non si sommano fra loro._
 
 - **Inviate**: 29
-- **Risposte ricevute**: 19 (di cui 17 con esito registrato)
-- **Esiti**: `ok` 4 · `parziale` 9 · `rifiutata` 4 · senza esito 12
-- **Natura della risposta**: interlocutoria 5 · negativa motivata 8 · documentazione 6 · senza risposta 10
-- **Tempi di risposta**: mediana 26 giorni su 19 risposte datate (min 6, max 46), giorni solari
-- **Tempi, atti con `accesso`** (anche misti): mediana 30 giorni su 13 risposte datate (min 8, max 46), giorni solari
+- **Risposte ricevute**: 20 (di cui 18 con esito registrato)
+- **Esiti**: `ok` 5 · `parziale` 9 · `rifiutata` 4 · senza esito 11
+- **Natura della risposta**: interlocutoria 5 · negativa motivata 8 · documentazione 7 · senza risposta 9
+- **Tempi di risposta**: mediana 26 giorni su 20 risposte datate (min 6, max 46), giorni solari
+- **Tempi, atti con `accesso`** (anche misti): mediana 29 giorni su 14 risposte datate (min 8, max 46), giorni solari
 - **Escalation**: 10
-- **Correzioni verificate** (`ok` + data): 3
+- **Correzioni verificate** (`ok` + data): 4
 
 Le popolazioni per tipo si sovrappongono: 6 record con più di un tipo contano in ciascuno di essi, quindi i conteggi per tipo non sommano al totale.
 
@@ -22,7 +22,7 @@ Le popolazioni per tipo si sovrappongono: 6 record con più di un tipo contano i
 | mit_nap_licenza | accesso+riutilizzo | #57 | 2026-12-18 | 01 | 2027-01-17 | in attesa | — | 0031736/2026 |
 | mimit_osservaprezzi_livelli | accesso | #52 | 2026-12-13 | 01 | 2027-01-12 | in attesa | — | — |
 | bologna_anagrafe_opendata | accesso | #53 | 2026-12-11 | 01 | 2027-01-10 | in attesa | — | — |
-| opencivitas_documentazione | accesso | #46 | 2026-12-04 | 01 | 2027-01-03 | in attesa | — | — |
+| opencivitas_documentazione | accesso | #46 | 2026-12-04 | 01 | 2027-01-03 | ok | — | 81893/2026 |
 | aci_lod_riutilizzo | riutilizzo | #48 | 2026-12-04 | 01 | 2027-01-03 | in attesa | — | — |
 | anac_semantica_importi | chiarimento | #49 | 2026-12-01 | 01 | 2026-12-31 | in attesa | — | — |
 | noipa_assenze_chiarimento | chiarimento | #50 | 2026-11-26 | 01 | 2026-12-26 | ok | — | — |
